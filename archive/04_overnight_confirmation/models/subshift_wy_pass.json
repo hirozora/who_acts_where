@@ -1,0 +1,28 @@
+{
+  "provider": "wy",
+  "marks": "pass",
+  "start": "2017-10-01",
+  "split": "2017-11-01",
+  "stop": "2017-12-01",
+  "sub": {
+    "coarse": {
+      "B": {
+        "same": 0.7,
+        "different": 0.85
+      },
+      "C_strength": 2,
+      "D_strength": 320,
+      "C": {
+        "same": 0.75,
+        "different": 0.85
+      },
+      "D": {
+        "same": 1.0,
+        "different": 0.75
+      },
+      "entrant_strength": 20
+    }
+  },
+  "fit_games": 73,
+  "fit_subs": 331
+}

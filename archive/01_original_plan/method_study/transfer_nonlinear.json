@@ -1,0 +1,177 @@
+{
+  "design": "Post-hoc comparison of England-fitted 19-parameter lane gate and 179-parameter residual MLP on the previously scored same 40 French and 36 German December 2017 matches. Primary fit is the 52-match English calendar cutoff, additional fit uses all 111 English calibration matches. Both models use identical input information, local rolling histories, actor/OTHER probabilities and within-lane depth. Positive paired values favor the gate.",
+  "uncertainty": "10,000 paired match bootstrap draws within each league; pointwise 95% percentile intervals.",
+  "english_mlp_coefficients": "/home/li/football/onball_participation/ads_research_review/method_study/nonlinear_control.json",
+  "France": {
+    "reference": "/home/li/football/onball_participation/ads_research_review/method_study/france_joint.json",
+    "manifest": "/home/li/football/scene_regularity_release/configs/manifests/France_nontest.json",
+    "scoring_matches": 40,
+    "counts": {
+      "team_windows": 160,
+      "named_candidate_windows": 1757,
+      "named_candidate_windows_zero_target": 27,
+      "named_actions": 14596,
+      "all_actions": 14652,
+      "attacking_third_actions": 3422,
+      "attacking_third_other_actions": 10,
+      "other_actions": 56,
+      "named_action_coverage": 0.9961779961779962
+    },
+    "scores": {
+      "calendar_lane_gate": {
+        "zone_nll_given_named_person": 1.6744500917272962,
+        "joint_nll_including_other": 4.042580918149303,
+        "named_top5_attacking_third": 0.47866744593804794
+      },
+      "calendar_mlp": {
+        "zone_nll_given_named_person": 1.6775315642413304,
+        "joint_nll_including_other": 4.0456506132636125,
+        "named_top5_attacking_third": 0.4774985388661601
+      },
+      "lane_gate": {
+        "zone_nll_given_named_person": 1.6731754789117066,
+        "joint_nll_including_other": 4.041311176908767,
+        "named_top5_attacking_third": 0.47837521917007597
+      },
+      "mlp": {
+        "zone_nll_given_named_person": 1.674690769734979,
+        "joint_nll_including_other": 4.042820676284721,
+        "named_top5_attacking_third": 0.4751607247223846
+      }
+    },
+    "paired_contrasts": {
+      "calendar_lane_gate_over_calendar_mlp": {
+        "zone_nll_given_named_person": {
+          "gain": 0.003081472514034582,
+          "paired_match_95": [
+            0.0010283010613275866,
+            0.005154127031766311
+          ]
+        },
+        "joint_nll_including_other": {
+          "gain": 0.0030696951143085924,
+          "paired_match_95": [
+            0.0010221501425944262,
+            0.005131786443226491
+          ]
+        },
+        "named_top5_attacking_third": {
+          "gain": 0.0011689070718877848,
+          "paired_match_95": [
+            -0.004203005185636554,
+            0.006645822917872557
+          ]
+        }
+      },
+      "lane_gate_over_mlp": {
+        "zone_nll_given_named_person": {
+          "gain": 0.0015152908232722642,
+          "paired_match_95": [
+            -0.00019927221683549854,
+            0.003200285886764116
+          ]
+        },
+        "joint_nll_including_other": {
+          "gain": 0.00150949937595415,
+          "paired_match_95": [
+            -0.00019869577857272117,
+            0.0031900786460720724
+          ]
+        },
+        "named_top5_attacking_third": {
+          "gain": 0.0032144944476914087,
+          "paired_match_95": [
+            -0.004142052698682533,
+            0.010575828696369515
+          ]
+        }
+      }
+    }
+  },
+  "Germany": {
+    "reference": "/home/li/football/onball_participation/ads_research_review/method_study/germany_ablations.json",
+    "manifest": "/home/li/football/scene_regularity_release/configs/manifests/Germany_model_train.json",
+    "scoring_matches": 36,
+    "counts": {
+      "team_windows": 144,
+      "named_candidate_windows": 1582,
+      "named_candidate_windows_zero_target": 10,
+      "named_actions": 12826,
+      "all_actions": 12901,
+      "attacking_third_actions": 3077,
+      "attacking_third_other_actions": 27,
+      "other_actions": 75,
+      "named_action_coverage": 0.9941864971707619
+    },
+    "scores": {
+      "calendar_lane_gate": {
+        "zone_nll_given_named_person": 1.690105831586508,
+        "joint_nll_including_other": 4.081314744788454,
+        "named_top5_attacking_third": 0.4650633734156646
+      },
+      "calendar_mlp": {
+        "zone_nll_given_named_person": 1.6929864178386778,
+        "joint_nll_including_other": 4.084178584744297,
+        "named_top5_attacking_third": 0.463438414039649
+      },
+      "lane_gate": {
+        "zone_nll_given_named_person": 1.6885719848900844,
+        "joint_nll_including_other": 4.079789815114139,
+        "named_top5_attacking_third": 0.46376340591485216
+      },
+      "mlp": {
+        "zone_nll_given_named_person": 1.6895588042738223,
+        "joint_nll_including_other": 4.0807708976205985,
+        "named_top5_attacking_third": 0.4650633734156646
+      }
+    },
+    "paired_contrasts": {
+      "calendar_lane_gate_over_calendar_mlp": {
+        "zone_nll_given_named_person": {
+          "gain": 0.002880586252169785,
+          "paired_match_95": [
+            0.0004481557897643504,
+            0.005553599274699014
+          ]
+        },
+        "joint_nll_including_other": {
+          "gain": 0.0028638399558428835,
+          "paired_match_95": [
+            0.00044631186330847323,
+            0.0055146450046648365
+          ]
+        },
+        "named_top5_attacking_third": {
+          "gain": 0.0016249593760155996,
+          "paired_match_95": [
+            -0.006836096195582449,
+            0.009488339541481192
+          ]
+        }
+      },
+      "lane_gate_over_mlp": {
+        "zone_nll_given_named_person": {
+          "gain": 0.0009868193837386258,
+          "paired_match_95": [
+            -0.0010761920888574601,
+            0.003163351831101132
+          ]
+        },
+        "joint_nll_including_other": {
+          "gain": 0.0009810825064593145,
+          "paired_match_95": [
+            -0.001071883259599607,
+            0.0031452683070751285
+          ]
+        },
+        "named_top5_attacking_third": {
+          "gain": -0.0012999675008124798,
+          "paired_match_95": [
+            -0.006056527590847914,
+            0.0034462570855560725
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "data": {
+    "actions": "/home/li/football/scene_regularity_release/data/processed/England_train/actions.parquet",
+    "roster": "/home/li/football/scene_regularity_release/data/processed/England_train/onpitch.parquet"
+  },
+  "matches": {
+    "warmup": 88,
+    "tune": 111,
+    "score": 67
+  },
+  "target": "At minute 30, predict a separate start-zone distribution for each then-active player, conditional on his acting during [1800,2700). Each observed action scores its actor's forecast; the actor is used only in scoring.",
+  "history": "Same player's counts in [0,898) and [900,1798). Pregame data limited to earlier dates. Only broad static role from the roster is read; full-match fine role never enters.",
+  "static_side": "Within-match, order-invariant 3-lane distribution from pooled prefix counts shrunk to pregame+teammates. This is observed on-ball lateral usage, not a measured tactical assignment.",
+  "order_control": "Decay redistributes equal total observation mass across the windows. Weights and shrinkage picked on the middle 111 matches; 0.5 is time neutral. Separate lane and depth order tests use the same fixed complementary factor.",
+  "coverage": {
+    "tune_future_all": 19686,
+    "tune_future_on_known_roster": 19639,
+    "score_future_all": 11920,
+    "score_future_on_known_roster": 11827
+  },
+  "settings": {
+    "pregame_shrinkage": 20,
+    "teammate_shift_exponent": 0.25,
+    "static_side_shrinkage": 10,
+    "early_shrinkage": 20,
+    "recent_shrinkage": 20,
+    "pooled_shrinkage": 20,
+    "recent_weight_full": 0.55,
+    "depth_shrinkage": 80,
+    "recent_weight_depth": 0.55,
+    "recent_weight_side": 0.55,
+    "equal_count_shrinkage": 20
+  },
+  "results": {
+    "all": {
+      "actions": 11827,
+      "players_with_target_per_match_summed": 1450,
+      "active_player_match_rows": 1473,
+      "nll": {
+        "pregame": 1.8169689573069978,
+        "pregame_team": 1.8160908583957065,
+        "static_side": 1.7376158681161449,
+        "early": 1.7746290460343235,
+        "recent": 1.766572532255425,
+        "pooled": 1.7479559395403592,
+        "ordered": 1.747839366798603,
+        "fixed_side_pooled_depth": 1.7285970433919569,
+        "fixed_side_ordered_depth": 1.7286013472672397,
+        "ordered_side_pooled_depth": 1.7282831356762274,
+        "equal_count_early": 1.774437554280959,
+        "equal_count_recent": 1.7676516395105493
+      },
+      "paired_differences": {
+        "static_side_over_pregame_team": {
+          "nll_drop": 0.07847499027956147,
+          "paired_match_95": [
+            0.06329710482280988,
+            0.09432245653496274
+          ]
+        },
+        "early_over_pregame_team": {
+          "nll_drop": 0.041461812361383306,
+          "paired_match_95": [
+            0.027859692300340695,
+            0.055377179455682345
+          ]
+        },
+        "recent_over_early": {
+          "nll_drop": 0.008056513778898246,
+          "paired_match_95": [
+            -0.006180926886329098,
+            0.022399857385852637
+          ]
+        },
+        "pooled_over_recent": {
+          "nll_drop": 0.01861659271506557,
+          "paired_match_95": [
+            0.010032969167551458,
+            0.02765412600442179
+          ]
+        },
+        "pooled_over_early": {
+          "nll_drop": 0.026673106493963816,
+          "paired_match_95": [
+            0.018486170507649505,
+            0.035305775970727295
+          ]
+        },
+        "ordered_over_pooled": {
+          "nll_drop": 0.00011657274175638324,
+          "paired_match_95": [
+            -0.0006807315530702692,
+            0.000928875659295351
+          ]
+        },
+        "fixed_side_pooled_depth_over_static_side": {
+          "nll_drop": 0.00901882472418806,
+          "paired_match_95": [
+            0.005810763390471906,
+            0.012229366363957671
+          ]
+        },
+        "fixed_side_ordered_depth_over_fixed_side_pooled_depth": {
+          "nll_drop": -4.303875282751872e-06,
+          "paired_match_95": [
+            -0.0003232437325515134,
+            0.00032850125886789276
+          ]
+        },
+        "ordered_side_pooled_depth_over_fixed_side_pooled_depth": {
+          "nll_drop": 0.00031390771572952067,
+          "paired_match_95": [
+            -0.00033905229995263104,
+            0.0010142558686047826
+          ]
+        },
+        "equal_count_recent_over_equal_count_early": {
+          "nll_drop": 0.006785914770409554,
+          "paired_match_95": [
+            -0.005740712207895785,
+            0.019770808161040234
+          ]
+        }
+      }
+    },
+    "both_windows_nonempty": {
+      "actions": 11739,
+      "players_with_target_per_match_summed": 1427,
+      "active_player_match_rows": 1446,
+      "nll": {
+        "pregame": 1.8202285989556701,
+        "pregame_team": 1.8193598948120724,
+        "static_side": 1.7404730922126437,
+        "early": 1.7777316058635633,
+        "recent": 1.7694843376335276,
+        "pooled": 1.7508725247696084,
+        "ordered": 1.75075507815433,
+        "fixed_side_pooled_depth": 1.7314173021008241,
+        "fixed_side_ordered_depth": 1.7314216382395897,
+        "ordered_side_pooled_depth": 1.7311010412137013,
+        "equal_count_early": 1.7773943417185276,
+        "equal_count_recent": 1.7705575571551377
+      },
+      "paired_differences": {
+        "static_side_over_pregame_team": {
+          "nll_drop": 0.07888680259942867,
+          "paired_match_95": [
+            0.06372899996142553,
+            0.09484345233944809
+          ]
+        },
+        "early_over_pregame_team": {
+          "nll_drop": 0.04162828894850885,
+          "paired_match_95": [
+            0.027948851836430404,
+            0.05567997985573296
+          ]
+        },
+        "recent_over_early": {
+          "nll_drop": 0.008247268230035892,
+          "paired_match_95": [
+            -0.00610986958332387,
+            0.02275521149878422
+          ]
+        },
+        "pooled_over_recent": {
+          "nll_drop": 0.018611812863919032,
+          "paired_match_95": [
+            0.009946234104461386,
+            0.027765940767567457
+          ]
+        },
+        "pooled_over_early": {
+          "nll_drop": 0.02685908109395492,
+          "paired_match_95": [
+            0.018649973972933116,
+            0.03552767461381302
+          ]
+        },
+        "ordered_over_pooled": {
+          "nll_drop": 0.00011744661527836652,
+          "paired_match_95": [
+            -0.0006860268197951033,
+            0.0009363503095648976
+          ]
+        },
+        "fixed_side_pooled_depth_over_static_side": {
+          "nll_drop": 0.009055790111819395,
+          "paired_match_95": [
+            0.005789805199516095,
+            0.0123242272187021
+          ]
+        },
+        "fixed_side_ordered_depth_over_fixed_side_pooled_depth": {
+          "nll_drop": -4.336138765576828e-06,
+          "paired_match_95": [
+            -0.00032582681231626604,
+            0.00033065347336098765
+          ]
+        },
+        "ordered_side_pooled_depth_over_fixed_side_pooled_depth": {
+          "nll_drop": 0.0003162608871226712,
+          "paired_match_95": [
+            -0.00034161224339939085,
+            0.0010216958650250334
+          ]
+        },
+        "equal_count_recent_over_equal_count_early": {
+          "nll_drop": 0.00683678456338988,
+          "paired_match_95": [
+            -0.005779354522633298,
+            0.019914090902205816
+          ]
+        }
+      }
+    }
+  }
+}

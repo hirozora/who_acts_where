@@ -1,0 +1,61 @@
+{
+  "note": "How much room is left for a better estimator of a player's zones today?\n\nSame panel as side_oracle.py (England_train; 88 warm-up / 111 calibration / 67 scoring;\ncuts 15 and 30; prefix = previous 15 min with a 2 s embargo; target = next 15 min).\nNon-causal reference: the player's full 9-zone counts from the REST of the match\n(outside the prefix and the target window: remaining first-half minutes plus the whole\nsecond half). No causal model can see these counts; adding them to the pre-match profile\nand the prefix shows how far even near-perfect knowledge of \"how he plays today\" would\nmove the zone NLL. A better causal estimator using the same prefix can only close part of\nthe gap between `inmatch` and these references.\n\nModels (zone given the true actor, active players):\n  pre          personal pre-match profile (review's choice: entire history, pseudo 20)\n  inmatch      review's self_only: norm(20 * pre + prefix)\n  rest         norm(b * pre + rest-of-match counts), b chosen on calibration\n  rest_prefix  norm(b * pre + rest-of-match counts + prefix), b chosen on calibration\n  two_axis_*   lanes and depth-within-lane updated with separate pseudo-counts (the\n               review's two-axis structure), from the prefix only (causal) or from the\n               rest of the match plus the prefix (non-causal reference)\n",
+  "pseudo": {
+    "rest": 40,
+    "rest_prefix": 40,
+    "two_axis_prefix": [
+      10,
+      20
+    ],
+    "two_axis_rest_prefix": [
+      10,
+      20
+    ]
+  },
+  "actions": 24130,
+  "nll": {
+    "pre": 1.7963408938649,
+    "inmatch": 1.7378109528281058,
+    "rest": 1.7220447633590918,
+    "rest_prefix": 1.702891194044352,
+    "two_axis_prefix": 1.7176620958926874,
+    "two_axis_rest_prefix": 1.6869412156079329
+  },
+  "gains": {
+    "inmatch_over_pre": {
+      "gain": 0.05852994103679368,
+      "ci95": [
+        0.04565,
+        0.07214
+      ]
+    },
+    "rest_over_inmatch": {
+      "gain": 0.01576618946901412,
+      "ci95": [
+        0.00803,
+        0.02387
+      ]
+    },
+    "rest_prefix_over_inmatch": {
+      "gain": 0.03491975878375399,
+      "ci95": [
+        0.02806,
+        0.04214
+      ]
+    },
+    "two_axis_prefix_over_inmatch": {
+      "gain": 0.02014885693541873,
+      "ci95": [
+        0.0165,
+        0.0238
+      ]
+    },
+    "two_axis_rest_prefix_over_two_axis_prefix": {
+      "gain": 0.030720880284754584,
+      "ci95": [
+        0.02233,
+        0.03918
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Full two-provider study of in-match on-ball allocation
+
+Use [the status overview](STATUS.md) to see which stages finished. The [development report](results/dev/report/RESULTS.md) and the [confirmation report](results/confirm/report/RESULTS.md) use separate match cohorts. [PROTOCOL.md](PROTOCOL.md) specifies the confirmatory hypotheses and selection criteria. The study uses a local Git repository for the code and frozen fits; inputs and per-match results are kept on disk.
+
+## Run order
+
+Use the study directory as the working directory. The completed run used the system Python with NumPy, pandas, pyarrow, SciPy, PyTorch, ujson and matplotlib. The base Wyscout release lives under `/home/li/football/scene_regularity_release`. StatsBomb official JSON is pinned to revision `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`. The raw StatsBomb cache for all four leagues is under `raw/<revision>/`. England and France (fixtures, lineups, events) are acquired by `python sb_download.py --cache raw`, and Italy and Spain (fixtures, events) by `python fetch_leagues.py`.
+
+1. For each provider and league, invoke `python data_pipeline.py wy eng` and `python panels.py wy eng` with the corresponding codes. Generate the four StatsBomb Carry panels with the Carry flag in panels.py. Fixtures, actions, lineup announcements, substitutions, cards and time are documented in [DATA_SCHEMA.md](DATA_SCHEMA.md).
+2. Fit `python core.py fit wys` followed by `python core.py dev wys`, and repeat with `sb`. Run `python sequence_models.py train wys --device cuda:0` followed by its `dev` mode, then repeat for StatsBomb. [Sequence and application experiments](SEQUENCE_DOWNSTREAM.md) specify D11, including automatic dual-provider event linking. For the 2018 World Cup, the raw Wyscout directory contains the event, entity and match subdirectories and StatsBomb uses `data/wc2018/`.
+3. Run `python transitions.py develop`, and run `diagnostics.py fit` on each provider's English calibration block and `diagnostics.py score` on its development leagues. The [transition](TRANSITIONS.md) and [diagnostic](DIAGNOSTICS.md) definitions specify groups, donor comparisons and denominators. Run `downstream.py dev` and `calibration.py dev` for both providers.
+4. Run data, parity, timing and score audits. Use `python -m pytest -q` for the regression suite. Run `inference.py --root "$PWD" --stage dev` then `report.py --root "$PWD" --stage dev`. The statistical output includes both raw and multiplicity-adjusted comparisons. Commit the reviewed code, manifests and fits locally. `python freeze.py` records the numerical gates and fixture hashes.
+5. After freezing, `python confirm_run.py --jobs 4` supervises the confirmation queue. It writes logs under `logs/` and updates the status page. Archives already scored with this protocol are retained. For a fresh independent replication, use a separate study workspace. `python audit_scores.py --help` documents independent comparison against stored forecasts.
+
+## Interpretation
+
+Wyscout and StatsBomb record different seasons and define several types of action differently. The conditional-zone, actor-share and joint scores specify distinct estimands. The sign of a paired gain, its reference model and the unit of its denominator appear together in the reported tables. Tactical shifts and fine starting-position annotations come from StatsBomb. The strict timing rule is a simulated delivery assumption. No transport latency or analyst time saved was measured.

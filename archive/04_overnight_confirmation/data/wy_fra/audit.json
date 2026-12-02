@@ -1,0 +1,17 @@
+{
+  "source": "France",
+  "end_exclusive": "2018-01-01",
+  "fixtures": 190,
+  "evaluation_fixtures": 40,
+  "actions": 211423,
+  "passes": 155848,
+  "substitutions": 1081,
+  "kickoff_excluded_at_half": 335,
+  "kickoff_excluded_after_conceding": 162,
+  "kickoff_rule": "first retained event in half at 0\u201315s, or first retained event after one goal conceded; five pass types originating at x,y in [48,52] percent. Other coded restart types are outside the five types. Untagged/offset restarts may remain.",
+  "pre_december_provider_coordinate_check": {
+    "goalkeeper_mean_x_percent": 12.568307267709292
+  },
+  "roster_clock": "substitution minute closes at (m+1)*60",
+  "half_end": "last observed event or regulation"
+}

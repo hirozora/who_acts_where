@@ -1,0 +1,33 @@
+{
+  "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "league": "fra",
+  "fixtures": 377,
+  "expected_home_away_pairings_missing": [
+    [
+      "Bastia",
+      "Gazélec Ajaccio"
+    ],
+    [
+      "Saint-Étienne",
+      "Paris Saint-Germain"
+    ],
+    [
+      "Troyes",
+      "Bordeaux"
+    ]
+  ],
+  "qualifying_passes_with_unique_active_actor": 333356,
+  "substitutions": 2185,
+  "entrant_coarse_role_audit_mismatches": 0,
+  "subs_with_strict_fine_at_issue": {
+    "entrant": 0,
+    "outgoing": 2184
+  },
+  "historical_entrant_role_available": 1963,
+  "cross_half_roster_spans_with_overlapping_nominal_clock": 2,
+  "official_sources": [
+    "https://github.com/statsbomb/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+    "https://github.com/statsbomb/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/doc/StatsBomb%20Open%20Data%20Specification%20v1.1.pdf",
+    "https://support.wyscout.com/matches-wyid-events"
+  ]
+}

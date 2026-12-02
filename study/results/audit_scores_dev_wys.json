@@ -1,0 +1,55 @@
+{
+  "stage": "dev",
+  "provider": "wys",
+  "windows": 1144,
+  "model_window_rows_recomputed": 6864,
+  "cohort": {
+    "eng": {
+      "matches": 67,
+      "windows": 536,
+      "events": 46297,
+      "other_events": 1490
+    },
+    "fra": {
+      "matches": 40,
+      "windows": 320,
+      "events": 28114,
+      "other_events": 1021
+    },
+    "ger": {
+      "matches": 36,
+      "windows": 288,
+      "events": 25362,
+      "other_events": 799
+    }
+  },
+  "max_total_mass_error": 4.440892098500626e-16,
+  "whole_match_draws": 5000,
+  "all_leagues_equal_weight": {
+    "D1.M5.M1.joint": {
+      "gain": 0.08783734339800191,
+      "lo95": 0.07691671703548149,
+      "hi95": 0.09918826447913578
+    },
+    "D1.M5.M1.actor": {
+      "gain": 0.0028943969909922727,
+      "lo95": 0.0020724590173268873,
+      "hi95": 0.0036907421652692955
+    },
+    "D1.M5.M1.zone": {
+      "gain": 0.08494294640700961,
+      "lo95": 0.0742238475059611,
+      "hi95": 0.09608062917989407
+    },
+    "D2.M5.M1_liveMargins.joint": {
+      "gain": 0.07299353832842691,
+      "lo95": 0.06331523648401342,
+      "hi95": 0.08316587208523821
+    },
+    "D2.M5_staticMargins.M1.joint": {
+      "gain": 0.07127652416096734,
+      "lo95": 0.061573142896739694,
+      "hi95": 0.08140195353754745
+    }
+  }
+}

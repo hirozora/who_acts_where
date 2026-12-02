@@ -1,0 +1,387 @@
+{
+  "inputs": {
+    "data": "/home/li/football/scene_regularity_release/data/processed/England_train",
+    "gate": "/home/li/football/onball_participation/ads_research_review/method_study/gate_lanes.json",
+    "joint": "/home/li/football/onball_participation/ads_research_review/window_joint.json",
+    "axis": "/home/li/football/onball_participation/ads_research_review/method_study/window_axis_shrinkage.json"
+  },
+  "protocol": "England_train, previously evaluated 67 matches. Every table has the same forecast actor margin. Starting from positive named-player cell probabilities, IPF sets the named column margin to that of the 19-parameter live gate in each team-window. OTHER's nine cells are copied unchanged, so the full team zone margins are also identical. All target margins come from the gate forecast; future counts only score predictions. Raw tables omit this IPF step.",
+  "models": {
+    "pregame": "Player's accumulated 9-zone history, shrunk by 20 to the team/role prior, then projected.",
+    "gate_at_pregame_columns": "Reverse anchor sensitivity. Give the live gate the raw pregame model's zone marginal and compare to raw_pregame; both use the same actor rates.",
+    "fixed_lane_depth": {
+      "marginal": 10,
+      "within": 64
+    },
+    "two_marginal": {
+      "lane": 10,
+      "depth": 36
+    },
+    "gate": "Reference live 19-coefficient lane gate, K_depth=64. No parameters selected in this replay."
+  },
+  "sample": {
+    "matches": 67,
+    "team_windows": 268,
+    "actions": 24231,
+    "attacking_third_actions": 6876,
+    "other_actions": 101
+  },
+  "checks": {
+    "pregame": {
+      "iterations": 37,
+      "max_row_marginal_absolute_error": 5.551115123125783e-17,
+      "max_column_marginal_absolute_error": 8.512635041313388e-14,
+      "max_other_cell_absolute_error": 0.0,
+      "max_adjacent_named_log_odds_ratio_error": 3.58046925441613e-15
+    },
+    "fixed_lane_depth": {
+      "iterations": 44,
+      "max_row_marginal_absolute_error": 5.551115123125783e-17,
+      "max_column_marginal_absolute_error": 8.43769498715119e-14,
+      "max_other_cell_absolute_error": 0.0,
+      "max_adjacent_named_log_odds_ratio_error": 4.898859096158503e-15
+    },
+    "two_marginal": {
+      "iterations": 44,
+      "max_row_marginal_absolute_error": 4.163336342344337e-17,
+      "max_column_marginal_absolute_error": 7.630007736736388e-14,
+      "max_other_cell_absolute_error": 0.0,
+      "max_adjacent_named_log_odds_ratio_error": 4.683753385137379e-15
+    },
+    "gate": {
+      "iterations": 1,
+      "max_row_marginal_absolute_error": 0.0,
+      "max_column_marginal_absolute_error": 0.0,
+      "max_other_cell_absolute_error": 0.0,
+      "max_adjacent_named_log_odds_ratio_error": 0.0,
+      "max_cell_self_reconstruction_error": 0.0
+    },
+    "gate_at_pregame_columns": {
+      "iterations": 46,
+      "max_row_marginal_absolute_error": 4.163336342344337e-17,
+      "max_column_marginal_absolute_error": 7.438494264988549e-14,
+      "max_other_cell_absolute_error": 0.0,
+      "max_adjacent_named_log_odds_ratio_error": 4.3021142204224816e-15
+    }
+  },
+  "scores": {
+    "gate": {
+      "joint_nll": 4.077333504903712,
+      "team_zone_nll": 2.1522872239697404,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.4792030250145433,
+      "all_pitch_top5": 0.19454417894432752
+    },
+    "pregame": {
+      "joint_nll": 4.159058626647518,
+      "team_zone_nll": 2.1522872239697404,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.44400814426992435,
+      "all_pitch_top5": 0.17655069951714747
+    },
+    "fixed_lane_depth": {
+      "joint_nll": 4.0972490797328955,
+      "team_zone_nll": 2.1522872239697404,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.47164048865619546,
+      "all_pitch_top5": 0.19355371218686807
+    },
+    "two_marginal": {
+      "joint_nll": 4.09681620180345,
+      "team_zone_nll": 2.152287223969741,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.47643979057591623,
+      "all_pitch_top5": 0.19231562874004374
+    },
+    "gate_at_pregame_columns": {
+      "joint_nll": 4.093964686963596,
+      "team_zone_nll": 2.164439506865045,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.4815299592786504,
+      "all_pitch_top5": 0.1891791506747555
+    },
+    "raw_pregame": {
+      "joint_nll": 4.17390292146924,
+      "team_zone_nll": 2.1644395068650444,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.4377545084351367,
+      "all_pitch_top5": 0.16990631835252362
+    },
+    "raw_fixed_lane_depth": {
+      "joint_nll": 4.096142358950897,
+      "team_zone_nll": 2.1510997156174914,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.4741128563118092,
+      "all_pitch_top5": 0.19458544839255498
+    },
+    "raw_two_marginal": {
+      "joint_nll": 4.094577566561631,
+      "team_zone_nll": 2.1501127464838645,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5": 0.4800756253635835,
+      "all_pitch_top5": 0.1936775205315505
+    }
+  },
+  "paired_gains": {
+    "gate_over_pregame": {
+      "joint_nll": {
+        "gain": 0.08172512174380507,
+        "pair95": [
+          0.0667383755181748,
+          0.09714862965402873
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -1.642127572224242e-17,
+        "pair95": [
+          -4.2764760218871366e-16,
+          3.041170398917571e-16
+        ]
+      },
+      "actor_nll": {
+        "gain": -1.4075379190493504e-17,
+        "pair95": [
+          -5.130703948859456e-17,
+          1.9247913389506527e-17
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.03519488074461896,
+        "pair95": [
+          0.022115443020968416,
+          0.048801071323705154
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.01799347942718006,
+        "pair95": [
+          0.01179507715407269,
+          0.024124247450383766
+        ]
+      }
+    },
+    "fixed_lane_depth_over_pregame": {
+      "joint_nll": {
+        "gain": 0.06180954691462006,
+        "pair95": [
+          0.049362356383593584,
+          0.07484572964516194
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -9.61817578017056e-17,
+        "pair95": [
+          -5.751445321471364e-16,
+          2.956232788830281e-16
+        ]
+      },
+      "actor_nll": {
+        "gain": -9.383586126995669e-18,
+        "pair95": [
+          -4.5954418359482155e-17,
+          2.7706337754980905e-17
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.027632344386271088,
+        "pair95": [
+          0.013617321578412613,
+          0.04192253672950219
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.017003012669720607,
+        "pair95": [
+          0.011206242493406005,
+          0.02253955116534512
+        ]
+      }
+    },
+    "two_marginal_over_pregame": {
+      "joint_nll": {
+        "gain": 0.062242424844066786,
+        "pair95": [
+          0.05007760596943417,
+          0.07525888965267284
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -7.976048207946318e-17,
+        "pair95": [
+          -5.412319221438439e-16,
+          3.098840293164861e-16
+        ]
+      },
+      "actor_nll": {
+        "gain": 1.8767172253991337e-17,
+        "pair95": [
+          -2.3262163438879314e-17,
+          6.181908416680047e-17
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.03243164630599186,
+        "pair95": [
+          0.01806851102338999,
+          0.04713837788493977
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.01576492922289629,
+        "pair95": [
+          0.010050450188112844,
+          0.02126050284910846
+        ]
+      }
+    },
+    "gate_over_fixed_lane_depth": {
+      "joint_nll": {
+        "gain": 0.019915574829185004,
+        "pair95": [
+          0.01529667684606926,
+          0.024359927614252704
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 7.976048207946318e-17,
+        "pair95": [
+          -1.120167483506019e-16,
+          3.627030558395024e-16
+        ]
+      },
+      "actor_nll": {
+        "gain": -4.691793063497834e-18,
+        "pair95": [
+          -3.8829710118090577e-17,
+          3.2189035698576644e-17
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.0075625363583478765,
+        "pair95": [
+          0.001205679851357587,
+          0.014160782616742052
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.0009904667574594528,
+        "pair95": [
+          -0.002697103612340212,
+          0.004951267216284625
+        ]
+      }
+    },
+    "gate_over_two_marginal": {
+      "joint_nll": {
+        "gain": 0.01948269689973828,
+        "pair95": [
+          0.014374684130237014,
+          0.024380601827422275
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 6.333920635722077e-17,
+        "pair95": [
+          -1.067894622612148e-16,
+          3.20070347294161e-16
+        ]
+      },
+      "actor_nll": {
+        "gain": -3.284255144448484e-17,
+        "pair95": [
+          -6.790939375021336e-17,
+          -4.660108498703938e-18
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.002763234438627109,
+        "pair95": [
+          -0.0049759232876584545,
+          0.010344970352251417
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.002228550204283769,
+        "pair95": [
+          -0.0016007829611792968,
+          0.006116454500784692
+        ]
+      }
+    },
+    "gate_over_raw_pregame": {
+      "joint_nll": {
+        "gain": 0.09656941656552806,
+        "pair95": [
+          0.07942557604475173,
+          0.11349193054488427
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 0.01215228289530401,
+        "pair95": [
+          0.0073724041088070414,
+          0.017170618993044486
+        ]
+      },
+      "actor_nll": {
+        "gain": 9.383586126995669e-18,
+        "pair95": [
+          -2.3425684943389446e-17,
+          4.530608474026339e-17
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.04144851657940663,
+        "pair95": [
+          0.026774117357103246,
+          0.05654480926122608
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.024637860591803888,
+        "pair95": [
+          0.017895645412001532,
+          0.031406227061157206
+        ]
+      }
+    },
+    "gate_at_pregame_columns_over_raw_pregame": {
+      "joint_nll": {
+        "gain": 0.07993823450564522,
+        "pair95": [
+          0.06476527731024806,
+          0.09569655237721811
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -4.691793063497834e-18,
+        "pair95": [
+          -6.9025074654137385e-16,
+          5.244205083541147e-16
+        ]
+      },
+      "actor_nll": {
+        "gain": 1.4075379190493504e-17,
+        "pair95": [
+          -1.9153348818738583e-17,
+          5.058657944453198e-17
+        ]
+      },
+      "attacking_third_top5": {
+        "gain": 0.04377545084351367,
+        "pair95": [
+          0.028863517981019368,
+          0.05932477890253286
+        ]
+      },
+      "all_pitch_top5": {
+        "gain": 0.019272832322231852,
+        "pair95": [
+          0.013286625885218426,
+          0.02526073571160256
+        ]
+      }
+    }
+  },
+  "uncertainty": "5,000 paired game-level percentile bootstrap draws. Top-5 values are fractions. Attacking-third coverage selects five named pairs; its denominator also counts OTHER. All-pitch coverage can select OTHER-region."
+}

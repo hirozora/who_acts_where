@@ -1,0 +1,687 @@
+{
+  "inputs": {
+    "data": "/home/li/football/scene_regularity_release/data/processed/England_train",
+    "gate": "/home/li/football/onball_participation/ads_research_review/method_study/gate_lanes.json",
+    "template": "/home/li/football/onball_participation/ads_research_review/method_study/teammate_histories.json",
+    "axis": "/home/li/football/onball_participation/ads_research_review/method_study/window_axis_shrinkage.json",
+    "joint": "/home/li/football/onball_participation/ads_research_review/window_joint.json"
+  },
+  "design": "The same 88/111/67 England_train split. Minute 15 and 30, most recent 15 minutes, 2 s delivery embargo. In every joint model the actor/OTHER probabilities and the OTHER location distribution are frozen. All gate and template ablations share K=64 depth. The two-marginal benchmark retains its English calibration selection.",
+  "mechanisms": {
+    "no_match_dispersion": "Refitted lane gate with only aggregate player history. It retains all cumulative personal and role prior information, but contains no count of previous matches and no feature requiring separate match profiles.",
+    "no_live_disagreement": "Refitted lane gate can see current touch count. All observed lane counts still update the forecast, while the gate cannot condition its shrinkage coefficients on current spatial departures from the historical mean.",
+    "linear_logit": "Same shared covariates, symmetry, 19 coefficients, and regularization grid. Instead of adapting pseudocounts, freely scale the fixed online update in log space, normalized with softmax. logit_j = log fixed_j + (x_j * beta) log(fixed_j/prior_j).",
+    "training": "Select ridge strength on strictly later 39 games after fitting on 72, refit coefficients on 111, then score on one previously used exploratory 67-match block. Each of the three new fits uses the same four choices."
+  },
+  "fitted": {
+    "no_match_dispersion": {
+      "features": [
+        "log_current_count",
+        "log_historical_action_count",
+        "pregame_central_probability",
+        "pregame_lateral_asymmetry",
+        "pregame_mean_depth",
+        "absolute_live_central_shift",
+        "absolute_live_wing_contrast_shift",
+        "absolute_live_depth_shift",
+        "role_DF",
+        "role_GK",
+        "role_FW",
+        "is_central",
+        "pregame_lane_probability",
+        "live_minus_pregame_lane"
+      ],
+      "centers": [
+        2.1326228833233905,
+        5.178285752683622,
+        0.3275519140037069,
+        0.3588976328159461,
+        0.9238638244748368,
+        0.11806671731630076,
+        0.25242481203318823,
+        0.17244478745433672,
+        0.37556191254597465,
+        0.09072333469554557,
+        0.16755210461789946,
+        0.3333333333333333,
+        0.33333333333333587,
+        -7.070280125490542e-19
+      ],
+      "scales": [
+        0.583674971441669,
+        1.0621175731311792,
+        0.205246049619217,
+        0.28545263749572314,
+        0.4486857574852543,
+        0.09245143060078984,
+        0.23119951333510266,
+        0.14943578386689743,
+        0.4842676557346913,
+        0.2872152698539409,
+        0.3734680667152418,
+        0.4714045207910519,
+        0.23691377340550962,
+        0.17541975894518305
+      ],
+      "weights_with_intercept": [
+        0.4931775211523719,
+        0.03360680215263471,
+        0.21134453814559498,
+        0.7298416121879644,
+        0.21005134516225177,
+        -0.033901935976099994,
+        0.028982022040736157,
+        -0.30472952238373796,
+        -0.06282853086852315,
+        -0.9794661031042986,
+        0.12385074677669815,
+        0.06313175741438092,
+        1.4085086491163226,
+        -0.8526010698230789,
+        -0.11033868988526555
+      ],
+      "penalty": 0.0001,
+      "validation_lane_nll": {
+        "0.0001": 0.7996637671019817,
+        "0.001": 0.8007947090385605,
+        "0.01": 0.8044445872835597,
+        "0.1": 0.8130124235449027
+      }
+    },
+    "no_live_disagreement": {
+      "features": [
+        "log_current_count",
+        "log_historical_match_count",
+        "log_historical_action_count",
+        "pregame_central_probability",
+        "pregame_lateral_asymmetry",
+        "pregame_mean_depth",
+        "historical_central_sd",
+        "historical_wing_contrast_sd",
+        "role_DF",
+        "role_GK",
+        "role_FW",
+        "is_central",
+        "pregame_lane_probability",
+        "historical_lane_sd"
+      ],
+      "centers": [
+        2.1326228833233905,
+        2.218215331665752,
+        5.178285752683622,
+        0.3275519140037069,
+        0.3588976328159461,
+        0.9238638244748368,
+        0.08865685956806982,
+        0.2117181842171309,
+        0.37556191254597465,
+        0.09072333469554557,
+        0.16755210461789946,
+        0.3333333333333333,
+        0.33333333333333587,
+        0.10522225071499754
+      ],
+      "scales": [
+        0.583674971441669,
+        0.5935493480292237,
+        1.0621175731311792,
+        0.205246049619217,
+        0.28545263749572314,
+        0.4486857574852543,
+        0.04236131796972495,
+        0.13644376022841878,
+        0.4842676557346913,
+        0.2872152698539409,
+        0.3734680667152418,
+        0.4714045207910519,
+        0.23691377340550962,
+        0.06579604469634881
+      ],
+      "weights_with_intercept": [
+        0.3049146874747697,
+        0.0027783637846161753,
+        -0.1662145194593678,
+        0.67541431456208,
+        -0.10920803263781524,
+        -0.5570200913390984,
+        -0.09215365658788041,
+        0.10413530573648276,
+        -0.47744993151657694,
+        -0.7043864597127638,
+        0.24908941719234823,
+        0.03453838721402014,
+        1.325498117881131,
+        -0.7580438523499684,
+        -0.24929516045111463
+      ],
+      "penalty": 0.0001,
+      "validation_lane_nll": {
+        "0.0001": 0.7973414203432163,
+        "0.001": 0.7981628411139647,
+        "0.01": 0.8024316628981044,
+        "0.1": 0.8126163094146392
+      }
+    },
+    "linear_logit": {
+      "features": [
+        "log_current_count",
+        "log_historical_match_count",
+        "log_historical_action_count",
+        "pregame_central_probability",
+        "pregame_lateral_asymmetry",
+        "pregame_mean_depth",
+        "absolute_live_central_shift",
+        "absolute_live_wing_contrast_shift",
+        "absolute_live_depth_shift",
+        "historical_central_sd",
+        "historical_wing_contrast_sd",
+        "role_DF",
+        "role_GK",
+        "role_FW",
+        "is_central",
+        "pregame_lane_probability",
+        "live_minus_pregame_lane",
+        "historical_lane_sd"
+      ],
+      "centers": [
+        2.1326228833233905,
+        2.218215331665752,
+        5.178285752683622,
+        0.3275519140037069,
+        0.3588976328159461,
+        0.9238638244748368,
+        0.11806671731630076,
+        0.25242481203318823,
+        0.17244478745433672,
+        0.08865685956806982,
+        0.2117181842171309,
+        0.37556191254597465,
+        0.09072333469554557,
+        0.16755210461789946,
+        0.3333333333333333,
+        0.33333333333333587,
+        -7.070280125490542e-19,
+        0.10522225071499754
+      ],
+      "scales": [
+        0.583674971441669,
+        0.5935493480292237,
+        1.0621175731311792,
+        0.205246049619217,
+        0.28545263749572314,
+        0.4486857574852543,
+        0.09245143060078984,
+        0.23119951333510266,
+        0.14943578386689743,
+        0.04236131796972495,
+        0.13644376022841878,
+        0.4842676557346913,
+        0.2872152698539409,
+        0.3734680667152418,
+        0.4714045207910519,
+        0.23691377340550962,
+        0.17541975894518305,
+        0.06579604469634881
+      ],
+      "weights_with_intercept": [
+        -0.019998293818144892,
+        -0.08988771588130572,
+        -0.03087016856055654,
+        -0.18932659743354233,
+        0.14240401816106787,
+        0.2601106013699477,
+        0.04089496246720761,
+        0.0007507932666496473,
+        0.09298317348342798,
+        0.03249391602497876,
+        -0.07691272923054343,
+        0.2293427250911315,
+        0.25180722339566314,
+        -0.13497036534661838,
+        -0.01971390171950432,
+        -0.4649623086435439,
+        0.454916531296936,
+        0.006667845075802174,
+        0.10712774189770796
+      ],
+      "penalty": 0.0001,
+      "validation_lane_nll": {
+        "0.0001": 0.8017302217667471,
+        "0.001": 0.8018649037768191,
+        "0.01": 0.8026645535673252,
+        "0.1": 0.8063890146868429
+      }
+    }
+  },
+  "named_conditional_zone_nll": {
+    "lane_gate": 1.6993672704583804,
+    "player_gate": 1.7052168584528746,
+    "own_match_history": 1.708506253044239,
+    "no_match_dispersion": 1.7000045800537518,
+    "no_live_disagreement": 1.7007011373814551,
+    "linear_logit": 1.7015961234018941,
+    "two_marginal": 1.7166835099127118
+  },
+  "intervals": "Pointwise paired percentile bootstrap on 5000 match resamples. Top-5 values are fractions. The attacking-third denominator contains every attacking-third action, including OTHER.",
+  "sample": {
+    "calibration_games": 111,
+    "evaluation_games": 67,
+    "evaluation_team_windows": 268,
+    "actions": 24231,
+    "attacking_third_actions": 6876,
+    "actions_other": 101,
+    "attacking_third_actions_other": 26
+  },
+  "scores": {
+    "lane_gate": {
+      "joint_nll": 4.077333504903713,
+      "zone_given_person_nll": 1.701490113614219,
+      "transverse_lane_given_person_nll": 0.7926157807263227,
+      "depth_given_person_nll": 0.906349681854029,
+      "top5_all": 0.19454417894432752,
+      "top5_attacking_third_named": 0.4792030250145433
+    },
+    "player_gate": {
+      "joint_nll": 4.083158710562049,
+      "zone_given_person_nll": 1.7073153192725554,
+      "transverse_lane_given_person_nll": 0.7984409863846588,
+      "depth_given_person_nll": 0.9061398858373988,
+      "top5_all": 0.19392513722091537,
+      "top5_attacking_third_named": 0.477021524141943
+    },
+    "own_match_history": {
+      "joint_nll": 4.086434394251933,
+      "zone_given_person_nll": 1.7105910029624412,
+      "transverse_lane_given_person_nll": 0.8017166700745443,
+      "depth_given_person_nll": 0.9061968074916334,
+      "top5_all": 0.1956584540464694,
+      "top5_attacking_third_named": 0.4758580570098895
+    },
+    "no_match_dispersion": {
+      "joint_nll": 4.077968158056135,
+      "zone_given_person_nll": 1.7021247667666393,
+      "transverse_lane_given_person_nll": 0.7932504338787433,
+      "depth_given_person_nll": 0.9064181465658213,
+      "top5_all": 0.19392513722091537,
+      "top5_attacking_third_named": 0.4825479930191972
+    },
+    "no_live_disagreement": {
+      "joint_nll": 4.078661811983643,
+      "zone_given_person_nll": 1.702818420694149,
+      "transverse_lane_given_person_nll": 0.7939440878062525,
+      "depth_given_person_nll": 0.9062961608425575,
+      "top5_all": 0.19458544839255498,
+      "top5_attacking_third_named": 0.477021524141943
+    },
+    "linear_logit": {
+      "joint_nll": 4.079553067510579,
+      "zone_given_person_nll": 1.7037096762210857,
+      "transverse_lane_given_person_nll": 0.7948353433331894,
+      "depth_given_person_nll": 0.9063637506773885,
+      "top5_all": 0.19380132887623291,
+      "top5_attacking_third_named": 0.48065735892961026
+    },
+    "two_marginal": {
+      "joint_nll": 4.094577566561631,
+      "zone_given_person_nll": 1.7187341752721372,
+      "transverse_lane_given_person_nll": 0.8115060849795801,
+      "depth_given_person_nll": 0.905230914478099,
+      "top5_all": 0.1936775205315505,
+      "top5_attacking_third_named": 0.4800756253635835
+    }
+  },
+  "paired_improvements": {
+    "lane_gate_vs_two_marginal": {
+      "joint_nll": {
+        "gain": 0.017244061657918287,
+        "pair95": [
+          0.0117652245987806,
+          0.022638353456635053
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.017244061657918325,
+        "pair95": [
+          0.011765224598780634,
+          0.02263835345663519
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.01889030425325751,
+        "pair95": [
+          0.013771906159364484,
+          0.023880183945169046
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.0011187673759300006,
+        "pair95": [
+          -0.002034811289814667,
+          -0.00018360481210248639
+        ]
+      },
+      "top5_all": {
+        "gain": 0.0008666584127770212,
+        "pair95": [
+          -0.00363098973783167,
+          0.005530385782675586
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": -0.0008726003490401396,
+        "pair95": [
+          -0.009162114290782838,
+          0.007314644190973461
+        ]
+      }
+    },
+    "lane_gate_vs_own_match_history": {
+      "joint_nll": {
+        "gain": 0.009100889348221826,
+        "pair95": [
+          0.0051640117290450175,
+          0.012771586231684657
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.009100889348222127,
+        "pair95": [
+          0.0051640117290454035,
+          0.012771586231685134
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.009100889348222075,
+        "pair95": [
+          0.005164011729045296,
+          0.012771586231685061
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.00015287436239510608,
+        "pair95": [
+          -0.0005174726152522443,
+          0.00019529927493829136
+        ]
+      },
+      "top5_all": {
+        "gain": -0.0011142751021418844,
+        "pair95": [
+          -0.00433052383975555,
+          0.002144780965667256
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.0033449680046538687,
+        "pair95": [
+          -0.002762531493643352,
+          0.009529420613367185
+        ]
+      }
+    },
+    "lane_gate_vs_player_gate": {
+      "joint_nll": {
+        "gain": 0.005825205658336018,
+        "pair95": [
+          0.0031245991747848893,
+          0.00859888769054373
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.005825205658336107,
+        "pair95": [
+          0.0031245991747848017,
+          0.008598887690544033
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.005825205658336174,
+        "pair95": [
+          0.0031245991747848732,
+          0.008598887690544024
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.0002097960166296778,
+        "pair95": [
+          -0.0004299285269177955,
+          2.9232260352474208e-06
+        ]
+      },
+      "top5_all": {
+        "gain": 0.000619041723412158,
+        "pair95": [
+          -0.001905199784287002,
+          0.0030299858511047906
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.002181500872600349,
+        "pair95": [
+          -0.0042907377429150404,
+          0.008422209003936415
+        ]
+      }
+    },
+    "lane_gate_vs_no_match_dispersion": {
+      "joint_nll": {
+        "gain": 0.0006346531524206054,
+        "pair95": [
+          -0.0013118480269280026,
+          0.0023888598217701373
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.0006346531524207322,
+        "pair95": [
+          -0.0013118480269275446,
+          0.002388859821770332
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.0006346531524207169,
+        "pair95": [
+          -0.0013118480269276838,
+          0.002388859821770369
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": 6.846471179256563e-05,
+        "pair95": [
+          -6.21092581891009e-05,
+          0.0002030962507873856
+        ]
+      },
+      "top5_all": {
+        "gain": 0.000619041723412158,
+        "pair95": [
+          -0.001505899377831289,
+          0.0028724850749172583
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": -0.0033449680046538687,
+        "pair95": [
+          -0.00829405147917737,
+          0.0008358205942049392
+        ]
+      }
+    },
+    "lane_gate_vs_no_live_disagreement": {
+      "joint_nll": {
+        "gain": 0.0013283070799302238,
+        "pair95": [
+          0.00023732862465196628,
+          0.0024504904052626373
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.0013283070799301581,
+        "pair95": [
+          0.0002373286246519449,
+          0.0024504904052626056
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.0013283070799302355,
+        "pair95": [
+          0.00023732862465192608,
+          0.0024504904052626932
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -5.352101147138256e-05,
+        "pair95": [
+          -0.0001586756642872457,
+          5.169875974337845e-05
+        ]
+      },
+      "top5_all": {
+        "gain": -4.1269448227477196e-05,
+        "pair95": [
+          -0.0014645596471014577,
+          0.0014619899355091718
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.002181500872600349,
+        "pair95": [
+          -0.001296351123869924,
+          0.005666659435172059
+        ]
+      }
+    },
+    "lane_gate_vs_linear_logit": {
+      "joint_nll": {
+        "gain": 0.0022195626068666563,
+        "pair95": [
+          0.0004457860898079269,
+          0.003942369545185954
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.0022195626068667548,
+        "pair95": [
+          0.00044578608980817445,
+          0.003942369545185899
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.0022195626068668766,
+        "pair95": [
+          0.000445786089808338,
+          0.003942369545186067
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": 1.4068823359865677e-05,
+        "pair95": [
+          -0.00015650164381410408,
+          0.00019159820527745594
+        ]
+      },
+      "top5_all": {
+        "gain": 0.0007428500680945896,
+        "pair95": [
+          -0.0017636686484410926,
+          0.003299299041621565
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": -0.0014543339150668994,
+        "pair95": [
+          -0.0061238660597039765,
+          0.0023997730574367017
+        ]
+      }
+    },
+    "linear_logit_vs_two_marginal": {
+      "joint_nll": {
+        "gain": 0.01502449905105163,
+        "pair95": [
+          0.010324990052493507,
+          0.01974145749207376
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.015024499051051571,
+        "pair95": [
+          0.010324990052493356,
+          0.019741457492073455
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.016670741646390635,
+        "pair95": [
+          0.012377994612031599,
+          0.020979792665930926
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.0011328361992898662,
+        "pair95": [
+          -0.002085937166065671,
+          -0.00017227805824832358
+        ]
+      },
+      "top5_all": {
+        "gain": 0.0001238083446824316,
+        "pair95": [
+          -0.004220465673399134,
+          0.004727831374942875
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.0005817335660267597,
+        "pair95": [
+          -0.0075314610876546974,
+          0.00912436243879318
+        ]
+      }
+    },
+    "no_match_dispersion_vs_own_match_history": {
+      "joint_nll": {
+        "gain": 0.00846623619580122,
+        "pair95": [
+          0.0047773243314565665,
+          0.012221476368344522
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.008466236195801396,
+        "pair95": [
+          0.004777324331456913,
+          0.012221476368344553
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.008466236195801358,
+        "pair95": [
+          0.004777324331457026,
+          0.012221476368344556
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.0002213390741876717,
+        "pair95": [
+          -0.000625842953919685,
+          0.00015317410475842314
+        ]
+      },
+      "top5_all": {
+        "gain": -0.0017333168255540424,
+        "pair95": [
+          -0.004727558870777518,
+          0.0011439576857943416
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.006689936009307737,
+        "pair95": [
+          0.0002840224332034653,
+          0.013794351112760674
+        ]
+      }
+    }
+  }
+}

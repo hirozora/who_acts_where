@@ -1,0 +1,8 @@
+
+2026-12-02T02:23:48+00:00 /mnt/sdb/li/anaconda3/bin/python transitions.py confirm --layer A
+confirm wy eng
+confirm wy fra
+confirm wy ger
+confirm wy ita
+confirm wy esp
+{"shift_player_episodes": 0, "distinct_matched_teammate_windows": 918, "distinct_eligible_teammate_windows": 5011, "substitutions_all": 6252, "substitutions_unnamed": 0, "scored_same_role_actions": 25172, "same_role_primary_subs": 2918, "selected_model": "R1", "shift_discount": null}

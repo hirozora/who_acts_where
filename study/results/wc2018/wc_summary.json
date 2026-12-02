@@ -1,0 +1,22 @@
+[
+  {
+    "rule": "primary",
+    "all_links": 36978,
+    "identified": 36433,
+    "matches": 64,
+    "disagreements": 1328,
+    "fraction": 0.03645047072708808,
+    "lower": 0.03299387845678758,
+    "upper": 0.03992773433420158
+  },
+  {
+    "rule": "tight",
+    "all_links": 11630,
+    "identified": 11460,
+    "matches": 64,
+    "disagreements": 322,
+    "fraction": 0.028097731239092497,
+    "lower": 0.024847196143353525,
+    "upper": 0.03151323589168173
+  }
+]

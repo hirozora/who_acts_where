@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-02T02:29:56+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "inference.py",
+    "--stage",
+    "confirm",
+    "--thresholds",
+    "/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/freeze/thresholds.json",
+    "--root",
+    "/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study"
+  ],
+  "outputs": [
+    "results/confirm/statistics/wys_contrasts.csv",
+    "results/confirm/statistics/wys_hypotheses.csv",
+    "results/confirm/statistics/wys_cohort.csv",
+    "results/confirm/statistics/sb_contrasts.csv",
+    "results/confirm/statistics/sb_hypotheses.csv",
+    "results/confirm/statistics/sb_cohort.csv"
+  ]
+}

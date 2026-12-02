@@ -1,0 +1,17 @@
+{
+  "source": "Spain",
+  "end_exclusive": "2018-03-01",
+  "fixtures": 257,
+  "evaluation_fixtures": 127,
+  "actions": 284656,
+  "passes": 212222,
+  "substitutions": 1476,
+  "kickoff_excluded_at_half": 423,
+  "kickoff_excluded_after_conceding": 222,
+  "kickoff_rule": "first retained event in half at 0\u201315s, or first retained event after one goal conceded; five pass types originating at x,y in [48,52] percent. Other coded restart types are outside the five types. Untagged/offset restarts may remain.",
+  "pre_december_provider_coordinate_check": {
+    "goalkeeper_mean_x_percent": 12.367713004484305
+  },
+  "roster_clock": "substitution minute closes at (m+1)*60",
+  "half_end": "last observed event or regulation"
+}

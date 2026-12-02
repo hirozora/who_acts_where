@@ -1,0 +1,33 @@
+{
+  "legacy_input_files": [
+    "data/processed/England_train/actions.parquet",
+    "data/processed/England_train/onpitch.parquet"
+  ],
+  "previous_outcomes_predictions_or_checkpoints_read": false,
+  "raw_development_matches": 266,
+  "warmup_matches": 88,
+  "raw_first_half_events": 154708,
+  "raw_marks_with_unattributed_actor_excluded": 1471,
+  "legacy_panel_matches": 178,
+  "legacy_team_cut_windows": 712,
+  "compared_event_fields": [
+    "match_id",
+    "event_id",
+    "event_sec",
+    "zone",
+    "team_id",
+    "player_id"
+  ],
+  "active_named_player_windows": 7831,
+  "raw_legacy_bitwise_fields": [
+    "ids",
+    "roles",
+    "recent",
+    "named_targets",
+    "historical_counts",
+    "role_prior",
+    "prior"
+  ],
+  "other_targets": 173,
+  "targets_including_other": 64910
+}

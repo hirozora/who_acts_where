@@ -1,0 +1,127 @@
+{
+  "frozen_utc": "2026-12-01T16:33:20.013915+00:00",
+  "checks": {
+    "wy_eng_pass": {
+      "early": {
+        "matches": 69,
+        "events": 18744,
+        "windows": 276
+      },
+      "late": {
+        "matches": 69,
+        "events": 16989,
+        "windows": 276
+      },
+      "cold_actions": 1724
+    },
+    "wy_eng_all": {
+      "early": {
+        "matches": 69,
+        "events": 24922,
+        "windows": 276
+      },
+      "late": {
+        "matches": 69,
+        "events": 23154,
+        "windows": 276
+      },
+      "cold_actions": 2548,
+      "legacy_matched_rows": 276
+    },
+    "wy_fra_pass": {
+      "early": {
+        "matches": 40,
+        "events": 11036,
+        "windows": 160
+      },
+      "late": {
+        "matches": 40,
+        "events": 9688,
+        "windows": 160
+      },
+      "cold_actions": 1005
+    },
+    "wy_fra_all": {
+      "early": {
+        "matches": 40,
+        "events": 14652,
+        "windows": 160
+      },
+      "late": {
+        "matches": 40,
+        "events": 13462,
+        "windows": 160
+      },
+      "cold_actions": 1508,
+      "legacy_matched_rows": 160
+    },
+    "wy_ger_pass": {
+      "early": {
+        "matches": 36,
+        "events": 9679,
+        "windows": 144
+      },
+      "late": {
+        "matches": 36,
+        "events": 9082,
+        "windows": 144
+      },
+      "cold_actions": 871
+    },
+    "wy_ger_all": {
+      "early": {
+        "matches": 36,
+        "events": 12901,
+        "windows": 144
+      },
+      "late": {
+        "matches": 36,
+        "events": 12461,
+        "windows": 144
+      },
+      "cold_actions": 1325,
+      "legacy_matched_rows": 144
+    },
+    "sb_eng_pass": {
+      "early": {
+        "matches": 150,
+        "events": 40627,
+        "windows": 596
+      },
+      "late": {
+        "matches": 150,
+        "events": 37370,
+        "windows": 600
+      },
+      "cold_actions": 3765
+    },
+    "sb_fra_pass": {
+      "early": {
+        "matches": 149,
+        "events": 43452,
+        "windows": 596
+      },
+      "late": {
+        "matches": 149,
+        "events": 39265,
+        "windows": 596
+      },
+      "cold_actions": 4218
+    }
+  },
+  "confirmation": {
+    "leagues": [
+      "ita",
+      "esp"
+    ],
+    "start": "2017-12-01",
+    "stop_exclusive": "2018-03-01",
+    "counts": [
+      121,
+      127
+    ],
+    "primary_mark": "pass",
+    "bootstrap_reps": 5000,
+    "adjustment": "Holm"
+  }
+}

@@ -1,0 +1,3 @@
+
+2026-12-02T02:28:58+00:00 /mnt/sdb/li/anaconda3/bin/python inference.py --stage confirm --thresholds /home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/freeze/thresholds.json --root /home/li/football/onball_participation/ads_research_review/claude_assessment/full_study
+confirm: /home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/results/confirm/statistics

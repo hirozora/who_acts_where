@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+cache/
+raw/
+data/
+models/
+results/
+logs/
+*.log
+*.tmp
+STATUS.md
+FROZEN.json

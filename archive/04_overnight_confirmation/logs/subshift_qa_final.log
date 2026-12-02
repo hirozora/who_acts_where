@@ -1,0 +1,35 @@
+{
+  "clock_edges": "passed",
+  "wys": {
+    "fixtures": 7,
+    "substitutions": 36,
+    "view_forecasts": 36,
+    "matched": 34,
+    "future_batches": 0,
+    "actions": 247
+  },
+  "sb": {
+    "fixtures": 10,
+    "substitutions": 39,
+    "view_forecasts": 117,
+    "matched": 108,
+    "future_batches": 0,
+    "actions": 203
+  },
+  "denominators": {
+    "matches": 10,
+    "substitutions": 41,
+    "prefixes": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "strict_role_cases": {
+      "out_only": 41
+    },
+    "archive_role_cases": {
+      "both": 41
+    }
+  }
+}

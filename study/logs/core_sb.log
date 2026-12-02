@@ -1,0 +1,11 @@
+Fitting sb gate
+Fitting sb mlp
+/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/core.py:250: RuntimeWarning: divide by zero encountered in log
+  by_actor=-(y.sum(-1)*np.log(np.maximum(m,1e-100))).sum(1)
+/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/core.py:250: RuntimeWarning: invalid value encountered in multiply
+  by_actor=-(y.sum(-1)*np.log(np.maximum(m,1e-100))).sum(1)
+/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/core.py:251: RuntimeWarning: divide by zero encountered in log
+  loss=-(y*np.log(np.maximum(table,1e-100))).sum((1,2))
+/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/core.py:251: RuntimeWarning: invalid value encountered in multiply
+  loss=-(y*np.log(np.maximum(table,1e-100))).sum((1,2))
+sb dev: 4400 model-windows, 50 matches

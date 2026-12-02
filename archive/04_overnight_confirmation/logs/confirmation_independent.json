@@ -1,0 +1,88 @@
+{
+  "ita": {
+    "regular/coarse/early/pregame_matched/events": {
+      "matches": 121,
+      "effective_matches": 121,
+      "n": 33374,
+      "old": 4.031457242436701,
+      "new": 3.9492893541181453,
+      "gain": 0.08216788831855577,
+      "lo": 0.0705800985875099,
+      "hi": 0.09441248367146753,
+      "p_centered": 0.0001999600079984003
+    },
+    "sub/coarse/all/0/15/C-B/nll_sum": {
+      "matches": 121,
+      "effective_matches": 121,
+      "n": 3680,
+      "old": 1.8646736160825983,
+      "new": 1.854569750701521,
+      "gain": 0.010103865381077472,
+      "lo": 0.0015699221315304648,
+      "hi": 0.019002176179101462,
+      "p_centered": 0.021195760847830435
+    }
+  },
+  "esp": {
+    "regular/coarse/early/pregame_matched/events": {
+      "matches": 127,
+      "effective_matches": 127,
+      "n": 33960,
+      "old": 4.045383913817463,
+      "new": 3.977119416768338,
+      "gain": 0.06826449704912671,
+      "lo": 0.05933985855332861,
+      "hi": 0.07783045066537773,
+      "p_centered": 0.0001999600079984003
+    },
+    "sub/coarse/all/0/15/C-B/nll_sum": {
+      "matches": 127,
+      "effective_matches": 127,
+      "n": 3319,
+      "old": 1.8997570966708652,
+      "new": 1.8950988671539912,
+      "gain": 0.004658229516874127,
+      "lo": -0.0032648194670852958,
+      "hi": 0.012413660316720145,
+      "p_centered": 0.24135172965406917
+    }
+  },
+  "equal": {
+    "regular/coarse/early/pregame_matched/events": {
+      "matches": 248,
+      "effective_matches": 248,
+      "n": 67334,
+      "old": 4.038420578127082,
+      "new": 3.963204385443242,
+      "gain": 0.07521619268384125,
+      "lo": 0.06789876856264164,
+      "hi": 0.08281404395678861,
+      "p_centered": 0.0001999600079984003,
+      "p_holm": 0.0003999200159968006,
+      "reject_05": true
+    },
+    "sub/coarse/all/0/15/C-B/nll_sum": {
+      "matches": 248,
+      "effective_matches": 248,
+      "n": 6999,
+      "old": 1.8822153563767317,
+      "new": 1.8748343089277562,
+      "gain": 0.007381047448975799,
+      "lo": 0.0016390213512400198,
+      "hi": 0.013353944776484453,
+      "p_centered": 0.013797240551889621,
+      "p_holm": 0.013797240551889621,
+      "reject_05": true
+    }
+  },
+  "qa": {
+    "matched_primary_csv": true,
+    "bootstrap_seeds": [
+      20261202,
+      20261203
+    ],
+    "replicates": 5000,
+    "weighting": "equal country, within-country ratio of sums",
+    "data_inputs": "Four per-match pass score files; compared combined values with primary.csv."
+  }
+}

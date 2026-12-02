@@ -1,0 +1,62 @@
+eng: 2015-09-14, 50 fixtures
+eng: 2015-10-25, 100 fixtures
+eng: 2015-12-07, 150 fixtures
+eng: 2016-01-03, 200 fixtures
+eng: 2016-01-12, 203 fixtures
+eng: 2016-02-07, 250 fixtures
+eng: 2016-03-20, 303 fixtures
+eng: 2016-04-30, 352 fixtures
+{
+  "league": "eng",
+  "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "dates": [
+    "2015-08-08",
+    "2016-05-17"
+  ],
+  "row_counts": {
+    "fixtures": 380,
+    "actions": 329685,
+    "roster": 10613,
+    "positions": 27952,
+    "subs": 2109,
+    "halves": 760
+  },
+  "source_checks": {
+    "pass_type_Kick Off": 1777,
+    "pass_type_Regular": 287028,
+    "pass_type_Recovery": 39385,
+    "pass_type_Corner": 4107,
+    "pass_type_Goal Kick": 6341,
+    "pass_type_Throw-in": 17559,
+    "pass_type_Free Kick": 9150,
+    "player_off": 145,
+    "player_on": 144,
+    "pass_type_Interception": 3272,
+    "sub_role_unknown": 231,
+    "red_card_events": 59,
+    "sub_with_prior_strict_snapshot": 0,
+    "sub_role_earlier_dates": 1878
+  },
+  "development_position_means": {
+    "Left Back": {
+      "x": 60.93914701130834,
+      "y": 11.722332794830303
+    },
+    "Right Back": {
+      "x": 61.99658836331045,
+      "y": 68.36886641490122
+    },
+    "Goalkeeper": {
+      "x": 12.578063434399887,
+      "y": 41.009906385357134
+    }
+  },
+  "notes": [
+    "Only provider Pass excluding five named dead-ball restarts. The start location is used.",
+    "Coordinates point toward increasing x with left flank at low y. z = 3*x_bin + y_bin.",
+    "Strict fine role consists of Starting XI and Tactical Shift snapshots in event index order.",
+    "Archive fine role uses retrospective lineup intervals, generally at whole seconds.",
+    "Entrant coarse role is the latest previously announced tactic or the mode of this player’s pass-event roles in this league on strictly earlier dates. Unseen players use UNK.",
+    "Roster intervals use substitution, card, and Player Off/On events, from start_seq inclusive to end_seq exclusive. Compare (period,t) at clock cutoffs to avoid first-half stoppage overlap. reg_start_t/reg_end_t give regulation-only exposure."
+  ]
+}

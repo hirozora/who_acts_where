@@ -1,0 +1,4 @@
+source,case,league,date,match_id,team_id,player_id,minute,events,reference_nll,model_nll,description
+wys,substitute,esp,2017-10-01,2565608,674,265864,71.0,2,1.985264821061452,1.9172147786022773,outgoing prefix events=36
+sb,substitute,esp,2015-10-02,3825613,216,23416,67.0,6,1.7334242260219537,1.7252085325948616,outgoing prefix events=16
+sb,announced_shift,esp,2015-10-02,3825613,209,6797,46.100633333333334,9,2.3496934275400942,2.020721151873123,role 15 to 13; discount=0

@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-02T02:25:58+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "downstream.py",
+    "confirm",
+    "wys"
+  ],
+  "outputs": [
+    "results/confirm/wys/actor_identification_matches.parquet",
+    "results/confirm/wys/attribution_risk_histograms.parquet",
+    "results/confirm/wys/downstream_eligibility.csv",
+    "results/confirm/wys/downstream_metrics.csv"
+  ]
+}

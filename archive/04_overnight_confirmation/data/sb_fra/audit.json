@@ -1,0 +1,54 @@
+{
+  "league": "fra",
+  "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "dates": [
+    "2015-08-07",
+    "2016-05-14"
+  ],
+  "row_counts": {
+    "fixtures": 377,
+    "actions": 333356,
+    "roster": 10984,
+    "positions": 37862,
+    "subs": 2185,
+    "halves": 754
+  },
+  "source_checks": {
+    "pass_type_Kick Off": 1692,
+    "pass_type_Regular": 293244,
+    "pass_type_Recovery": 37609,
+    "pass_type_Free Kick": 11159,
+    "pass_type_Throw-in": 18346,
+    "pass_type_Goal Kick": 6098,
+    "pass_type_Interception": 2503,
+    "pass_type_Corner": 3588,
+    "red_card_events": 117,
+    "player_off": 512,
+    "player_on": 505,
+    "sub_role_unknown": 222,
+    "sub_with_prior_strict_snapshot": 0,
+    "sub_role_earlier_dates": 1963
+  },
+  "development_position_means": {
+    "Right Back": {
+      "x": 59.913664596273215,
+      "y": 68.96243586281352
+    },
+    "Left Back": {
+      "x": 58.46475793857352,
+      "y": 10.946486205101499
+    },
+    "Goalkeeper": {
+      "x": 13.340863787375422,
+      "y": 41.03466705185613
+    }
+  },
+  "notes": [
+    "Only provider Pass excluding five named dead-ball restarts. The start location is used.",
+    "Coordinates point toward increasing x with left flank at low y. z = 3*x_bin + y_bin.",
+    "Strict fine role consists of Starting XI and Tactical Shift snapshots in event index order.",
+    "Archive fine role uses retrospective lineup intervals, generally at whole seconds.",
+    "Entrant coarse role is the latest previously announced tactic or the mode of this player’s pass-event roles in this league on strictly earlier dates. Unseen players use UNK.",
+    "Roster intervals use substitution, card, and Player Off/On events, from start_seq inclusive to end_seq exclusive. Compare (period,t) at clock cutoffs to avoid first-half stoppage overlap. reg_start_t/reg_end_t give regulation-only exposure."
+  ]
+}

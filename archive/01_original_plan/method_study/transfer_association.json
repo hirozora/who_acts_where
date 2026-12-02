@@ -1,0 +1,291 @@
+{
+  "design": "Post-hoc association replay in two previously examined December 2017 panels. Identical named actor and team nine-zone forecast marginals and identical nine OTHER cells in every competing table. IPF retains each named table's original cross-product odds ratios. English calendar gate fitted on 52 source games through November 29. All shared prior forms, other hyperparameters and fixed lateral/depth strengths are previously chosen settings. No French/German fitting. December outcomes only used for scoring and strictly later dates' rolling priors. Game-clustered 5000 paired pointwise percentile bootstrap draws, seed 19122026.",
+  "inputs": {
+    "calendar_gate": "onball_participation/ads_research_review/method_study/calendar_gate_fits.json",
+    "axis": "onball_participation/ads_research_review/method_study/window_axis_shrinkage.json",
+    "fr_manifest": "scene_regularity_release/configs/manifests/France_nontest.json",
+    "fr_data": "scene_regularity_release/data/processed/France_nontest",
+    "fr_reference": "onball_participation/ads_research_review/method_study/france_joint.json",
+    "de_manifest": "scene_regularity_release/configs/manifests/Germany_model_train.json",
+    "de_data": "scene_regularity_release/data/processed/Germany_nontest",
+    "de_reference": "onball_participation/ads_research_review/method_study/germany_ablations.json"
+  },
+  "France": {
+    "sample": {
+      "matches": 40,
+      "team_windows": 160,
+      "actions": 14652,
+      "attacking_third_actions": 3422,
+      "other_actions": 56
+    },
+    "checks": {
+      "gate": {
+        "iterations": 1,
+        "max_row_marginal_absolute_error": 0.0,
+        "max_column_marginal_absolute_error": 0.0,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 0.0
+      },
+      "pregame": {
+        "iterations": 31,
+        "max_row_marginal_absolute_error": 5.551115123125783e-17,
+        "max_column_marginal_absolute_error": 9.633960296184796e-14,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 2.9837243786801082e-15
+      },
+      "fixed_lane_depth": {
+        "iterations": 49,
+        "max_row_marginal_absolute_error": 5.551115123125783e-17,
+        "max_column_marginal_absolute_error": 6.941669461468791e-14,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 4.277828091758806e-15
+      },
+      "two_marginal": {
+        "iterations": 47,
+        "max_row_marginal_absolute_error": 4.163336342344337e-17,
+        "max_column_marginal_absolute_error": 8.565370634983083e-14,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 4.687222832089333e-15
+      }
+    },
+    "scores": {
+      "gate": {
+        "joint_nll": 4.042580918149303,
+        "attacking_third_top5": 0.47866744593804794
+      },
+      "pregame": {
+        "joint_nll": 4.1188050444168836,
+        "attacking_third_top5": 0.4374634716540035
+      },
+      "fixed_lane_depth": {
+        "joint_nll": 4.062109000798692,
+        "attacking_third_top5": 0.4637638807714787
+      },
+      "two_marginal": {
+        "joint_nll": 4.064372989552564,
+        "attacking_third_top5": 0.4678550555230859
+      }
+    },
+    "paired_gains": {
+      "gate_over_pregame": {
+        "joint_nll": {
+          "gain": 0.07622412626757956,
+          "paired_match_95": [
+            0.05488154873068533,
+            0.09904972368283946
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.04120397428404442,
+          "paired_match_95": [
+            0.022255077723990328,
+            0.06224211179045463
+          ]
+        }
+      },
+      "fixed_lane_depth_over_pregame": {
+        "joint_nll": {
+          "gain": 0.05669604361819117,
+          "paired_match_95": [
+            0.03923509973033567,
+            0.0747914265783008
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.026300409117475162,
+          "paired_match_95": [
+            0.005310067450870163,
+            0.04820845599890115
+          ]
+        }
+      },
+      "two_marginal_over_pregame": {
+        "joint_nll": {
+          "gain": 0.05443205486431938,
+          "paired_match_95": [
+            0.037415992303390905,
+            0.07275064836634577
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.030391583869082407,
+          "paired_match_95": [
+            0.009264397357694765,
+            0.05276905623944424
+          ]
+        }
+      },
+      "gate_over_fixed_lane_depth": {
+        "joint_nll": {
+          "gain": 0.019528082649388386,
+          "paired_match_95": [
+            0.01332200346878393,
+            0.02618098125012912
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.014903565166569257,
+          "paired_match_95": [
+            0.0040184850685586245,
+            0.025686736218206663
+          ]
+        }
+      },
+      "gate_over_two_marginal": {
+        "joint_nll": {
+          "gain": 0.021792071403260175,
+          "paired_match_95": [
+            0.015295218861532792,
+            0.028805814719915706
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.01081239041496201,
+          "paired_match_95": [
+            -0.0011746765793200812,
+            0.022323200885292382
+          ]
+        }
+      }
+    }
+  },
+  "Germany": {
+    "sample": {
+      "matches": 36,
+      "team_windows": 144,
+      "actions": 12901,
+      "attacking_third_actions": 3077,
+      "other_actions": 75
+    },
+    "checks": {
+      "gate": {
+        "iterations": 1,
+        "max_row_marginal_absolute_error": 0.0,
+        "max_column_marginal_absolute_error": 0.0,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 0.0
+      },
+      "pregame": {
+        "iterations": 43,
+        "max_row_marginal_absolute_error": 4.163336342344337e-17,
+        "max_column_marginal_absolute_error": 6.408762409648716e-14,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 4.454769886308441e-15
+      },
+      "fixed_lane_depth": {
+        "iterations": 49,
+        "max_row_marginal_absolute_error": 5.551115123125783e-17,
+        "max_column_marginal_absolute_error": 6.455946888195285e-14,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 5.218048215738236e-15
+      },
+      "two_marginal": {
+        "iterations": 49,
+        "max_row_marginal_absolute_error": 5.551115123125783e-17,
+        "max_column_marginal_absolute_error": 6.96942503708442e-14,
+        "max_other_cell_absolute_error": 0.0,
+        "max_adjacent_named_log_odds_ratio_error": 5.245803791353865e-15
+      }
+    },
+    "scores": {
+      "gate": {
+        "joint_nll": 4.081314744788453,
+        "attacking_third_top5": 0.4650633734156646
+      },
+      "pregame": {
+        "joint_nll": 4.160828876465652,
+        "attacking_third_top5": 0.4276893077673058
+      },
+      "fixed_lane_depth": {
+        "joint_nll": 4.0988904062142835,
+        "attacking_third_top5": 0.4566135846603835
+      },
+      "two_marginal": {
+        "joint_nll": 4.101105603055695,
+        "attacking_third_top5": 0.4549886252843679
+      }
+    },
+    "paired_gains": {
+      "gate_over_pregame": {
+        "joint_nll": {
+          "gain": 0.07951413167719767,
+          "paired_match_95": [
+            0.055418514564315395,
+            0.10326527335322831
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.03737406564835879,
+          "paired_match_95": [
+            0.018474233506509948,
+            0.0577363888680183
+          ]
+        }
+      },
+      "fixed_lane_depth_over_pregame": {
+        "joint_nll": {
+          "gain": 0.06193847025136759,
+          "paired_match_95": [
+            0.040827108381920975,
+            0.08285658186554178
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.028924276893077673,
+          "paired_match_95": [
+            0.009286577983125625,
+            0.05034262505774209
+          ]
+        }
+      },
+      "two_marginal_over_pregame": {
+        "joint_nll": {
+          "gain": 0.05972327340995779,
+          "paired_match_95": [
+            0.03911777719604319,
+            0.0804219383010174
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.027299317517062074,
+          "paired_match_95": [
+            0.008355433568629028,
+            0.048866635377660186
+          ]
+        }
+      },
+      "gate_over_fixed_lane_depth": {
+        "joint_nll": {
+          "gain": 0.017575661425830093,
+          "paired_match_95": [
+            0.012625260130098214,
+            0.022647143802550326
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.008449788755281119,
+          "paired_match_95": [
+            -0.002669514613308524,
+            0.019849184981510115
+          ]
+        }
+      },
+      "gate_over_two_marginal": {
+        "joint_nll": {
+          "gain": 0.019790858267239888,
+          "paired_match_95": [
+            0.014465632118430001,
+            0.025571426661984777
+          ]
+        },
+        "attacking_third_top5": {
+          "gain": 0.010074748131296718,
+          "paired_match_95": [
+            0.00034584165953614564,
+            0.01994291686561382
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "input": {
+    "actions": "/home/li/football/scene_regularity_release/data/processed/England_train/actions.parquet",
+    "roster": "/home/li/football/scene_regularity_release/data/processed/England_train/onpitch.parquet"
+  },
+  "protocol": "England_train only. The first 88 matches initialize history, the next 111 calibrate parameters, and the last 67 provide exploratory scores. At minute 30 forecast the conditional zone of this player's eligible action in minutes 30\u201345.",
+  "support": {
+    "all_target_actions": 11920,
+    "scored_actions": 11827
+  },
+  "training": {
+    "common_prior_player_shrinkage": 20,
+    "common_prior_team_exponent": 0.25,
+    "common_lane_shrinkage": 10,
+    "common_depth_shrinkage": 80,
+    "single_axis_calibration_nll": 1.7302640221698258,
+    "templates": {
+      "select_only": {
+        "calibration_nll": 1.7568478458944545,
+        "previous_match_shrinkage": 3,
+        "prefix_likelihood_power": 0.25
+      },
+      "select_and_update": {
+        "calibration_nll": 1.7279823786746527,
+        "previous_match_shrinkage": 10,
+        "prefix_likelihood_power": 0.25
+      }
+    },
+    "calibration_grids": {
+      "match_shrinkage": [
+        3,
+        10,
+        30,
+        90
+      ],
+      "likelihood_power": [
+        0,
+        0.25,
+        0.5,
+        1
+      ]
+    }
+  },
+  "templates": "Same team and player; same first-half 0\u201345 min counts on earlier match dates as the single-axis model, one smoothed component per previous match with at least one observed action plus an ever-present common prior atom. The joint template-by-zone table is column-scaled to reproduce the exact single-axis zone marginal for every query.",
+  "prefix": "Identical individual counts [0,898) and [900,1798). Timestamp order within the prefix is ignored. Only roster broad role is read, never postgame fine_role.",
+  "models": {
+    "single_axis": "From the common prior, update lateral bands and depth within band with separate calibration-fitted concentrations.",
+    "select_only": "Fixed historical profiles; prefix multinomial likelihood changes their posterior weights, with no direct update of component locations.",
+    "fixed_weights_and_update": "Update each component with the same lane and depth concentrations as single_axis, retain its pre-prefix mixture weights.",
+    "select_and_update": "Match-specific lane and three conditional-depth Dirichlet priors; posterior mixture weights via the prefix integrated likelihood; update the same within-component counts once within the hierarchical model. Power 1 gives the usual Bayesian update."
+  },
+  "results": {
+    "all": {
+      "target_actions": 11827,
+      "players_with_target_summed_over_games": 1450,
+      "nll": {
+        "common_prior": 1.8160908583957065,
+        "single_axis": 1.7285970433919569,
+        "select_only": 1.7486973201170999,
+        "select_and_update": 1.7273729239174662,
+        "fixed_weights_and_update": 1.7285876854413147
+      },
+      "paired": {
+        "select_only_over_common_prior": {
+          "zone_nll_gain": 0.06739353827860671,
+          "lane_contribution": 0.06595953479569963,
+          "depth_given_lane_contribution": 0.0014340034829070604,
+          "paired_match_95": [
+            0.05346385879460512,
+            0.08185549488865562
+          ]
+        },
+        "select_only_over_single_axis": {
+          "zone_nll_gain": -0.020100276725142828,
+          "lane_contribution": -0.012515455483861824,
+          "depth_given_lane_contribution": -0.007584821241281004,
+          "paired_match_95": [
+            -0.02765733042017605,
+            -0.012467132717662203
+          ]
+        },
+        "select_and_update_over_single_axis": {
+          "zone_nll_gain": 0.0012241194744910995,
+          "lane_contribution": 0.0020670628153080387,
+          "depth_given_lane_contribution": -0.0008429433408169396,
+          "paired_match_95": [
+            -0.0009954806307709689,
+            0.0034226985123147853
+          ]
+        },
+        "select_and_update_over_fixed_weights_and_update": {
+          "zone_nll_gain": 0.0012147615238488464,
+          "lane_contribution": 0.0020670628153080474,
+          "depth_given_lane_contribution": -0.0008523012914592009,
+          "paired_match_95": [
+            -0.0010021621559420184,
+            0.0034204564927519427
+          ]
+        },
+        "fixed_weights_and_update_over_single_axis": {
+          "zone_nll_gain": 9.357950642252608e-06,
+          "lane_contribution": -8.246646885374145e-18,
+          "depth_given_lane_contribution": 9.357950642260888e-06,
+          "paired_match_95": [
+            -0.00026347379517385126,
+            0.0002790915447934145
+          ]
+        }
+      }
+    },
+    "at_least_five_previous_matches": {
+      "target_actions": 10580,
+      "players_with_target_summed_over_games": 1293,
+      "nll": {
+        "common_prior": 1.8034022731268189,
+        "single_axis": 1.7274668639498785,
+        "select_only": 1.7331728540005646,
+        "select_and_update": 1.7264686934648013,
+        "fixed_weights_and_update": 1.727443425831737
+      },
+      "paired": {
+        "select_only_over_common_prior": {
+          "zone_nll_gain": 0.07022941912625416,
+          "lane_contribution": 0.06907855075787031,
+          "depth_given_lane_contribution": 0.0011508683683838458,
+          "paired_match_95": [
+            0.05461124191702294,
+            0.08668427081230537
+          ]
+        },
+        "select_only_over_single_axis": {
+          "zone_nll_gain": -0.005705990050685964,
+          "lane_contribution": 0.0007115899665903523,
+          "depth_given_lane_contribution": -0.0064175800172763175,
+          "paired_match_95": [
+            -0.012546902843276983,
+            0.0012616020386881123
+          ]
+        },
+        "select_and_update_over_single_axis": {
+          "zone_nll_gain": 0.0009981704850771866,
+          "lane_contribution": 0.0022755402369032123,
+          "depth_given_lane_contribution": -0.0012773697518260257,
+          "paired_match_95": [
+            -0.0015594550644767475,
+            0.0035734706386691285
+          ]
+        },
+        "select_and_update_over_fixed_weights_and_update": {
+          "zone_nll_gain": 0.0009747323669354888,
+          "lane_contribution": 0.0022755402369032222,
+          "depth_given_lane_contribution": -0.0013008078699677334,
+          "paired_match_95": [
+            -0.0015439426574095725,
+            0.003530778168028921
+          ]
+        },
+        "fixed_weights_and_update_over_single_axis": {
+          "zone_nll_gain": 2.3438118141697795e-05,
+          "lane_contribution": -9.970232998789951e-18,
+          "depth_given_lane_contribution": 2.3438118141707793e-05,
+          "paired_match_95": [
+            -0.0002767838966591036,
+            0.0003254932330611206
+          ]
+        }
+      }
+    }
+  }
+}

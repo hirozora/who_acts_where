@@ -1,0 +1,50 @@
+{
+  "design": "England_train 266 games only; first 88 warmup, 52 fit the frozen calendar lane gate, next 59 fit one common dispersion parameter at fixed mean, final reused 67 for evaluation. Window score gives both teams and both team windows equal weight. At minute 15/30 forecasts define P(C | H,N=n) for every n; the realized total n indexes the conditional score only. The fixed mean and common roster/OTHER match prior forecasts. No volume model fitted. The historical hyperparameter recipes were previously developed on this dataset.",
+  "inputs": {
+    "data": "/home/li/football/scene_regularity_release/data/processed/England_train",
+    "gate": "/home/li/football/onball_participation/ads_research_review/method_study/calendar_gate_fits.json",
+    "joint": "/home/li/football/onball_participation/ads_research_review/window_joint.json"
+  },
+  "rho_intrawindow": 0.005893273254439423,
+  "concentration": 168.68498775221335,
+  "calibration_windows": 236,
+  "calibration_matches": 59,
+  "null": "independent multinomial draws at the same cell probabilities, rho=0",
+  "held": {
+    "matches": 67,
+    "team_windows": 268,
+    "actions": 24231,
+    "mean_window_nll_multinomial": 102.50989306215004,
+    "mean_window_nll_dirichlet_multinomial": 97.97925604907043,
+    "window_nll_gain_nats": {
+      "mean": 4.530637013079612,
+      "paired_match_95": [
+        3.7376052506823703,
+        5.368037058426105
+      ]
+    },
+    "common_marginal_event_nll": 4.079386865547579,
+    "mean_window_probability_two_distinct_action_slots_same_player_zone": {
+      "observed": 0.027702939364933843,
+      "multinomial": 0.02272955297580144,
+      "dirichlet_multinomial": 0.028488874763603213,
+      "observed_minus_multinomial": {
+        "mean": 0.004973386389132399,
+        "paired_match_95": [
+          0.004179432762208369,
+          0.005796705800721671
+        ]
+      }
+    },
+    "top5_named_full_pitch_count_conditional_central_80pct_interval": {
+      "multinomial": {
+        "empirical_coverage": 0.7276119402985075,
+        "mean_width_actions": 9.645522388059701
+      },
+      "dirichlet_multinomial": {
+        "empirical_coverage": 0.8022388059701493,
+        "mean_width_actions": 12.059701492537313
+      }
+    }
+  }
+}

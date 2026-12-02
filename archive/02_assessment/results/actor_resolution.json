@@ -1,0 +1,95 @@
+{
+  "note": "Downstream task: who performed an observed event, given its team, time and location?\n\nThis is the \"entity resolution\" step of event generators (ScoutGPT resolves the player by\na rule) and the core of actor-attribution checks in data quality control.\nSame England_train panel as window_roles.py / window_joint.py (88 / 111 / 67 matches;\ncuts 15 and 30 of the first half; prefix = previous 15 minutes with a 2 s embargo).\nEvery qualifying action of the team in the next 15 minutes whose actor is an active named\nplayer is resolved among the team's active named players.\n\nResolvers\n  table_pre    p(i | zone) proportional to share_i * p_pre(zone | i)    (pre-match table)\n  table_live   same with in-match shares and the review's in-match zone update (self_only)\n  rule_pre     nearest pre-match mean location (x, y) to the event's exact (x, y):\n               ScoutGPT-style rule using the player's history on earlier days\n  rule_live    nearest mean location of the player's prefix actions; players without prefix\n               actions use their pre-match mean\nPlayers with no earlier-day actions take their club x static-role mean location (part of the\nrule's definition). The rules see exact coordinates; the tables see only the 3x3 zone.\nTwo candidate sets: all active named players, or only those with the actor's static role\n(ScoutGPT generates the role first). Metrics: top-1 accuracy for all resolvers (ties for\nthe tables broken toward the lowest candidate index, ties for the rules impossible in\npractice) and per-action NLL for the tables.\n",
+  "settings": {
+    "pre_minutes": 90,
+    "live_pseudo": 80
+  },
+  "all": {
+    "actions": 24130,
+    "mean_candidates": 10.997016162453377,
+    "top1": {
+      "table_pre": 0.2558640696228761,
+      "table_live": 0.2743472855366763,
+      "rule_pre": 0.2963945296311645,
+      "rule_live": 0.3104019892250311
+    },
+    "nll": {
+      "table_pre": 1.9920543015732695,
+      "table_live": 1.9438333561737493
+    },
+    "differences": {
+      "top1_table_live_minus_table_pre": {
+        "diff": 0.018483215913800248,
+        "ci95": [
+          0.01276,
+          0.02438
+        ]
+      },
+      "top1_table_live_minus_rule_pre": {
+        "diff": -0.02204724409448819,
+        "ci95": [
+          -0.03147,
+          -0.01247
+        ]
+      },
+      "top1_table_live_minus_rule_live": {
+        "diff": -0.03605470368835474,
+        "ci95": [
+          -0.04415,
+          -0.02797
+        ]
+      },
+      "nll_gain_table_live_over_pre": {
+        "diff": 0.04822094539951992,
+        "ci95": [
+          0.03713,
+          0.0602
+        ]
+      }
+    }
+  },
+  "role": {
+    "actions": 24130,
+    "mean_candidates": 3.7976377952755906,
+    "top1": {
+      "table_pre": 0.513261500207211,
+      "table_live": 0.5383340240364691,
+      "rule_pre": 0.5353916286779942,
+      "rule_live": 0.5761292996270203
+    },
+    "nll": {
+      "table_pre": 1.038983767956648,
+      "table_live": 0.995949892748816
+    },
+    "differences": {
+      "top1_table_live_minus_table_pre": {
+        "diff": 0.025072523829258186,
+        "ci95": [
+          0.01712,
+          0.0334
+        ]
+      },
+      "top1_table_live_minus_rule_pre": {
+        "diff": 0.0029423953584749277,
+        "ci95": [
+          -0.00675,
+          0.01293
+        ]
+      },
+      "top1_table_live_minus_rule_live": {
+        "diff": -0.03779527559055118,
+        "ci95": [
+          -0.04738,
+          -0.02877
+        ]
+      },
+      "nll_gain_table_live_over_pre": {
+        "diff": 0.04303387520783212,
+        "ci95": [
+          0.0329,
+          0.05451
+        ]
+      }
+    }
+  }
+}

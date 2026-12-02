@@ -1,0 +1,17 @@
+{
+  "provider": "wys",
+  "scope": "one team-window M5 forward including feature construction from cached count sufficient statistics; excludes upstream event delivery, raw-event conversion, rebuilding past-date aggregate tables and disk I/O",
+  "service_latency_measured": false,
+  "clock": "time.perf_counter_ns wall clock",
+  "warmup": 32,
+  "n": 1000,
+  "cpu": "Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz",
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "milliseconds": {
+    "p50": 0.587444,
+    "p95": 0.68913645,
+    "p99": 0.7419137799999999
+  },
+  "delivery_assumption": "2 seconds of causal visibility lag before the model is invoked; not a provider latency measurement"
+}

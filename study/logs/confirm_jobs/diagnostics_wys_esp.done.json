@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-02T02:27:40+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "diagnostics.py",
+    "score",
+    "--source",
+    "wy",
+    "--league",
+    "esp",
+    "--stage",
+    "confirm"
+  ],
+  "outputs": [
+    "results/confirm/wys/esp/diagnostics_matches.csv"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-02T02:24:19+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "calibration.py",
+    "confirm",
+    "wys"
+  ],
+  "outputs": [
+    "results/confirm/wys/calibration_matches.csv"
+  ]
+}

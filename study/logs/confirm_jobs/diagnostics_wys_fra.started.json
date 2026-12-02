@@ -1,0 +1,1 @@
+{"time": "2026-12-02T02:24:46+00:00", "command": ["/mnt/sdb/li/anaconda3/bin/python", "diagnostics.py", "score", "--source", "wy", "--league", "fra", "--stage", "confirm"], "log": "/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/logs/confirm_diagnostics_wys_fra.log"}

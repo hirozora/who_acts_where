@@ -1,0 +1,39 @@
+{
+  "note": "How much room is left in the 'who' part (actor shares) of the joint forecast?\n\nReuses window_joint.py's actor-rate model on the same England_train panel:\n  pre-match rate  r_i = (prior count + s * club-role rate) / (prior minutes + s)\n  in-match rate       (prefix count + s' * r_i) / (prefix minutes on pitch + s')\n  probability         (1 - P_OTHER) * rate_i / sum of rates in the team window\nAdds a NON-CAUSAL reference: the same update using the player's actions and on-pitch\nminutes in the REST of the match (outside the prefix and the target window: remaining\nfirst-half minutes and the second half, match minutes 45-90), with and without the prefix.\nScored on named active players' future actions (the OTHER mass is identical in all models).\n",
+  "pseudo": {
+    "pre_minutes": 90,
+    "inmatch": 80,
+    "rest": 80,
+    "rest_prefix": 80
+  },
+  "named_actions": 24130,
+  "nll_named_actor": {
+    "pre": 2.361802493859674,
+    "inmatch": 2.359802155969392,
+    "rest": 2.3570781152755496,
+    "rest_prefix": 2.3561552342959877
+  },
+  "gains": {
+    "inmatch_over_pre": {
+      "gain": 0.0020003378902819983,
+      "ci95": [
+        0.00096,
+        0.00297
+      ]
+    },
+    "rest_over_inmatch": {
+      "gain": 0.0027240406938422055,
+      "ci95": [
+        0.0012,
+        0.00422
+      ]
+    },
+    "rest_prefix_over_inmatch": {
+      "gain": 0.0036469216734041263,
+      "ci95": [
+        0.00231,
+        0.00496
+      ]
+    }
+  }
+}

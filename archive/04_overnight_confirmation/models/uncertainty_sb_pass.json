@@ -1,0 +1,14 @@
+{
+  "rho": 0.005080498848170132,
+  "nb_size": 12.808990093108655,
+  "nb_coeff": [
+    4.1244872781765265,
+    -0.012325405092086678,
+    0.20242329928826946,
+    0.49088460259667044
+  ],
+  "mark": "pass",
+  "windows": 320,
+  "calibration_matches": 40,
+  "calibration_table": "models/regular_sb_pass_windows.parquet"
+}

@@ -1,0 +1,516 @@
+{
+  "domain": "England_train, previously inspected 67 matches",
+  "fitted_on_middle_111": {
+    "flat_lane_strength": 10,
+    "depth_strength": 64,
+    "own_match": {
+      "shrink": 5,
+      "strength": 20,
+      "evidence_weight": 0.5
+    },
+    "peer_weight": 0.125,
+    "variance_scale": 1.5,
+    "pregame_spread_median": 0.08503980044006529
+  },
+  "conditional_scores": {
+    "all": {
+      "events": 24130,
+      "zone_nll": {
+        "fixed_axis": 1.7182548519924594,
+        "own_match_history": 1.708506253044239,
+        "shared_match_history": 1.7083426904498598,
+        "matched_variance": 1.7179700835210192,
+        "calibrated_variance": 1.714366279138209,
+        "two_marginal": 1.7166835099127118
+      },
+      "nll_improvements_pointwise95": {
+        "calibrated_variance_over_fixed_axis": [
+          0.0038885728542505395,
+          0.0012031792445640543,
+          0.006594174660062681
+        ],
+        "own_match_history_over_fixed_axis": [
+          0.009748598948219942,
+          0.006781644765675392,
+          0.012794365854761557
+        ],
+        "own_match_history_over_two_marginal": [
+          0.008177256868472782,
+          0.0045634247023255275,
+          0.01182414987382242
+        ],
+        "own_match_history_over_calibrated_variance": [
+          0.005860026093969403,
+          0.004088284230727751,
+          0.007586166505646292
+        ],
+        "own_match_history_over_matched_variance": [
+          0.009463830476780217,
+          0.007353884753621685,
+          0.011589234606198312
+        ],
+        "shared_match_history_over_own_match_history": [
+          0.00016356259437951307,
+          -0.00021477402754144185,
+          0.0005744438855329508
+        ]
+      }
+    },
+    "at_most_four_past_actions": {
+      "events": 3342,
+      "zone_nll": {
+        "fixed_axis": 1.6457432252729731,
+        "own_match_history": 1.638946610234769,
+        "shared_match_history": 1.6390742809983203,
+        "matched_variance": 1.6455456851679355,
+        "calibrated_variance": 1.6410172978491162,
+        "two_marginal": 1.6442494443139963
+      },
+      "nll_improvements_pointwise95": {
+        "calibrated_variance_over_fixed_axis": [
+          0.004725927423857082,
+          -0.0010785831452051497,
+          0.010660452636273963
+        ],
+        "own_match_history_over_fixed_axis": [
+          0.006796615038204305,
+          -0.0020873269849717457,
+          0.01617694383506232
+        ],
+        "own_match_history_over_two_marginal": [
+          0.005302834079227832,
+          -0.0036071500223939764,
+          0.015030654727983959
+        ],
+        "own_match_history_over_calibrated_variance": [
+          0.0020706876143472244,
+          -0.0027693420880064027,
+          0.007181863301531183
+        ],
+        "own_match_history_over_matched_variance": [
+          0.006599074933166401,
+          0.0015378493290476394,
+          0.011566710050455549
+        ],
+        "shared_match_history_over_own_match_history": [
+          -0.000127670763551717,
+          -0.0011697339920922836,
+          0.0010051521454860835
+        ]
+      }
+    },
+    "lower_pregame_spread": {
+      "events": 11122,
+      "zone_nll": {
+        "fixed_axis": 1.794027475279119,
+        "own_match_history": 1.7933524084310657,
+        "shared_match_history": 1.7932463461842845,
+        "matched_variance": 1.797831720726032,
+        "calibrated_variance": 1.7942573493139693,
+        "two_marginal": 1.7931987561199723
+      },
+      "nll_improvements_pointwise95": {
+        "calibrated_variance_over_fixed_axis": [
+          -0.0002298740348500226,
+          -0.003485497348164604,
+          0.002989732210193151
+        ],
+        "own_match_history_over_fixed_axis": [
+          0.000675066848053816,
+          -0.0018611274501994016,
+          0.003155619405054865
+        ],
+        "own_match_history_over_two_marginal": [
+          -0.00015365231109325782,
+          -0.003189574939114445,
+          0.0026711826540017866
+        ],
+        "own_match_history_over_calibrated_variance": [
+          0.0009049408829038386,
+          -0.0009348827546579742,
+          0.0027591317881954618
+        ],
+        "own_match_history_over_matched_variance": [
+          0.00447931229496636,
+          0.0026486484999869017,
+          0.0062275557866789105
+        ],
+        "shared_match_history_over_own_match_history": [
+          0.0001060622467811033,
+          -0.00021400438621151124,
+          0.0004307779821259866
+        ]
+      }
+    },
+    "higher_pregame_spread": {
+      "events": 13008,
+      "zone_nll": {
+        "fixed_axis": 1.6534683270697785,
+        "own_match_history": 1.635961746570355,
+        "shared_match_history": 1.6357490204715173,
+        "matched_variance": 1.6496874014027731,
+        "calibrated_variance": 1.6460584314679432,
+        "two_marginal": 1.6512620332585648
+      },
+      "nll_improvements_pointwise95": {
+        "calibrated_variance_over_fixed_axis": [
+          0.007409895601834946,
+          0.003221222498855109,
+          0.011671075232304835
+        ],
+        "own_match_history_over_fixed_axis": [
+          0.017506580499423156,
+          0.012453122142618917,
+          0.02286107801121109
+        ],
+        "own_match_history_over_two_marginal": [
+          0.015300286688209564,
+          0.009196725962460161,
+          0.021784193480272124
+        ],
+        "own_match_history_over_calibrated_variance": [
+          0.01009668489758821,
+          0.007203039741013307,
+          0.01299209693820633
+        ],
+        "own_match_history_over_matched_variance": [
+          0.013725654832417963,
+          0.010175059622410715,
+          0.01738098063748092
+        ],
+        "shared_match_history_over_own_match_history": [
+          0.00021272609883729829,
+          -0.00040151097733678214,
+          0.0008433589430164113
+        ]
+      }
+    }
+  },
+  "joint": {
+    "sample": {
+      "calibration_games": 111,
+      "evaluation_games": 67,
+      "evaluation_team_windows": 268,
+      "actions": 24231,
+      "attacking_third_actions": 6876,
+      "actions_other": 101,
+      "attacking_third_actions_other": 26
+    },
+    "scores": {
+      "fixed_axis": {
+        "joint_nll": 4.096142358950897,
+        "zone_given_person_nll": 1.7202989676614031,
+        "transverse_lane_given_person_nll": 0.8114246347735065,
+        "depth_given_person_nll": 0.9058297585481068,
+        "top5_all": 0.19458544839255498,
+        "top5_attacking_third_named": 0.4741128563118092
+      },
+      "own_match_history": {
+        "joint_nll": 4.086434394251933,
+        "zone_given_person_nll": 1.7105910029624412,
+        "transverse_lane_given_person_nll": 0.8017166700745443,
+        "depth_given_person_nll": 0.9061968074916334,
+        "top5_all": 0.1956584540464694,
+        "top5_attacking_third_named": 0.4758580570098895
+      },
+      "shared_match_history": {
+        "joint_nll": 4.086271513421496,
+        "zone_given_person_nll": 1.7104281221320017,
+        "transverse_lane_given_person_nll": 0.8015537892441054,
+        "depth_given_person_nll": 0.906206622655453,
+        "top5_all": 0.19541083735710454,
+        "top5_attacking_third_named": 0.4744037230948226
+      },
+      "matched_variance": {
+        "joint_nll": 4.095858777455464,
+        "zone_given_person_nll": 1.7200153861659702,
+        "transverse_lane_given_person_nll": 0.8111410532780734,
+        "depth_given_person_nll": 0.9062361962860881,
+        "top5_all": 0.19363625108332302,
+        "top5_attacking_third_named": 0.4720767888307155
+      },
+      "calibrated_variance": {
+        "joint_nll": 4.092269994501511,
+        "zone_given_person_nll": 1.7164266032120172,
+        "transverse_lane_given_person_nll": 0.807552270324121,
+        "depth_given_person_nll": 0.9060004899194821,
+        "top5_all": 0.19669019025215634,
+        "top5_attacking_third_named": 0.4725130890052356
+      },
+      "two_marginal": {
+        "joint_nll": 4.094577566561631,
+        "zone_given_person_nll": 1.7187341752721372,
+        "transverse_lane_given_person_nll": 0.8115060849795801,
+        "depth_given_person_nll": 0.905230914478099,
+        "top5_all": 0.1936775205315505,
+        "top5_attacking_third_named": 0.4800756253635835
+      }
+    },
+    "paired_improvements": {
+      "calibrated_variance_vs_fixed_axis": {
+        "joint_nll": {
+          "gain": 0.003872364449385592,
+          "pair95": [
+            0.0012447187112216611,
+            0.006484386672546884
+          ]
+        },
+        "zone_given_person_nll": {
+          "gain": 0.0038723644493856763,
+          "pair95": [
+            0.001244718711221891,
+            0.006484386672546929
+          ]
+        },
+        "transverse_lane_given_person_nll": {
+          "gain": 0.0038723644493857856,
+          "pair95": [
+            0.0012447187112219987,
+            0.006484386672547098
+          ]
+        },
+        "depth_given_person_nll": {
+          "gain": -0.0001707313713749016,
+          "pair95": [
+            -0.0004385216450587956,
+            8.18153849393314e-05
+          ]
+        },
+        "top5_all": {
+          "gain": 0.002104741859601337,
+          "pair95": [
+            -0.0003369924185272704,
+            0.0046824460409307465
+          ]
+        },
+        "top5_attacking_third_named": {
+          "gain": -0.0015997673065735892,
+          "pair95": [
+            -0.005599617518753935,
+            0.002119123561378623
+          ]
+        }
+      },
+      "own_match_history_vs_fixed_axis": {
+        "joint_nll": {
+          "gain": 0.009707964698962058,
+          "pair95": [
+            0.0067720078683391974,
+            0.012633576992071722
+          ]
+        },
+        "zone_given_person_nll": {
+          "gain": 0.009707964698962018,
+          "pair95": [
+            0.0067720078683393406,
+            0.012633576992071757
+          ]
+        },
+        "transverse_lane_given_person_nll": {
+          "gain": 0.009707964698962124,
+          "pair95": [
+            0.006772007868339325,
+            0.012633576992071852
+          ]
+        },
+        "depth_given_person_nll": {
+          "gain": -0.00036704894352681953,
+          "pair95": [
+            -0.0006715396598086965,
+            -7.369744827819643e-05
+          ]
+        },
+        "top5_all": {
+          "gain": 0.0010730056539144071,
+          "pair95": [
+            -0.0018743612807484572,
+            0.004116120563023555
+          ]
+        },
+        "top5_attacking_third_named": {
+          "gain": 0.0017452006980802793,
+          "pair95": [
+            -0.003047950836519094,
+            0.006008022962845802
+          ]
+        }
+      },
+      "own_match_history_vs_two_marginal": {
+        "joint_nll": {
+          "gain": 0.008143172309696438,
+          "pair95": [
+            0.0045841587703901515,
+            0.011730831483893228
+          ]
+        },
+        "zone_given_person_nll": {
+          "gain": 0.008143172309696203,
+          "pair95": [
+            0.004584158770389663,
+            0.011730831483893032
+          ]
+        },
+        "transverse_lane_given_person_nll": {
+          "gain": 0.009789414905035449,
+          "pair95": [
+            0.0068067865268397745,
+            0.012734790435006698
+          ]
+        },
+        "depth_given_person_nll": {
+          "gain": -0.0009658930135349004,
+          "pair95": [
+            -0.0017561194076418088,
+            -0.00014722726984920252
+          ]
+        },
+        "top5_all": {
+          "gain": 0.0019809335149189055,
+          "pair95": [
+            -0.0014546576178676484,
+            0.005448720745751239
+          ]
+        },
+        "top5_attacking_third_named": {
+          "gain": -0.004217568353694008,
+          "pair95": [
+            -0.012190370852048478,
+            0.0029920559646266537
+          ]
+        }
+      },
+      "own_match_history_vs_calibrated_variance": {
+        "joint_nll": {
+          "gain": 0.005835600249576465,
+          "pair95": [
+            0.004060456545701727,
+            0.007548029104242207
+          ]
+        },
+        "zone_given_person_nll": {
+          "gain": 0.005835600249576341,
+          "pair95": [
+            0.0040604565457015495,
+            0.007548029104242161
+          ]
+        },
+        "transverse_lane_given_person_nll": {
+          "gain": 0.005835600249576339,
+          "pair95": [
+            0.004060456545701513,
+            0.0075480291042421856
+          ]
+        },
+        "depth_given_person_nll": {
+          "gain": -0.00019631757215191796,
+          "pair95": [
+            -0.00039168168550439067,
+            -3.4095185873513733e-06
+          ]
+        },
+        "top5_all": {
+          "gain": -0.00103173620568693,
+          "pair95": [
+            -0.003795070414533469,
+            0.0019680258812913207
+          ]
+        },
+        "top5_attacking_third_named": {
+          "gain": 0.0033449680046538687,
+          "pair95": [
+            -0.0017596342327525123,
+            0.008174169736651552
+          ]
+        }
+      },
+      "own_match_history_vs_matched_variance": {
+        "joint_nll": {
+          "gain": 0.00942438320352892,
+          "pair95": [
+            0.0073120813256710715,
+            0.011548858852444143
+          ]
+        },
+        "zone_given_person_nll": {
+          "gain": 0.009424383203528947,
+          "pair95": [
+            0.00731208132567117,
+            0.011548858852443878
+          ]
+        },
+        "transverse_lane_given_person_nll": {
+          "gain": 0.009424383203528943,
+          "pair95": [
+            0.007312081325671145,
+            0.011548858852443958
+          ]
+        },
+        "depth_given_person_nll": {
+          "gain": 3.9388794454222145e-05,
+          "pair95": [
+            -0.0002175392769467938,
+            0.00029296463386706853
+          ]
+        },
+        "top5_all": {
+          "gain": 0.002022202963146383,
+          "pair95": [
+            -0.0006276980965910903,
+            0.004816622185981745
+          ]
+        },
+        "top5_attacking_third_named": {
+          "gain": 0.0037812681791739382,
+          "pair95": [
+            -0.002046983898101418,
+            0.009343126358976071
+          ]
+        }
+      },
+      "shared_match_history_vs_own_match_history": {
+        "joint_nll": {
+          "gain": 0.00016288083043920683,
+          "pair95": [
+            -0.0002116777965334635,
+            0.00055649006129381
+          ]
+        },
+        "zone_given_person_nll": {
+          "gain": 0.00016288083043937808,
+          "pair95": [
+            -0.00021167779653315181,
+            0.0005564900612939955
+          ]
+        },
+        "transverse_lane_given_person_nll": {
+          "gain": 0.00016288083043925492,
+          "pair95": [
+            -0.00021167779653331867,
+            0.0005564900612940072
+          ]
+        },
+        "depth_given_person_nll": {
+          "gain": -9.815163819303161e-06,
+          "pair95": [
+            -4.8747100653155765e-05,
+            2.6756398179935627e-05
+          ]
+        },
+        "top5_all": {
+          "gain": -0.0002476166893648632,
+          "pair95": [
+            -0.0010426289278715735,
+            0.000547759382531816
+          ]
+        },
+        "top5_attacking_third_named": {
+          "gain": -0.0014543339150668994,
+          "pair95": [
+            -0.003340667236161604,
+            0.0001491072173209891
+          ]
+        }
+      }
+    }
+  }
+}

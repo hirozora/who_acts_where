@@ -1,0 +1,228 @@
+{
+  "inputs": {
+    "english_data": "/home/li/football/scene_regularity_release/data/processed/England_train",
+    "english_template_settings": "/home/li/football/onball_participation/ads_research_review/method_study/teammate_histories.json"
+  },
+  "design": "England_train only. At minutes 15 and 30, use the most recent 15 minutes with a 2 s embargo to predict each known player's conditional 9-zone distribution over the next 15 minutes. Personal pregame history uses only previous UTC dates. Every model has identical depth conditional (K=64).",
+  "supervised_gate": "A ridge-regularized log-concentration controls pooling of current lane counts with the historical mean. One gate has one concentration per player-window. A second shares coefficients but computes one concentration per transverse lane and renormalizes the three probabilities. Left/right reflections are symmetric. Role and summarized previous-game variability are included. Neither gate retains historical modes at prediction time.",
+  "calibration": {
+    "warmup_matches": 88,
+    "total_calibration_matches": 111,
+    "inner_train_matches": 72,
+    "inner_validation_matches": 39,
+    "procedure": "Choose ridge penalty on chronological inner validation, with no same-day overlap. Refit all coefficients and standardization on all 111. Fixed feature design and both gate models evaluated on the reused 67-match block.",
+    "trainable": {
+      "player_gate": {
+        "penalty": 0.0001,
+        "validation_lane_nll": {
+          "0.0001": 0.8064368999623517,
+          "0.001": 0.8065036779691035,
+          "0.01": 0.8069927808957464,
+          "0.1": 0.8130859306714716
+        },
+        "features": [
+          "log_current_count",
+          "log_historical_match_count",
+          "log_historical_action_count",
+          "pregame_central_probability",
+          "pregame_lateral_asymmetry",
+          "pregame_mean_depth",
+          "absolute_live_central_shift",
+          "absolute_live_wing_contrast_shift",
+          "absolute_live_depth_shift",
+          "historical_central_sd",
+          "historical_wing_contrast_sd",
+          "role_DF",
+          "role_GK",
+          "role_FW"
+        ],
+        "centers": [
+          2.1326228833234473,
+          2.218215331665668,
+          5.178285752683589,
+          0.3275519140037026,
+          0.35889763281594,
+          0.9238638244748225,
+          0.11806671731630076,
+          0.25242481203318684,
+          0.17244478745433675,
+          0.08865685956806968,
+          0.21171818421713084,
+          0.37556191254597465,
+          0.09072333469554557,
+          0.16755210461789946
+        ],
+        "scales": [
+          0.5836749714416793,
+          0.5935493480292211,
+          1.0621175731311858,
+          0.20524604961921544,
+          0.2854526374957225,
+          0.4486857574852538,
+          0.09245143060078932,
+          0.23119951333510277,
+          0.14943578386689746,
+          0.04236131796972543,
+          0.13644376022841903,
+          0.48426765573470537,
+          0.2872152698539167,
+          0.37346806671524024
+        ],
+        "weights_with_intercept": [
+          0.39568280588053234,
+          0.17326323049547324,
+          0.01738751600542907,
+          0.40935248249227685,
+          -0.441404721947363,
+          -0.34064468405889375,
+          0.033114140606271984,
+          0.1285362052101153,
+          -0.48008201584498394,
+          -0.03393316903945705,
+          0.09517137658240435,
+          -0.6368186952595999,
+          -0.4528726420498659,
+          0.4915567344258789,
+          0.004751591299359836
+        ]
+      },
+      "lane_gate": {
+        "penalty": 0.0001,
+        "validation_lane_nll": {
+          "0.0001": 0.7969002499346574,
+          "0.001": 0.7977205565896347,
+          "0.01": 0.8006182493973009,
+          "0.1": 0.8094869424611237
+        },
+        "features": [
+          "log_current_count",
+          "log_historical_match_count",
+          "log_historical_action_count",
+          "pregame_central_probability",
+          "pregame_lateral_asymmetry",
+          "pregame_mean_depth",
+          "absolute_live_central_shift",
+          "absolute_live_wing_contrast_shift",
+          "absolute_live_depth_shift",
+          "historical_central_sd",
+          "historical_wing_contrast_sd",
+          "role_DF",
+          "role_GK",
+          "role_FW",
+          "is_central",
+          "pregame_lane_probability",
+          "live_minus_pregame_lane",
+          "historical_lane_sd"
+        ],
+        "centers": [
+          2.1326228833233905,
+          2.218215331665752,
+          5.178285752683622,
+          0.3275519140037069,
+          0.3588976328159461,
+          0.9238638244748368,
+          0.11806671731630076,
+          0.25242481203318823,
+          0.17244478745433672,
+          0.08865685956806982,
+          0.2117181842171309,
+          0.37556191254597465,
+          0.09072333469554557,
+          0.16755210461789946,
+          0.3333333333333333,
+          0.33333333333333587,
+          -7.070280125490542e-19,
+          0.10522225071499754
+        ],
+        "scales": [
+          0.583674971441669,
+          0.5935493480292237,
+          1.0621175731311792,
+          0.205246049619217,
+          0.28545263749572314,
+          0.4486857574852543,
+          0.09245143060078984,
+          0.23119951333510266,
+          0.14943578386689743,
+          0.04236131796972495,
+          0.13644376022841878,
+          0.4842676557346913,
+          0.2872152698539409,
+          0.3734680667152418,
+          0.4714045207910519,
+          0.23691377340550962,
+          0.17541975894518305,
+          0.06579604469634881
+        ],
+        "weights_with_intercept": [
+          0.5022385427855175,
+          -0.005101853265518282,
+          -0.19091878645774252,
+          0.6561790411925681,
+          -0.12997682088711912,
+          -0.48131110746883365,
+          -0.07197717100683966,
+          0.032658320425457146,
+          -0.2679619094875839,
+          -0.04674882950766269,
+          0.17084563571859396,
+          -0.3726540996163084,
+          -0.7781743306460733,
+          0.27391270588311456,
+          0.010132750515039386,
+          1.2570015959552345,
+          -0.5553548165942127,
+          -0.10657489807621649,
+          -0.3748759131760218
+        ]
+      }
+    },
+    "frozen_template": {
+      "shrink": 5,
+      "strength": 20,
+      "evidence_weight": 0.5
+    }
+  },
+  "score": {
+    "matches": 67,
+    "conditional_named_actions": 24130,
+    "zone_nll": {
+      "fixed_axis": 1.7182548519924594,
+      "own_match_history": 1.708506253044239,
+      "player_gate": 1.7052168584528746,
+      "lane_gate": 1.6993672704583802
+    },
+    "paired_gains_nats_pointwise_95": {
+      "own_match_history_over_fixed_axis": [
+        0.009748598948219955,
+        0.00678164476567541,
+        0.012794365854761581
+      ],
+      "player_gate_over_fixed_axis": [
+        0.013037993539584593,
+        0.009225993756797486,
+        0.016624005825110207
+      ],
+      "lane_gate_over_fixed_axis": [
+        0.01888758153407865,
+        0.01366995398628219,
+        0.02370313588646177
+      ],
+      "own_match_history_over_player_gate": [
+        -0.003289394591364639,
+        -0.006769002654425551,
+        0.00024835194717872137
+      ],
+      "own_match_history_over_lane_gate": [
+        -0.009138982585858695,
+        -0.012737779996925689,
+        -0.005189911831835857
+      ],
+      "lane_gate_over_player_gate": [
+        0.005849587994494056,
+        0.003040420114535126,
+        0.00864656727601989
+      ]
+    }
+  }
+}

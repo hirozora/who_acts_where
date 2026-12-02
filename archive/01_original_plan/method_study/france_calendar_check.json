@@ -1,0 +1,89 @@
+{
+  "design": "Post-hoc sensitivity on the same France_nontest December 2017 matches, using only calendar-early English coefficients, centers, scales and penalty selection. Historical profiles use French earlier UTC dates. Common K=64 depth at both cutoffs; the paired gain is identical for nine zones and lanes alone.",
+  "scoring_period": [
+    "2017-12-01",
+    "2017-12-31"
+  ],
+  "english_fit": {
+    "fit_matches": 52,
+    "fit_date_range_utc": [
+      "2017-10-22",
+      "2017-11-29"
+    ],
+    "inner_train": {
+      "matches": 33,
+      "first_day_utc": "2017-10-22",
+      "last_day_utc": "2017-11-24",
+      "named_target_actions": 12143
+    },
+    "inner_validation": {
+      "matches": 19,
+      "first_day_utc": "2017-11-25",
+      "last_day_utc": "2017-11-29",
+      "named_target_actions": 7340
+    }
+  },
+  "scope": "Feature definitions, forecast architecture and common smoothing recipes were developed previously. Only coefficient fitting, feature scaling, and ridge penalty selection were moved before December.",
+  "input": {
+    "manifest": "/home/li/football/scene_regularity_release/configs/manifests/France_nontest.json",
+    "actions": "/home/li/football/scene_regularity_release/data/processed/France_nontest/actions.parquet",
+    "roster": "/home/li/football/scene_regularity_release/data/processed/France_nontest/onpitch.parquet",
+    "fit": "/home/li/football/onball_participation/ads_research_review/method_study/calendar_gate_fits.json"
+  },
+  "interval": "10,000 paired whole-match percentile bootstrap draws, seed 20260715",
+  "warmup_matches": 150,
+  "scoring_matches": 40,
+  "combined": {
+    "all_actions": 14652,
+    "named_actions": 14596,
+    "nll": {
+      "lane_gate": 1.6744500917272958,
+      "linear_logit": 1.678036508848827
+    },
+    "comparisons": {
+      "lane_gate_over_linear_logit": {
+        "nats_per_named_action": 0.003586417121531072,
+        "paired_match_95": [
+          0.0016953739971607418,
+          0.005426022095536743
+        ]
+      }
+    }
+  },
+  "by_cutoff_minute": {
+    "15": {
+      "all_actions": 7584,
+      "named_actions": 7567,
+      "nll": {
+        "lane_gate": 1.6769376383706478,
+        "linear_logit": 1.6800954108860933
+      },
+      "comparisons": {
+        "lane_gate_over_linear_logit": {
+          "nats_per_named_action": 0.003157772515445667,
+          "paired_match_95": [
+            0.0005981993982293105,
+            0.005542588106491367
+          ]
+        }
+      }
+    },
+    "30": {
+      "all_actions": 7068,
+      "named_actions": 7029,
+      "nll": {
+        "lane_gate": 1.671772148143537,
+        "linear_logit": 1.6758200183500371
+      },
+      "comparisons": {
+        "lane_gate_over_linear_logit": {
+          "nats_per_named_action": 0.004047870206500256,
+          "paired_match_95": [
+            0.0017547787928595777,
+            0.006556755281919702
+          ]
+        }
+      }
+    }
+  }
+}

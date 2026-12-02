@@ -1,0 +1,3678 @@
+{
+  "design": "Exploratory team-spatial aggregation correction on the England 266-game training extract. Same two first-half team windows, 15-min lookback with 2-s embargo, future 15 minutes of qualifying actions. Team recent counts include players who appeared in history but exited before forecast. Anchor sums already reflect personal and club/role pregame history and player-specific live adaptation. OTHER is an ordinary positive actor row. Unconstrained column scaling can change all actor shares, including OTHER; IPF keeps each share exactly. Athlete-specific depth given lane retained for both lane-only updates. No regression on target matches.",
+  "selection": "All choices fixed by joint per-action NLL in 59 games held out from a 52-game preliminary English gate fit. Final 67 previously examined games use the fully refit 111-game gate, without retuning the team correction. Previously established input forms and shared hyperparameters were reused. Pointwise 95% intervals resample full matches, 5000 draws.",
+  "inputs": {
+    "data": "scene_regularity_release/data/processed/England_train",
+    "gate": "onball_participation/ads_research_review/method_study/gate_lanes.json",
+    "calendar_gate": "onball_participation/ads_research_review/method_study/calendar_gate_fits.json",
+    "joint": "onball_participation/ads_research_review/window_joint.json",
+    "original_scores": "onball_participation/ads_research_review/method_study/gate_ablations.json"
+  },
+  "sample": {
+    "warmup_games": 88,
+    "preliminary_gate_fit": 52,
+    "team_calibration_games": 59,
+    "scored_games": 67,
+    "team_windows": 268,
+    "actions": 24231,
+    "attacking_third_actions": 6876,
+    "other_actions": 101,
+    "team_calibration_actions": 21174
+  },
+  "concentration_grid": [
+    "infinity",
+    1500.0,
+    600.0,
+    250.0,
+    100.0,
+    40.0,
+    15.0
+  ],
+  "team_calibration_joint_nll": {
+    "lane_fixed_actor_given_cell": [
+      4.070501753087116,
+      4.070313015208176,
+      4.070257271141074,
+      4.0706603023104275,
+      4.072506867801097,
+      4.076135596818346,
+      4.080346540482999
+    ],
+    "nine_zones_fixed_actor_given_cell": [
+      4.070501753087116,
+      4.069744066838908,
+      4.0695459940738425,
+      4.0713005161322915,
+      4.079355862874737,
+      4.096058001340396,
+      4.117788355956751
+    ],
+    "lane_keep_actor": [
+      4.070501753087116,
+      4.070233869480722,
+      4.070162708384721,
+      4.0707711143836365,
+      4.073505993445296,
+      4.078862663331084,
+      4.085066770109767
+    ],
+    "nine_zones_keep_actor": [
+      4.070501753087116,
+      4.069610107490453,
+      4.069408490802432,
+      4.071612869011314,
+      4.081478638062445,
+      4.1016206735967735,
+      4.127264602316218
+    ]
+  },
+  "concentrations": {
+    "lane_fixed_actor_given_cell": 600.0,
+    "nine_zones_fixed_actor_given_cell": 600.0,
+    "lane_keep_actor": 600.0,
+    "nine_zones_keep_actor": 600.0
+  },
+  "primary_validation_choice": "nine_zones_keep_actor",
+  "matched_concentration_diagnostic": "K=100 comparison has identical nine-zone targets for both models. It is a secondary fixed-strength comparison and never competes in model selection.",
+  "scores": {
+    "person_gate_anchor": {
+      "joint_nll": 4.077333504903712,
+      "team_zone_nll": 2.1522872239697404,
+      "actor_nll": 2.375843391289494,
+      "attacking_third_top5_named": 0.4792030250145433
+    },
+    "lane_fixed_actor_given_cell": {
+      "joint_nll": 4.077135753714698,
+      "team_zone_nll": 2.1520894727807267,
+      "actor_nll": 2.3756943276891027,
+      "attacking_third_top5_named": 0.47745782431646305
+    },
+    "nine_zones_fixed_actor_given_cell": {
+      "joint_nll": 4.076924754397078,
+      "team_zone_nll": 2.1518784734631082,
+      "actor_nll": 2.375766833484819,
+      "attacking_third_top5_named": 0.4783304246655032
+    },
+    "lane_keep_actor": {
+      "joint_nll": 4.077609528367096,
+      "team_zone_nll": 2.152175797763951,
+      "actor_nll": 2.3758433912894814,
+      "attacking_third_top5_named": 0.47774869109947643
+    },
+    "nine_zones_keep_actor": {
+      "joint_nll": 4.077269644002555,
+      "team_zone_nll": 2.151878473463108,
+      "actor_nll": 2.3758433912894623,
+      "attacking_third_top5_named": 0.4803664921465969
+    },
+    "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+      "joint_nll": 4.089946433922945,
+      "team_zone_nll": 2.1649001529889733,
+      "actor_nll": 2.377833894616403,
+      "attacking_third_top5_named": 0.47280395578824896
+    },
+    "diagnostic_k100_nine_zones_keep_actor": {
+      "joint_nll": 4.094400144968756,
+      "team_zone_nll": 2.1649001529889733,
+      "actor_nll": 2.375843391289461,
+      "attacking_third_top5_named": 0.47614892379290286
+    }
+  },
+  "contrasts": {
+    "lane_fixed_actor_given_cell_over_person_gate_anchor": {
+      "joint_nll": {
+        "gain": 0.00019775118901451416,
+        "paired_match_95": [
+          -0.00044344981589097615,
+          0.0008598530315961821
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 0.0001977511890145376,
+        "paired_match_95": [
+          -0.00044344981589109064,
+          0.0008598530315962042
+        ]
+      },
+      "actor_nll": {
+        "gain": 0.00014906360039061744,
+        "paired_match_95": [
+          -7.16433096901397e-05,
+          0.0003892117373013291
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": -0.0017452006980802793,
+        "paired_match_95": [
+          -0.00407125574378399,
+          0.00029360492174086613
+        ]
+      }
+    },
+    "nine_zones_fixed_actor_given_cell_over_person_gate_anchor": {
+      "joint_nll": {
+        "gain": 0.0004087505066334323,
+        "paired_match_95": [
+          -0.0010287487939499632,
+          0.0018210259945898573
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 0.0004087505066334839,
+        "paired_match_95": [
+          -0.0010287487939498957,
+          0.001821025994589949
+        ]
+      },
+      "actor_nll": {
+        "gain": 7.655780467406016e-05,
+        "paired_match_95": [
+          -0.00028142040833678485,
+          0.00044529546469761514
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": -0.0008726003490401396,
+        "paired_match_95": [
+          -0.003946857796581479,
+          0.001985256757121507
+        ]
+      }
+    },
+    "lane_keep_actor_over_person_gate_anchor": {
+      "joint_nll": {
+        "gain": -0.0002760234633828908,
+        "paired_match_95": [
+          -0.0011143063087201038,
+          0.0005659811953165393
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 0.00011142620578946362,
+        "paired_match_95": [
+          -0.0005250691822899045,
+          0.0007620201373169358
+        ]
+      },
+      "actor_nll": {
+        "gain": 1.245671058358675e-14,
+        "paired_match_95": [
+          -1.1780642608063125e-14,
+          5.191903142454445e-14
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": -0.0014543339150668994,
+        "paired_match_95": [
+          -0.004254726055924629,
+          0.0012693854534066168
+        ]
+      }
+    },
+    "nine_zones_keep_actor_over_person_gate_anchor": {
+      "joint_nll": {
+        "gain": 6.386090115625076e-05,
+        "paired_match_95": [
+          -0.001615007527806559,
+          0.0017626199553918856
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 0.00040875050663351204,
+        "paired_match_95": [
+          -0.001028748793949872,
+          0.0018210259945899683
+        ]
+      },
+      "actor_nll": {
+        "gain": 3.20730973820712e-14,
+        "paired_match_95": [
+          -1.3324493977924255e-14,
+          1.1027883768400317e-13
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": 0.0011634671320535194,
+        "paired_match_95": [
+          -0.0038605195127072696,
+          0.006507542020935516
+        ]
+      }
+    },
+    "lane_keep_actor_over_lane_fixed_actor_given_cell": {
+      "joint_nll": {
+        "gain": -0.000473774652397405,
+        "paired_match_95": [
+          -0.0008182539309069442,
+          -0.00015037927602231082
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -8.632498322507399e-05,
+        "paired_match_95": [
+          -0.00015968464212858774,
+          -1.857523104518319e-05
+        ]
+      },
+      "actor_nll": {
+        "gain": -0.00014906360037816074,
+        "paired_match_95": [
+          -0.0003892117372720475,
+          7.164330969960124e-05
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": 0.00029086678301337986,
+        "paired_match_95": [
+          -0.0015629829195101515,
+          0.0022768767528570694
+        ]
+      }
+    },
+    "nine_zones_keep_actor_over_nine_zones_fixed_actor_given_cell": {
+      "joint_nll": {
+        "gain": -0.0003448896054771815,
+        "paired_match_95": [
+          -0.0008629822742319144,
+          0.0001799003952864137
+        ]
+      },
+      "team_zone_nll": {
+        "gain": 2.815075838098701e-17,
+        "paired_match_95": [
+          -1.3580669312379405e-17,
+          7.041801755292059e-17
+        ]
+      },
+      "actor_nll": {
+        "gain": -7.655780464198707e-05,
+        "paired_match_95": [
+          -0.0004452954646011195,
+          0.0002814204084028508
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": 0.002036067481093659,
+        "paired_match_95": [
+          -0.001546782062130976,
+          0.006215299979342289
+        ]
+      }
+    },
+    "diagnostic_k100_nine_zones_fixed_actor_given_cell_over_person_gate_anchor": {
+      "joint_nll": {
+        "gain": -0.012612929019232177,
+        "paired_match_95": [
+          -0.01741643318451371,
+          -0.007954444474611263
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -0.012612929019232137,
+        "paired_match_95": [
+          -0.0174164331845137,
+          -0.00795444447461113
+        ]
+      },
+      "actor_nll": {
+        "gain": -0.0019905033269098657,
+        "paired_match_95": [
+          -0.00328867855162558,
+          -0.0006703757358348444
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": -0.006399069226294357,
+        "paired_match_95": [
+          -0.014025521186487555,
+          0.0015734741003056597
+        ]
+      }
+    },
+    "diagnostic_k100_nine_zones_keep_actor_over_person_gate_anchor": {
+      "joint_nll": {
+        "gain": -0.017066640065042993,
+        "paired_match_95": [
+          -0.022983802034574206,
+          -0.011279253259082009
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -0.012612929019232165,
+        "paired_match_95": [
+          -0.017416433184513733,
+          -0.007954444474611157
+        ]
+      },
+      "actor_nll": {
+        "gain": 3.3508786059501536e-14,
+        "paired_match_95": [
+          -8.200491445326705e-15,
+          1.0044887896403921e-13
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": -0.0030541012216404886,
+        "paired_match_95": [
+          -0.012015904483396617,
+          0.005718638398396107
+        ]
+      }
+    },
+    "diagnostic_k100_nine_zones_keep_actor_over_diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+      "joint_nll": {
+        "gain": -0.004453711045810815,
+        "paired_match_95": [
+          -0.006422128398506325,
+          -0.002540961569571348
+        ]
+      },
+      "team_zone_nll": {
+        "gain": -2.815075838098701e-17,
+        "paired_match_95": [
+          -7.059584193432866e-17,
+          1.4278812989971793e-17
+        ]
+      },
+      "actor_nll": {
+        "gain": 0.0019905033269433745,
+        "paired_match_95": [
+          0.0006703757358604967,
+          0.003288678551656341
+        ]
+      },
+      "attacking_third_top5_named": {
+        "gain": 0.0033449680046538687,
+        "paired_match_95": [
+          -0.0019327127117144698,
+          0.009111356217826523
+        ]
+      }
+    }
+  },
+  "per_match": [
+    {
+      "match_id": 2499911,
+      "all_actions": 416,
+      "attacking_actions": 154,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1691.9659037889298,
+          "team_zone_nll": 909.5523415236364,
+          "actor_nll": 970.3324218003596,
+          "attacking_third_top5_named": 80.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1693.8302609484317,
+          "team_zone_nll": 911.4166986831383,
+          "actor_nll": 970.5491406552173,
+          "attacking_third_top5_named": 80.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1692.0878537303543,
+          "team_zone_nll": 909.674291465061,
+          "actor_nll": 970.1633110594654,
+          "attacking_third_top5_named": 80.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1694.7687453700319,
+          "team_zone_nll": 911.469396101866,
+          "actor_nll": 970.3324218003594,
+          "attacking_third_top5_named": 80.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1693.4174578802124,
+          "team_zone_nll": 909.674291465061,
+          "actor_nll": 970.3324218003601,
+          "attacking_third_top5_named": 80.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1696.5311333745237,
+          "team_zone_nll": 914.1175711092303,
+          "actor_nll": 970.8075929814597,
+          "attacking_third_top5_named": 74.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1702.5781333998864,
+          "team_zone_nll": 914.1175711092303,
+          "actor_nll": 970.3324218003592,
+          "attacking_third_top5_named": 71.0
+        }
+      }
+    },
+    {
+      "match_id": 2499919,
+      "all_actions": 339,
+      "attacking_actions": 90,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1385.078084578905,
+          "team_zone_nll": 735.9876590607391,
+          "actor_nll": 811.7612173255262,
+          "attacking_third_top5_named": 40.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1384.772313881916,
+          "team_zone_nll": 735.6818883637504,
+          "actor_nll": 811.5891443289892,
+          "attacking_third_top5_named": 40.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1387.2964216281978,
+          "team_zone_nll": 738.2059961100322,
+          "actor_nll": 811.7647251758336,
+          "attacking_third_top5_named": 40.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1385.0424693280588,
+          "team_zone_nll": 735.7112056009253,
+          "actor_nll": 811.7612173255262,
+          "attacking_third_top5_named": 40.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1387.8256304579536,
+          "team_zone_nll": 738.2059961100321,
+          "actor_nll": 811.7612173255262,
+          "attacking_third_top5_named": 40.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1396.0585340138148,
+          "team_zone_nll": 746.9681084956491,
+          "actor_nll": 812.279373514804,
+          "attacking_third_top5_named": 40.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1398.5968293171181,
+          "team_zone_nll": 746.9681084956491,
+          "actor_nll": 811.7612173255261,
+          "attacking_third_top5_named": 40.0
+        }
+      }
+    },
+    {
+      "match_id": 2499920,
+      "all_actions": 443,
+      "attacking_actions": 101,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1718.0574321878216,
+          "team_zone_nll": 937.2809369594199,
+          "actor_nll": 1036.9992678055708,
+          "attacking_third_top5_named": 50.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1717.326831745736,
+          "team_zone_nll": 936.5503365173342,
+          "actor_nll": 1036.8702991239225,
+          "attacking_third_top5_named": 50.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1716.0708299910632,
+          "team_zone_nll": 935.2943347626616,
+          "actor_nll": 1036.193654127766,
+          "attacking_third_top5_named": 50.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1717.2543639912285,
+          "team_zone_nll": 936.4941199614191,
+          "actor_nll": 1036.999267805572,
+          "attacking_third_top5_named": 50.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1716.79724969112,
+          "team_zone_nll": 935.2943347626616,
+          "actor_nll": 1036.9992678055705,
+          "attacking_third_top5_named": 50.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1714.6710832685758,
+          "team_zone_nll": 933.894588040174,
+          "actor_nll": 1034.4045018318134,
+          "attacking_third_top5_named": 50.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1717.8200320434723,
+          "team_zone_nll": 933.894588040174,
+          "actor_nll": 1036.9992678055694,
+          "attacking_third_top5_named": 50.0
+        }
+      }
+    },
+    {
+      "match_id": 2499921,
+      "all_actions": 347,
+      "attacking_actions": 111,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1439.8171232813982,
+          "team_zone_nll": 754.2587742953677,
+          "actor_nll": 845.1321227391757,
+          "attacking_third_top5_named": 51.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1438.990153131911,
+          "team_zone_nll": 753.4318041458803,
+          "actor_nll": 844.6690844115711,
+          "attacking_third_top5_named": 51.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1439.1781971676148,
+          "team_zone_nll": 753.6198481815844,
+          "actor_nll": 844.7617200412038,
+          "attacking_third_top5_named": 51.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1439.4027404155413,
+          "team_zone_nll": 753.6309751392234,
+          "actor_nll": 845.1321227391758,
+          "attacking_third_top5_named": 51.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1439.7463385608005,
+          "team_zone_nll": 753.6198481815845,
+          "actor_nll": 845.1321227391757,
+          "attacking_third_top5_named": 51.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1442.319841224405,
+          "team_zone_nll": 756.7614922383749,
+          "actor_nll": 844.6003852571531,
+          "attacking_third_top5_named": 52.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1444.5705568591216,
+          "team_zone_nll": 756.761492238375,
+          "actor_nll": 845.1321227391757,
+          "attacking_third_top5_named": 52.0
+        }
+      }
+    },
+    {
+      "match_id": 2499922,
+      "all_actions": 261,
+      "attacking_actions": 59,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1048.285699973536,
+          "team_zone_nll": 555.6679141089431,
+          "actor_nll": 627.356731743416,
+          "attacking_third_top5_named": 28.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1047.8692398575724,
+          "team_zone_nll": 555.2514539929794,
+          "actor_nll": 627.391800594473,
+          "attacking_third_top5_named": 28.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1046.482035510022,
+          "team_zone_nll": 553.8642496454289,
+          "actor_nll": 627.3294910859746,
+          "attacking_third_top5_named": 28.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1047.7952985228383,
+          "team_zone_nll": 555.3857960318297,
+          "actor_nll": 627.3567317434163,
+          "attacking_third_top5_named": 28.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1045.8482170528118,
+          "team_zone_nll": 553.8642496454289,
+          "actor_nll": 627.3567317434165,
+          "attacking_third_top5_named": 28.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1044.191087738086,
+          "team_zone_nll": 551.5733018734929,
+          "actor_nll": 627.7598670287178,
+          "attacking_third_top5_named": 28.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1042.3382387061197,
+          "team_zone_nll": 551.5733018734929,
+          "actor_nll": 627.3567317434163,
+          "attacking_third_top5_named": 30.0
+        }
+      }
+    },
+    {
+      "match_id": 2499923,
+      "all_actions": 399,
+      "attacking_actions": 108,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1618.876859457267,
+          "team_zone_nll": 855.5677002172536,
+          "actor_nll": 935.0276149506145,
+          "attacking_third_top5_named": 49.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1619.3327322512291,
+          "team_zone_nll": 856.023573011216,
+          "actor_nll": 934.8398923912096,
+          "attacking_third_top5_named": 49.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1621.2574667445954,
+          "team_zone_nll": 857.9483075045823,
+          "actor_nll": 935.2853323909803,
+          "attacking_third_top5_named": 49.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1619.8609781622956,
+          "team_zone_nll": 856.1154674455031,
+          "actor_nll": 935.0276149506122,
+          "attacking_third_top5_named": 49.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1621.6746032620695,
+          "team_zone_nll": 857.9483075045823,
+          "actor_nll": 935.0276149506116,
+          "attacking_third_top5_named": 49.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1630.0640668455883,
+          "team_zone_nll": 866.7549076055752,
+          "actor_nll": 936.4496655023029,
+          "attacking_third_top5_named": 48.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1632.774505853211,
+          "team_zone_nll": 866.7549076055752,
+          "actor_nll": 935.0276149506134,
+          "attacking_third_top5_named": 48.0
+        }
+      }
+    },
+    {
+      "match_id": 2499924,
+      "all_actions": 420,
+      "attacking_actions": 114,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1720.2934823337723,
+          "team_zone_nll": 895.7505203787318,
+          "actor_nll": 991.7871493247162,
+          "attacking_third_top5_named": 61.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1720.168767692055,
+          "team_zone_nll": 895.6258057370144,
+          "actor_nll": 991.6178007406227,
+          "attacking_third_top5_named": 63.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1719.5273724626625,
+          "team_zone_nll": 894.9844105076221,
+          "actor_nll": 991.316860678303,
+          "attacking_third_top5_named": 63.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1720.4406776443425,
+          "team_zone_nll": 895.520186449169,
+          "actor_nll": 991.7871493247162,
+          "attacking_third_top5_named": 63.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1720.2359759455994,
+          "team_zone_nll": 894.9844105076221,
+          "actor_nll": 991.7871493247162,
+          "attacking_third_top5_named": 63.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1720.8109831080806,
+          "team_zone_nll": 896.2680211530401,
+          "actor_nll": 990.404301979105,
+          "attacking_third_top5_named": 63.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1724.1291131730304,
+          "team_zone_nll": 896.2680211530401,
+          "actor_nll": 991.7871493247162,
+          "attacking_third_top5_named": 63.0
+        }
+      }
+    },
+    {
+      "match_id": 2499925,
+      "all_actions": 279,
+      "attacking_actions": 57,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1107.6946588753844,
+          "team_zone_nll": 588.8564297547038,
+          "actor_nll": 662.0081819547344,
+          "attacking_third_top5_named": 28.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1107.7741835676052,
+          "team_zone_nll": 588.9359544469246,
+          "actor_nll": 661.862187921167,
+          "attacking_third_top5_named": 28.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1108.1988429564808,
+          "team_zone_nll": 589.3606138358003,
+          "actor_nll": 661.7195281664126,
+          "attacking_third_top5_named": 28.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1108.3154911839033,
+          "team_zone_nll": 588.9257683104174,
+          "actor_nll": 662.0081819546848,
+          "attacking_third_top5_named": 28.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1109.181940369652,
+          "team_zone_nll": 589.3606138358002,
+          "actor_nll": 662.0081819546624,
+          "attacking_third_top5_named": 28.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1112.1682926718654,
+          "team_zone_nll": 593.330063551185,
+          "actor_nll": 661.3555961933494,
+          "attacking_third_top5_named": 28.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1116.1441210146945,
+          "team_zone_nll": 593.330063551185,
+          "actor_nll": 662.0081819546658,
+          "attacking_third_top5_named": 25.0
+        }
+      }
+    },
+    {
+      "match_id": 2499926,
+      "all_actions": 438,
+      "attacking_actions": 146,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1770.2327307046392,
+          "team_zone_nll": 929.306627194445,
+          "actor_nll": 1029.3403236717522,
+          "attacking_third_top5_named": 70.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1770.1464825311941,
+          "team_zone_nll": 929.2203790210001,
+          "actor_nll": 1029.5366179025273,
+          "attacking_third_top5_named": 70.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1763.3982371295515,
+          "team_zone_nll": 922.4721336193575,
+          "actor_nll": 1030.0365542927314,
+          "attacking_third_top5_named": 70.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1770.1510431287081,
+          "team_zone_nll": 929.1122823975174,
+          "actor_nll": 1029.340323671752,
+          "attacking_third_top5_named": 72.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1761.604837269517,
+          "team_zone_nll": 922.4721336193575,
+          "actor_nll": 1029.340323671752,
+          "attacking_third_top5_named": 72.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1754.7253170185074,
+          "team_zone_nll": 913.7992135083138,
+          "actor_nll": 1033.3892064898114,
+          "attacking_third_top5_named": 70.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1749.3928415257935,
+          "team_zone_nll": 913.7992135083139,
+          "actor_nll": 1029.340323671752,
+          "attacking_third_top5_named": 72.0
+        }
+      }
+    },
+    {
+      "match_id": 2499927,
+      "all_actions": 466,
+      "attacking_actions": 84,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1869.232610714154,
+          "team_zone_nll": 985.2755852023472,
+          "actor_nll": 1096.88338358825,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1870.3527356817667,
+          "team_zone_nll": 986.39571016996,
+          "actor_nll": 1096.5240362603174,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1871.3434138667194,
+          "team_zone_nll": 987.3863883549124,
+          "actor_nll": 1096.6311669647387,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1871.5427113566998,
+          "team_zone_nll": 986.2955685119518,
+          "actor_nll": 1096.8833835882494,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1872.5329497600487,
+          "team_zone_nll": 987.3863883549125,
+          "actor_nll": 1096.8833835882515,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1879.5211459486081,
+          "team_zone_nll": 995.5641204368014,
+          "actor_nll": 1096.7438768118795,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1884.7051679769904,
+          "team_zone_nll": 995.5641204368014,
+          "actor_nll": 1096.883383588253,
+          "attacking_third_top5_named": 42.0
+        }
+      }
+    },
+    {
+      "match_id": 2499928,
+      "all_actions": 378,
+      "attacking_actions": 149,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1545.9318986342803,
+          "team_zone_nll": 828.8088617870592,
+          "actor_nll": 927.8228449360553,
+          "attacking_third_top5_named": 79.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1546.891581418863,
+          "team_zone_nll": 829.7685445716421,
+          "actor_nll": 927.8142832060497,
+          "attacking_third_top5_named": 79.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1546.9425730191786,
+          "team_zone_nll": 829.8195361719575,
+          "actor_nll": 927.9513518932913,
+          "attacking_third_top5_named": 79.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1547.078259022862,
+          "team_zone_nll": 829.6990766526983,
+          "actor_nll": 927.8228449360537,
+          "attacking_third_top5_named": 79.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1547.2580683247393,
+          "team_zone_nll": 829.8195361719575,
+          "actor_nll": 927.8228449360483,
+          "attacking_third_top5_named": 79.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1554.2611168206977,
+          "team_zone_nll": 837.1380799734768,
+          "actor_nll": 928.955878662991,
+          "attacking_third_top5_named": 80.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1556.2556090967353,
+          "team_zone_nll": 837.1380799734768,
+          "actor_nll": 927.8228449360502,
+          "attacking_third_top5_named": 80.0
+        }
+      }
+    },
+    {
+      "match_id": 2499929,
+      "all_actions": 428,
+      "attacking_actions": 144,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1708.7126090369363,
+          "team_zone_nll": 943.924911985944,
+          "actor_nll": 1003.871896961646,
+          "attacking_third_top5_named": 74.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1709.1455090605662,
+          "team_zone_nll": 944.3578120095735,
+          "actor_nll": 1003.9646483716004,
+          "attacking_third_top5_named": 74.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1706.6349509170193,
+          "team_zone_nll": 941.8472538660269,
+          "actor_nll": 1004.5107228523477,
+          "attacking_third_top5_named": 74.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1709.715292143046,
+          "team_zone_nll": 944.3437863470974,
+          "actor_nll": 1003.8718969616376,
+          "attacking_third_top5_named": 74.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1707.1242403852664,
+          "team_zone_nll": 941.8472538660269,
+          "actor_nll": 1003.8718969615879,
+          "attacking_third_top5_named": 74.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1708.844651990299,
+          "team_zone_nll": 944.0569549393067,
+          "actor_nll": 1007.6134457514156,
+          "attacking_third_top5_named": 73.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1712.4810561215324,
+          "team_zone_nll": 944.0569549393067,
+          "actor_nll": 1003.8718969614164,
+          "attacking_third_top5_named": 75.0
+        }
+      }
+    },
+    {
+      "match_id": 2499930,
+      "all_actions": 358,
+      "attacking_actions": 111,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1444.2449721536052,
+          "team_zone_nll": 766.0641927481394,
+          "actor_nll": 848.3008321319408,
+          "attacking_third_top5_named": 60.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1444.9455287125966,
+          "team_zone_nll": 766.7647493071304,
+          "actor_nll": 848.476703334122,
+          "attacking_third_top5_named": 60.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1444.6202555923219,
+          "team_zone_nll": 766.4394761868559,
+          "actor_nll": 847.9156342879021,
+          "attacking_third_top5_named": 58.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1445.2176363045567,
+          "team_zone_nll": 766.7988602491422,
+          "actor_nll": 848.3008321319388,
+          "attacking_third_top5_named": 60.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1445.625626155869,
+          "team_zone_nll": 766.4394761868559,
+          "actor_nll": 848.300832131936,
+          "attacking_third_top5_named": 60.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1448.8872704517453,
+          "team_zone_nll": 770.7064910462794,
+          "actor_nll": 847.2715640170912,
+          "attacking_third_top5_named": 58.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1453.0366252900876,
+          "team_zone_nll": 770.7064910462794,
+          "actor_nll": 848.3008321319401,
+          "attacking_third_top5_named": 60.0
+        }
+      }
+    },
+    {
+      "match_id": 2499931,
+      "all_actions": 375,
+      "attacking_actions": 79,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1520.962959902366,
+          "team_zone_nll": 800.3241709505174,
+          "actor_nll": 887.8920792506126,
+          "attacking_third_top5_named": 31.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1520.8099118952482,
+          "team_zone_nll": 800.1711229434002,
+          "actor_nll": 888.0049000005641,
+          "attacking_third_top5_named": 31.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1521.8215518607967,
+          "team_zone_nll": 801.1827629089483,
+          "actor_nll": 888.0903930894693,
+          "attacking_third_top5_named": 31.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1520.5813674029616,
+          "team_zone_nll": 800.1560959122895,
+          "actor_nll": 887.8920792506126,
+          "attacking_third_top5_named": 31.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1521.628071643145,
+          "team_zone_nll": 801.1827629089483,
+          "actor_nll": 887.8920792506126,
+          "attacking_third_top5_named": 31.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1525.6928049134426,
+          "team_zone_nll": 805.0540159615942,
+          "actor_nll": 888.8106413500266,
+          "attacking_third_top5_named": 31.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1525.3993042113484,
+          "team_zone_nll": 805.0540159615942,
+          "actor_nll": 887.8920792506126,
+          "attacking_third_top5_named": 31.0
+        }
+      }
+    },
+    {
+      "match_id": 2499932,
+      "all_actions": 400,
+      "attacking_actions": 141,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1659.4936979374643,
+          "team_zone_nll": 868.6400477839643,
+          "actor_nll": 946.0053370276955,
+          "attacking_third_top5_named": 49.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1659.3646797529643,
+          "team_zone_nll": 868.5110295994643,
+          "actor_nll": 945.8433061865039,
+          "attacking_third_top5_named": 48.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1659.5023748425606,
+          "team_zone_nll": 868.6487246890606,
+          "actor_nll": 944.9647406427598,
+          "attacking_third_top5_named": 53.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1659.5880918750454,
+          "team_zone_nll": 868.4623821295208,
+          "actor_nll": 946.0053370276955,
+          "attacking_third_top5_named": 48.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1660.396514161031,
+          "team_zone_nll": 868.6487246890606,
+          "actor_nll": 946.0053370276955,
+          "attacking_third_top5_named": 55.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1663.1351477383641,
+          "team_zone_nll": 872.2814975848643,
+          "actor_nll": 942.8601633260109,
+          "attacking_third_top5_named": 58.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1666.952613255527,
+          "team_zone_nll": 872.2814975848643,
+          "actor_nll": 946.0053370276955,
+          "attacking_third_top5_named": 56.0
+        }
+      }
+    },
+    {
+      "match_id": 2499933,
+      "all_actions": 325,
+      "attacking_actions": 70,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1314.1743141755705,
+          "team_zone_nll": 691.1039382596182,
+          "actor_nll": 779.1900982999948,
+          "attacking_third_top5_named": 32.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1314.410040945304,
+          "team_zone_nll": 691.3396650293514,
+          "actor_nll": 779.2429717719497,
+          "attacking_third_top5_named": 32.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1315.7782693634226,
+          "team_zone_nll": 692.7078934474702,
+          "actor_nll": 779.4861543599363,
+          "attacking_third_top5_named": 32.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1314.424008494634,
+          "team_zone_nll": 691.2567237494229,
+          "actor_nll": 779.1900982999944,
+          "attacking_third_top5_named": 32.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1315.7386572144464,
+          "team_zone_nll": 692.7078934474702,
+          "actor_nll": 779.1900982999941,
+          "attacking_third_top5_named": 33.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1322.8228904640223,
+          "team_zone_nll": 699.7525145480699,
+          "actor_nll": 780.614212426101,
+          "attacking_third_top5_named": 29.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1322.9682858638644,
+          "team_zone_nll": 699.7525145480699,
+          "actor_nll": 779.1900982999946,
+          "attacking_third_top5_named": 30.0
+        }
+      }
+    },
+    {
+      "match_id": 2499934,
+      "all_actions": 399,
+      "attacking_actions": 104,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1591.2208372443247,
+          "team_zone_nll": 854.8152170905656,
+          "actor_nll": 932.2521753877048,
+          "attacking_third_top5_named": 60.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1589.741355316063,
+          "team_zone_nll": 853.3357351623039,
+          "actor_nll": 931.4200657443411,
+          "attacking_third_top5_named": 60.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1589.2917963214995,
+          "team_zone_nll": 852.8861761677405,
+          "actor_nll": 931.7424589062156,
+          "attacking_third_top5_named": 60.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1589.762947069004,
+          "team_zone_nll": 853.3626090615501,
+          "actor_nll": 932.2521753877037,
+          "attacking_third_top5_named": 60.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1589.48778871945,
+          "team_zone_nll": 852.8861761677405,
+          "actor_nll": 932.2521753877027,
+          "attacking_third_top5_named": 60.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1595.3636195593704,
+          "team_zone_nll": 858.9579994056112,
+          "actor_nll": 932.6380958891096,
+          "attacking_third_top5_named": 60.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1599.7110689920614,
+          "team_zone_nll": 858.9579994056114,
+          "actor_nll": 932.252175387704,
+          "attacking_third_top5_named": 64.0
+        }
+      }
+    },
+    {
+      "match_id": 2499935,
+      "all_actions": 377,
+      "attacking_actions": 122,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1511.3892438761052,
+          "team_zone_nll": 822.3381909477366,
+          "actor_nll": 877.0869538348551,
+          "attacking_third_top5_named": 60.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1510.915672359782,
+          "team_zone_nll": 821.8646194314133,
+          "actor_nll": 876.9644357340036,
+          "attacking_third_top5_named": 60.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1513.180611144322,
+          "team_zone_nll": 824.1295582159536,
+          "actor_nll": 876.8612913693952,
+          "attacking_third_top5_named": 60.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1511.2014334856879,
+          "team_zone_nll": 821.8391107678333,
+          "actor_nll": 877.086953834855,
+          "attacking_third_top5_named": 56.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1514.3911436656947,
+          "team_zone_nll": 824.1295582159535,
+          "actor_nll": 877.0869538348552,
+          "attacking_third_top5_named": 56.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1521.6558793773743,
+          "team_zone_nll": 832.6048264490057,
+          "actor_nll": 876.6132729621281,
+          "attacking_third_top5_named": 54.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1527.4299898551983,
+          "team_zone_nll": 832.6048264490057,
+          "actor_nll": 877.0869538348552,
+          "attacking_third_top5_named": 56.0
+        }
+      }
+    },
+    {
+      "match_id": 2499936,
+      "all_actions": 358,
+      "attacking_actions": 76,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1447.3703036065476,
+          "team_zone_nll": 752.7985461728845,
+          "actor_nll": 850.9084153783504,
+          "attacking_third_top5_named": 37.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1446.9656681974498,
+          "team_zone_nll": 752.3939107637866,
+          "actor_nll": 850.5736506622836,
+          "attacking_third_top5_named": 37.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1446.9373491540755,
+          "team_zone_nll": 752.3655917204119,
+          "actor_nll": 850.9865735967549,
+          "attacking_third_top5_named": 37.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1447.44641132879,
+          "team_zone_nll": 752.4787881678009,
+          "actor_nll": 850.90841537835,
+          "attacking_third_top5_named": 37.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1446.7219298297578,
+          "team_zone_nll": 752.3655917204119,
+          "actor_nll": 850.908415378351,
+          "attacking_third_top5_named": 37.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1449.2063757773085,
+          "team_zone_nll": 754.6346183436453,
+          "actor_nll": 851.5073830697424,
+          "attacking_third_top5_named": 36.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1449.3650437121112,
+          "team_zone_nll": 754.6346183436453,
+          "actor_nll": 850.9084153783506,
+          "attacking_third_top5_named": 37.0
+        }
+      }
+    },
+    {
+      "match_id": 2499937,
+      "all_actions": 452,
+      "attacking_actions": 119,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1741.5748774427188,
+          "team_zone_nll": 928.4525463166617,
+          "actor_nll": 1061.046536296298,
+          "attacking_third_top5_named": 64.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1742.5105608701754,
+          "team_zone_nll": 929.3882297441178,
+          "actor_nll": 1061.2592502514115,
+          "attacking_third_top5_named": 61.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1741.7641878879745,
+          "team_zone_nll": 928.6418567619171,
+          "actor_nll": 1061.8818422268603,
+          "attacking_third_top5_named": 64.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1743.0178883179576,
+          "team_zone_nll": 929.458818398949,
+          "actor_nll": 1061.0465362963002,
+          "attacking_third_top5_named": 61.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1742.3900546351597,
+          "team_zone_nll": 928.6418567619171,
+          "actor_nll": 1061.0465362963002,
+          "attacking_third_top5_named": 64.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1753.1604396116072,
+          "team_zone_nll": 940.0381084855496,
+          "actor_nll": 1065.8789420069577,
+          "attacking_third_top5_named": 70.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1758.4068002725935,
+          "team_zone_nll": 940.0381084855497,
+          "actor_nll": 1061.0465362962977,
+          "attacking_third_top5_named": 70.0
+        }
+      }
+    },
+    {
+      "match_id": 2499938,
+      "all_actions": 367,
+      "attacking_actions": 116,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1449.504914058131,
+          "team_zone_nll": 778.9234685501117,
+          "actor_nll": 855.9514677061632,
+          "attacking_third_top5_named": 68.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1449.2333631416209,
+          "team_zone_nll": 778.6519176336014,
+          "actor_nll": 855.8785870039567,
+          "attacking_third_top5_named": 68.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1448.4464075556248,
+          "team_zone_nll": 777.8649620476053,
+          "actor_nll": 856.0851744980994,
+          "attacking_third_top5_named": 68.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1449.3120913255405,
+          "team_zone_nll": 778.7036637302454,
+          "actor_nll": 855.9514677061632,
+          "attacking_third_top5_named": 68.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1448.179636438844,
+          "team_zone_nll": 777.8649620476053,
+          "actor_nll": 855.9514677061632,
+          "attacking_third_top5_named": 68.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1448.8118756315428,
+          "team_zone_nll": 778.2304301235231,
+          "actor_nll": 856.689806065122,
+          "attacking_third_top5_named": 69.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1448.2972541983709,
+          "team_zone_nll": 778.2304301235232,
+          "actor_nll": 855.9514677061632,
+          "attacking_third_top5_named": 68.0
+        }
+      }
+    },
+    {
+      "match_id": 2499939,
+      "all_actions": 384,
+      "attacking_actions": 104,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1594.7259435876144,
+          "team_zone_nll": 841.6153013427025,
+          "actor_nll": 912.6865076438278,
+          "attacking_third_top5_named": 46.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1595.6384390117564,
+          "team_zone_nll": 842.5277967668444,
+          "actor_nll": 913.062565860477,
+          "attacking_third_top5_named": 46.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1598.3879225992484,
+          "team_zone_nll": 845.2772803543367,
+          "actor_nll": 913.4361235440174,
+          "attacking_third_top5_named": 46.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1595.804496183223,
+          "team_zone_nll": 842.4701970598492,
+          "actor_nll": 912.6865076438426,
+          "attacking_third_top5_named": 46.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1598.8375677286178,
+          "team_zone_nll": 845.2772803543367,
+          "actor_nll": 912.686507643876,
+          "attacking_third_top5_named": 46.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1610.6944781258762,
+          "team_zone_nll": 857.583835880964,
+          "actor_nll": 915.9369734896443,
+          "attacking_third_top5_named": 44.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1613.198974097648,
+          "team_zone_nll": 857.583835880964,
+          "actor_nll": 912.6865076438482,
+          "attacking_third_top5_named": 41.0
+        }
+      }
+    },
+    {
+      "match_id": 2499940,
+      "all_actions": 402,
+      "attacking_actions": 92,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1635.2613128032594,
+          "team_zone_nll": 872.5985287961112,
+          "actor_nll": 985.9332418360196,
+          "attacking_third_top5_named": 51.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1635.039732730087,
+          "team_zone_nll": 872.3769487229388,
+          "actor_nll": 985.8654143351133,
+          "attacking_third_top5_named": 51.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1636.2894401068268,
+          "team_zone_nll": 873.6266560996786,
+          "actor_nll": 986.6214831323343,
+          "attacking_third_top5_named": 51.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1635.1088569750268,
+          "team_zone_nll": 872.3551603048606,
+          "actor_nll": 985.9332418360194,
+          "attacking_third_top5_named": 51.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1635.4950579653262,
+          "team_zone_nll": 873.6266560996786,
+          "actor_nll": 985.9332418360196,
+          "attacking_third_top5_named": 51.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1642.2192823459995,
+          "team_zone_nll": 879.5564983388516,
+          "actor_nll": 988.9104327391809,
+          "attacking_third_top5_named": 51.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1640.6716570294534,
+          "team_zone_nll": 879.5564983388516,
+          "actor_nll": 985.9332418360195,
+          "attacking_third_top5_named": 51.0
+        }
+      }
+    },
+    {
+      "match_id": 2499941,
+      "all_actions": 248,
+      "attacking_actions": 83,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1055.1427372133062,
+          "team_zone_nll": 554.1249641665993,
+          "actor_nll": 592.1476519175812,
+          "attacking_third_top5_named": 37.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1056.7625082317147,
+          "team_zone_nll": 555.7447351850078,
+          "actor_nll": 592.4766207486946,
+          "attacking_third_top5_named": 37.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1057.642694388749,
+          "team_zone_nll": 556.624921342042,
+          "actor_nll": 592.0748013412941,
+          "attacking_third_top5_named": 37.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1056.9622583653777,
+          "team_zone_nll": 555.7420790461133,
+          "actor_nll": 592.1476519175812,
+          "attacking_third_top5_named": 37.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1058.8089619896582,
+          "team_zone_nll": 556.624921342042,
+          "actor_nll": 592.1476519175812,
+          "attacking_third_top5_named": 37.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1067.6279617206847,
+          "team_zone_nll": 566.6101886739779,
+          "actor_nll": 592.4020283807466,
+          "attacking_third_top5_named": 36.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1073.1353156227526,
+          "team_zone_nll": 566.6101886739779,
+          "actor_nll": 592.1476519175812,
+          "attacking_third_top5_named": 39.0
+        }
+      }
+    },
+    {
+      "match_id": 2499942,
+      "all_actions": 321,
+      "attacking_actions": 69,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1304.4351711521224,
+          "team_zone_nll": 671.0663382512702,
+          "actor_nll": 759.7559432905443,
+          "attacking_third_top5_named": 32.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1304.7399409015597,
+          "team_zone_nll": 671.3711080007074,
+          "actor_nll": 759.6337436774048,
+          "attacking_third_top5_named": 32.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1304.9322727073816,
+          "team_zone_nll": 671.5634398065292,
+          "actor_nll": 758.982124397088,
+          "attacking_third_top5_named": 32.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1305.1027572398884,
+          "team_zone_nll": 671.4233864325681,
+          "actor_nll": 759.7559432905443,
+          "attacking_third_top5_named": 32.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1306.0912187951692,
+          "team_zone_nll": 671.5634398065292,
+          "actor_nll": 759.7559432905443,
+          "attacking_third_top5_named": 32.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1311.2804024445845,
+          "team_zone_nll": 677.9115695437322,
+          "actor_nll": 758.298337981782,
+          "attacking_third_top5_named": 32.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1317.139708136113,
+          "team_zone_nll": 677.9115695437322,
+          "actor_nll": 759.7559432905432,
+          "attacking_third_top5_named": 32.0
+        }
+      }
+    },
+    {
+      "match_id": 2499943,
+      "all_actions": 404,
+      "attacking_actions": 119,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1659.4703081688365,
+          "team_zone_nll": 874.2933065025477,
+          "actor_nll": 1007.0090078289877,
+          "attacking_third_top5_named": 57.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1660.6414885177028,
+          "team_zone_nll": 875.4644868514142,
+          "actor_nll": 1006.5541873261955,
+          "attacking_third_top5_named": 57.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1658.7586396951633,
+          "team_zone_nll": 873.5816380288744,
+          "actor_nll": 1006.6149147198182,
+          "attacking_third_top5_named": 59.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1662.434903686875,
+          "team_zone_nll": 875.3185529888572,
+          "actor_nll": 1007.0090078289873,
+          "attacking_third_top5_named": 57.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1660.7903192754798,
+          "team_zone_nll": 873.5816380288744,
+          "actor_nll": 1007.009007828987,
+          "attacking_third_top5_named": 59.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1665.3005836905827,
+          "team_zone_nll": 880.1235820242937,
+          "actor_nll": 1007.2286234970734,
+          "attacking_third_top5_named": 57.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1674.0924861369076,
+          "team_zone_nll": 880.1235820242937,
+          "actor_nll": 1007.0090078289875,
+          "attacking_third_top5_named": 52.0
+        }
+      }
+    },
+    {
+      "match_id": 2499944,
+      "all_actions": 349,
+      "attacking_actions": 96,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1435.325862474332,
+          "team_zone_nll": 765.4091373899139,
+          "actor_nll": 819.0316001490053,
+          "attacking_third_top5_named": 35.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1433.854958844297,
+          "team_zone_nll": 763.9382337598786,
+          "actor_nll": 818.6065398830997,
+          "attacking_third_top5_named": 35.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1435.369055243344,
+          "team_zone_nll": 765.4523301589259,
+          "actor_nll": 818.7660518628181,
+          "attacking_third_top5_named": 35.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1433.6942560975285,
+          "team_zone_nll": 763.9021057918685,
+          "actor_nll": 819.0316001490053,
+          "attacking_third_top5_named": 35.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1434.9408211494235,
+          "team_zone_nll": 765.4523301589259,
+          "actor_nll": 819.0316001490053,
+          "attacking_third_top5_named": 35.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1441.9638853837141,
+          "team_zone_nll": 772.0471602992957,
+          "actor_nll": 818.733806323493,
+          "attacking_third_top5_named": 39.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1441.9368734434906,
+          "team_zone_nll": 772.0471602992958,
+          "actor_nll": 819.0316001490053,
+          "attacking_third_top5_named": 39.0
+        }
+      }
+    },
+    {
+      "match_id": 2499945,
+      "all_actions": 332,
+      "attacking_actions": 73,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1358.6841990315038,
+          "team_zone_nll": 699.0333627555892,
+          "actor_nll": 791.9759527856235,
+          "attacking_third_top5_named": 31.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1357.5766295627263,
+          "team_zone_nll": 697.9257932868119,
+          "actor_nll": 791.8037965522458,
+          "attacking_third_top5_named": 31.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1358.336205739448,
+          "team_zone_nll": 698.6853694635333,
+          "actor_nll": 791.783000604169,
+          "attacking_third_top5_named": 31.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1357.3896356292073,
+          "team_zone_nll": 697.9701974859776,
+          "actor_nll": 791.9759527856229,
+          "attacking_third_top5_named": 30.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1358.4316003433914,
+          "team_zone_nll": 698.6853694635333,
+          "actor_nll": 791.9759527856206,
+          "attacking_third_top5_named": 29.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1360.0736834807713,
+          "team_zone_nll": 700.4228472048568,
+          "actor_nll": 791.6947489675192,
+          "attacking_third_top5_named": 31.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1360.8062142020767,
+          "team_zone_nll": 700.4228472048568,
+          "actor_nll": 791.9759527856218,
+          "attacking_third_top5_named": 31.0
+        }
+      }
+    },
+    {
+      "match_id": 2499946,
+      "all_actions": 364,
+      "attacking_actions": 106,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1513.0538794763697,
+          "team_zone_nll": 789.9705439662703,
+          "actor_nll": 862.4329136172568,
+          "attacking_third_top5_named": 47.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1513.5784154627947,
+          "team_zone_nll": 790.495079952695,
+          "actor_nll": 862.493134276624,
+          "attacking_third_top5_named": 47.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1512.5811605738113,
+          "team_zone_nll": 789.4978250637118,
+          "actor_nll": 862.1475008140541,
+          "attacking_third_top5_named": 47.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1513.6657853997158,
+          "team_zone_nll": 790.5548053883513,
+          "actor_nll": 862.4329136172568,
+          "attacking_third_top5_named": 47.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1512.8588438889471,
+          "team_zone_nll": 789.4978250637118,
+          "actor_nll": 862.4329136172569,
+          "attacking_third_top5_named": 47.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1514.7420356117366,
+          "team_zone_nll": 791.6587001016371,
+          "actor_nll": 862.0312289549624,
+          "attacking_third_top5_named": 46.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1516.1696764825017,
+          "team_zone_nll": 791.6587001016371,
+          "actor_nll": 862.4329136172568,
+          "attacking_third_top5_named": 43.0
+        }
+      }
+    },
+    {
+      "match_id": 2499947,
+      "all_actions": 344,
+      "attacking_actions": 91,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1468.1595653253721,
+          "team_zone_nll": 747.7188298708131,
+          "actor_nll": 859.5027805502575,
+          "attacking_third_top5_named": 39.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1467.8941293154887,
+          "team_zone_nll": 747.4533938609297,
+          "actor_nll": 859.5541626560768,
+          "attacking_third_top5_named": 39.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1469.3156319718805,
+          "team_zone_nll": 748.8748965173215,
+          "actor_nll": 859.7828676297088,
+          "attacking_third_top5_named": 36.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1467.8330276516858,
+          "team_zone_nll": 747.4619895231131,
+          "actor_nll": 859.5027805502574,
+          "attacking_third_top5_named": 39.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1468.9900855850665,
+          "team_zone_nll": 748.8748965173215,
+          "actor_nll": 859.5027805502575,
+          "attacking_third_top5_named": 36.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1477.0501951773613,
+          "team_zone_nll": 756.6094597228021,
+          "actor_nll": 861.1879396286943,
+          "attacking_third_top5_named": 35.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1476.912813079942,
+          "team_zone_nll": 756.6094597228021,
+          "actor_nll": 859.5027805502573,
+          "attacking_third_top5_named": 35.0
+        }
+      }
+    },
+    {
+      "match_id": 2499948,
+      "all_actions": 377,
+      "attacking_actions": 143,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1570.5371424843606,
+          "team_zone_nll": 842.174283065505,
+          "actor_nll": 884.1052338310508,
+          "attacking_third_top5_named": 63.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1569.9950609003458,
+          "team_zone_nll": 841.6322014814905,
+          "actor_nll": 884.1025511842714,
+          "attacking_third_top5_named": 63.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1567.566622020418,
+          "team_zone_nll": 839.2037626015624,
+          "actor_nll": 884.1238204189642,
+          "attacking_third_top5_named": 66.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1569.8457128164857,
+          "team_zone_nll": 841.6021042911723,
+          "actor_nll": 884.105233831055,
+          "attacking_third_top5_named": 63.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1567.2161685243607,
+          "team_zone_nll": 839.2037626015624,
+          "actor_nll": 884.1052338310569,
+          "attacking_third_top5_named": 66.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1565.2067819486783,
+          "team_zone_nll": 836.843922529823,
+          "actor_nll": 884.7994592511984,
+          "attacking_third_top5_named": 69.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1564.8793865577754,
+          "team_zone_nll": 836.843922529823,
+          "actor_nll": 884.1052338310548,
+          "attacking_third_top5_named": 67.0
+        }
+      }
+    },
+    {
+      "match_id": 2499949,
+      "all_actions": 479,
+      "attacking_actions": 120,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1995.0819487704832,
+          "team_zone_nll": 1043.2977886215099,
+          "actor_nll": 1167.6729612230165,
+          "attacking_third_top5_named": 58.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1993.0895092573223,
+          "team_zone_nll": 1041.3053491083488,
+          "actor_nll": 1167.9061319486782,
+          "attacking_third_top5_named": 58.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1994.851820554417,
+          "team_zone_nll": 1043.0676604054431,
+          "actor_nll": 1168.4584376103462,
+          "attacking_third_top5_named": 58.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1991.741548473219,
+          "team_zone_nll": 1041.3405513076589,
+          "actor_nll": 1167.6729612230167,
+          "attacking_third_top5_named": 58.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1992.8606406916879,
+          "team_zone_nll": 1043.0676604054431,
+          "actor_nll": 1167.6729612230167,
+          "attacking_third_top5_named": 62.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 2001.4386035819546,
+          "team_zone_nll": 1049.6544434329808,
+          "actor_nll": 1171.0929542795611,
+          "attacking_third_top5_named": 55.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1996.9554043651763,
+          "team_zone_nll": 1049.6544434329808,
+          "actor_nll": 1167.6729612230165,
+          "attacking_third_top5_named": 63.0
+        }
+      }
+    },
+    {
+      "match_id": 2499950,
+      "all_actions": 356,
+      "attacking_actions": 98,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1441.9712812804225,
+          "team_zone_nll": 774.8243315060444,
+          "actor_nll": 838.5441996940726,
+          "attacking_third_top5_named": 51.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1439.3144368793799,
+          "team_zone_nll": 772.1674871050017,
+          "actor_nll": 836.9727938430942,
+          "attacking_third_top5_named": 49.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1439.5642315503164,
+          "team_zone_nll": 772.4172817759381,
+          "actor_nll": 836.8348693989942,
+          "attacking_third_top5_named": 49.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1440.7246479548944,
+          "team_zone_nll": 772.2070461016147,
+          "actor_nll": 838.5441996940704,
+          "attacking_third_top5_named": 49.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1441.0681032978755,
+          "team_zone_nll": 772.4172817759381,
+          "actor_nll": 838.5441996940693,
+          "attacking_third_top5_named": 49.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1439.0387345141914,
+          "team_zone_nll": 771.8917847398131,
+          "actor_nll": 833.283968256628,
+          "attacking_third_top5_named": 52.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1445.4581244977494,
+          "team_zone_nll": 771.8917847398131,
+          "actor_nll": 838.544199694071,
+          "attacking_third_top5_named": 51.0
+        }
+      }
+    },
+    {
+      "match_id": 2499951,
+      "all_actions": 367,
+      "attacking_actions": 132,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1501.3195947726892,
+          "team_zone_nll": 804.3407454995423,
+          "actor_nll": 867.7442384045823,
+          "attacking_third_top5_named": 68.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1501.192106229873,
+          "team_zone_nll": 804.2132569567261,
+          "actor_nll": 867.5111075219904,
+          "attacking_third_top5_named": 68.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1500.2409699061755,
+          "team_zone_nll": 803.2621206330282,
+          "actor_nll": 868.3397585626301,
+          "attacking_third_top5_named": 68.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1501.6650511389562,
+          "team_zone_nll": 804.2844610348131,
+          "actor_nll": 867.7442384045825,
+          "attacking_third_top5_named": 68.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1499.7089836833738,
+          "team_zone_nll": 803.2621206330282,
+          "actor_nll": 867.7442384045823,
+          "attacking_third_top5_named": 68.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1502.7738402860027,
+          "team_zone_nll": 805.7949910128556,
+          "actor_nll": 870.4569666592852,
+          "attacking_third_top5_named": 68.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1501.3039196265474,
+          "team_zone_nll": 805.7949910128555,
+          "actor_nll": 867.7442384045823,
+          "attacking_third_top5_named": 68.0
+        }
+      }
+    },
+    {
+      "match_id": 2499952,
+      "all_actions": 316,
+      "attacking_actions": 108,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1304.8675460722304,
+          "team_zone_nll": 689.9842522712477,
+          "actor_nll": 752.416486743545,
+          "attacking_third_top5_named": 55.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1304.809673140181,
+          "team_zone_nll": 689.9263793391987,
+          "actor_nll": 752.5772603485146,
+          "attacking_third_top5_named": 55.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1307.0553522198709,
+          "team_zone_nll": 692.172058418888,
+          "actor_nll": 753.0353205245488,
+          "attacking_third_top5_named": 55.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1304.7351707759299,
+          "team_zone_nll": 689.9523244811005,
+          "actor_nll": 752.4164867435451,
+          "attacking_third_top5_named": 55.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1306.6217084764514,
+          "team_zone_nll": 692.172058418888,
+          "actor_nll": 752.4164867435453,
+          "attacking_third_top5_named": 55.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1317.7110251547742,
+          "team_zone_nll": 702.8277313537915,
+          "actor_nll": 755.3678556671551,
+          "attacking_third_top5_named": 51.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1317.146946391638,
+          "team_zone_nll": 702.8277313537915,
+          "actor_nll": 752.4164867435458,
+          "attacking_third_top5_named": 51.0
+        }
+      }
+    },
+    {
+      "match_id": 2499953,
+      "all_actions": 341,
+      "attacking_actions": 68,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1388.1090962800922,
+          "team_zone_nll": 715.9756598223689,
+          "actor_nll": 799.2680050038048,
+          "attacking_third_top5_named": 34.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1388.6875349029192,
+          "team_zone_nll": 716.5540984451961,
+          "actor_nll": 799.7950704195287,
+          "attacking_third_top5_named": 30.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1389.7488454271584,
+          "team_zone_nll": 717.6154089694351,
+          "actor_nll": 799.7467230423226,
+          "attacking_third_top5_named": 30.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1388.1887042781968,
+          "team_zone_nll": 716.6601995472777,
+          "actor_nll": 799.268005003805,
+          "attacking_third_top5_named": 30.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1389.3555105765852,
+          "team_zone_nll": 717.6154089694351,
+          "actor_nll": 799.2680050038065,
+          "attacking_third_top5_named": 30.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1398.8008808731104,
+          "team_zone_nll": 726.6674444153873,
+          "actor_nll": 801.6910047007078,
+          "attacking_third_top5_named": 26.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1398.3078403375705,
+          "team_zone_nll": 726.6674444153873,
+          "actor_nll": 799.2680050038053,
+          "attacking_third_top5_named": 27.0
+        }
+      }
+    },
+    {
+      "match_id": 2499954,
+      "all_actions": 405,
+      "attacking_actions": 156,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1626.772155744908,
+          "team_zone_nll": 832.8724437278859,
+          "actor_nll": 954.6177509032476,
+          "attacking_third_top5_named": 74.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1624.6375082195439,
+          "team_zone_nll": 830.7377962025216,
+          "actor_nll": 953.6648717885619,
+          "attacking_third_top5_named": 74.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1623.7074377158142,
+          "team_zone_nll": 829.8077256987917,
+          "actor_nll": 953.3336286393809,
+          "attacking_third_top5_named": 75.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1624.9319669946349,
+          "team_zone_nll": 831.1732285448555,
+          "actor_nll": 954.6177509032468,
+          "attacking_third_top5_named": 74.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1623.420602474302,
+          "team_zone_nll": 829.8077256987917,
+          "actor_nll": 954.6177509032445,
+          "attacking_third_top5_named": 85.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1621.6924619938227,
+          "team_zone_nll": 827.7927499768002,
+          "actor_nll": 952.1352534005082,
+          "attacking_third_top5_named": 75.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1623.164216159849,
+          "team_zone_nll": 827.7927499768001,
+          "actor_nll": 954.6177509032425,
+          "attacking_third_top5_named": 85.0
+        }
+      }
+    },
+    {
+      "match_id": 2499955,
+      "all_actions": 305,
+      "attacking_actions": 85,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1252.2618796678535,
+          "team_zone_nll": 664.1443158403208,
+          "actor_nll": 716.1932352493368,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1253.2419960507082,
+          "team_zone_nll": 665.1244322231757,
+          "actor_nll": 716.0358562626725,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1255.7125572153655,
+          "team_zone_nll": 667.594993387833,
+          "actor_nll": 716.0508703767612,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1254.1031383981885,
+          "team_zone_nll": 665.2534614647111,
+          "actor_nll": 716.1932352493368,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1256.544276230621,
+          "team_zone_nll": 667.594993387833,
+          "actor_nll": 716.1932352493368,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1269.4892446792092,
+          "team_zone_nll": 681.3716808516767,
+          "actor_nll": 716.0986000576237,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1273.685201091008,
+          "team_zone_nll": 681.3716808516767,
+          "actor_nll": 716.1932352493368,
+          "attacking_third_top5_named": 41.0
+        }
+      }
+    },
+    {
+      "match_id": 2499956,
+      "all_actions": 266,
+      "attacking_actions": 62,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1077.7895025686473,
+          "team_zone_nll": 563.707443303252,
+          "actor_nll": 638.0032433972477,
+          "attacking_third_top5_named": 36.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1078.0457883172212,
+          "team_zone_nll": 563.9637290518261,
+          "actor_nll": 638.3633325786096,
+          "attacking_third_top5_named": 37.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1078.097367055282,
+          "team_zone_nll": 564.0153077898867,
+          "actor_nll": 638.4976806897027,
+          "attacking_third_top5_named": 37.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1077.8679551797072,
+          "team_zone_nll": 563.8336725643721,
+          "actor_nll": 638.0032433972476,
+          "attacking_third_top5_named": 37.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1077.77058571321,
+          "team_zone_nll": 564.0153077898867,
+          "actor_nll": 638.0032433972476,
+          "attacking_third_top5_named": 37.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1081.545493842159,
+          "team_zone_nll": 567.4634345767638,
+          "actor_nll": 640.3761162962086,
+          "attacking_third_top5_named": 36.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1080.8255424022584,
+          "team_zone_nll": 567.4634345767638,
+          "actor_nll": 638.0032433972476,
+          "attacking_third_top5_named": 32.0
+        }
+      }
+    },
+    {
+      "match_id": 2499957,
+      "all_actions": 347,
+      "attacking_actions": 91,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1373.399002742188,
+          "team_zone_nll": 741.127676321555,
+          "actor_nll": 805.9159669669152,
+          "attacking_third_top5_named": 45.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1374.2215905536036,
+          "team_zone_nll": 741.9502641329707,
+          "actor_nll": 806.3113082014197,
+          "attacking_third_top5_named": 45.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1373.8402419201734,
+          "team_zone_nll": 741.5689154995403,
+          "actor_nll": 806.6706774379584,
+          "attacking_third_top5_named": 45.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1374.4540514299465,
+          "team_zone_nll": 742.0126176289936,
+          "actor_nll": 805.9159669669298,
+          "attacking_third_top5_named": 45.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1373.4699873842483,
+          "team_zone_nll": 741.5689154995403,
+          "actor_nll": 805.9159669669357,
+          "attacking_third_top5_named": 45.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1380.9811468866224,
+          "team_zone_nll": 748.7098204659892,
+          "actor_nll": 809.8217540242282,
+          "attacking_third_top5_named": 45.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1380.899902239936,
+          "team_zone_nll": 748.7098204659892,
+          "actor_nll": 805.9159669669234,
+          "attacking_third_top5_named": 45.0
+        }
+      }
+    },
+    {
+      "match_id": 2499958,
+      "all_actions": 405,
+      "attacking_actions": 130,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1661.5158907972268,
+          "team_zone_nll": 878.7648569002986,
+          "actor_nll": 959.840804352371,
+          "attacking_third_top5_named": 72.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1661.194613081103,
+          "team_zone_nll": 878.4435791841745,
+          "actor_nll": 959.7241162502141,
+          "attacking_third_top5_named": 72.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1660.7931348367786,
+          "team_zone_nll": 878.0421009398499,
+          "actor_nll": 959.4742013514202,
+          "attacking_third_top5_named": 72.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1661.5577812463273,
+          "team_zone_nll": 878.4258199442045,
+          "actor_nll": 959.8408043523461,
+          "attacking_third_top5_named": 72.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1660.9897511720183,
+          "team_zone_nll": 878.0421009398499,
+          "actor_nll": 959.8408043523443,
+          "attacking_third_top5_named": 67.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1665.6275474315808,
+          "team_zone_nll": 882.8765135346522,
+          "actor_nll": 959.1440777141959,
+          "attacking_third_top5_named": 66.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1667.627737461677,
+          "team_zone_nll": 882.8765135346523,
+          "actor_nll": 959.8408043523373,
+          "attacking_third_top5_named": 66.0
+        }
+      }
+    },
+    {
+      "match_id": 2499959,
+      "all_actions": 458,
+      "attacking_actions": 111,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1725.7907022990507,
+          "team_zone_nll": 932.2076215175997,
+          "actor_nll": 1066.8593708687092,
+          "attacking_third_top5_named": 57.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1726.699663672229,
+          "team_zone_nll": 933.1165828907781,
+          "actor_nll": 1067.4076773665074,
+          "attacking_third_top5_named": 57.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1724.491057229666,
+          "team_zone_nll": 930.9079764482151,
+          "actor_nll": 1067.7649692617338,
+          "attacking_third_top5_named": 54.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1726.1914448572375,
+          "team_zone_nll": 933.1421571566461,
+          "actor_nll": 1066.8593708687358,
+          "attacking_third_top5_named": 57.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1723.3192547283033,
+          "team_zone_nll": 930.9079764482151,
+          "actor_nll": 1066.8593708687397,
+          "attacking_third_top5_named": 55.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1729.1819465376423,
+          "team_zone_nll": 935.598865756191,
+          "actor_nll": 1070.3741459385212,
+          "attacking_third_top5_named": 54.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1726.7634863891715,
+          "team_zone_nll": 935.5988657561912,
+          "actor_nll": 1066.8593708687254,
+          "attacking_third_top5_named": 58.0
+        }
+      }
+    },
+    {
+      "match_id": 2499960,
+      "all_actions": 441,
+      "attacking_actions": 156,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1791.2648110198584,
+          "team_zone_nll": 917.5502942515707,
+          "actor_nll": 1026.0339663733898,
+          "attacking_third_top5_named": 56.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1791.0828676831563,
+          "team_zone_nll": 917.3683509148681,
+          "actor_nll": 1025.6649783437604,
+          "attacking_third_top5_named": 56.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1788.8074994188933,
+          "team_zone_nll": 915.0929826506053,
+          "actor_nll": 1025.594458816484,
+          "attacking_third_top5_named": 56.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1791.403245681181,
+          "team_zone_nll": 917.3849331477577,
+          "actor_nll": 1026.03396637339,
+          "attacking_third_top5_named": 56.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1788.51417811934,
+          "team_zone_nll": 915.0929826506053,
+          "actor_nll": 1026.0339663733919,
+          "attacking_third_top5_named": 56.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1789.6590656904114,
+          "team_zone_nll": 915.9445489221232,
+          "actor_nll": 1025.8042628397957,
+          "attacking_third_top5_named": 65.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1789.9925885687078,
+          "team_zone_nll": 915.9445489221232,
+          "actor_nll": 1026.0339663733962,
+          "attacking_third_top5_named": 65.0
+        }
+      }
+    },
+    {
+      "match_id": 2499961,
+      "all_actions": 238,
+      "attacking_actions": 85,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1007.1291078821532,
+          "team_zone_nll": 539.6623645103932,
+          "actor_nll": 571.0999001102837,
+          "attacking_third_top5_named": 46.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1006.5450875984479,
+          "team_zone_nll": 539.078344226688,
+          "actor_nll": 570.9019753239112,
+          "attacking_third_top5_named": 46.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1009.3701125318998,
+          "team_zone_nll": 541.9033691601401,
+          "actor_nll": 571.4383923073444,
+          "attacking_third_top5_named": 46.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1006.7767422489663,
+          "team_zone_nll": 539.1408146850393,
+          "actor_nll": 571.0999001102833,
+          "attacking_third_top5_named": 46.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1009.652249366747,
+          "team_zone_nll": 541.90336916014,
+          "actor_nll": 571.0999001102832,
+          "attacking_third_top5_named": 46.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1019.7980592572752,
+          "team_zone_nll": 552.3313158855153,
+          "actor_nll": 573.0055058679743,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1021.7803488823959,
+          "team_zone_nll": 552.3313158855153,
+          "actor_nll": 571.0999001102834,
+          "attacking_third_top5_named": 42.0
+        }
+      }
+    },
+    {
+      "match_id": 2499962,
+      "all_actions": 413,
+      "attacking_actions": 110,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1702.4869796852483,
+          "team_zone_nll": 899.9530671676989,
+          "actor_nll": 990.5399510584857,
+          "attacking_third_top5_named": 40.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1700.5926630564356,
+          "team_zone_nll": 898.0587505388864,
+          "actor_nll": 990.1909933194279,
+          "attacking_third_top5_named": 40.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1704.3627239261743,
+          "team_zone_nll": 901.8288114086251,
+          "actor_nll": 990.0554872048051,
+          "attacking_third_top5_named": 40.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1699.9011959145791,
+          "team_zone_nll": 898.165041916636,
+          "actor_nll": 990.5399510584848,
+          "attacking_third_top5_named": 40.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1704.4034499171157,
+          "team_zone_nll": 901.8288114086251,
+          "actor_nll": 990.5399510584843,
+          "attacking_third_top5_named": 40.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1712.4290147184342,
+          "team_zone_nll": 909.8951022008852,
+          "actor_nll": 989.4328172816388,
+          "attacking_third_top5_named": 39.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1713.2166002858842,
+          "team_zone_nll": 909.8951022008852,
+          "actor_nll": 990.5399510584855,
+          "attacking_third_top5_named": 42.0
+        }
+      }
+    },
+    {
+      "match_id": 2499963,
+      "all_actions": 294,
+      "attacking_actions": 57,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1224.1733103042566,
+          "team_zone_nll": 633.5687180969005,
+          "actor_nll": 695.3139941697557,
+          "attacking_third_top5_named": 18.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1225.4834980209735,
+          "team_zone_nll": 634.8789058136172,
+          "actor_nll": 695.3054989282939,
+          "attacking_third_top5_named": 18.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1224.9576116970625,
+          "team_zone_nll": 634.3530194897064,
+          "actor_nll": 695.8852470127024,
+          "attacking_third_top5_named": 17.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1226.8195361637552,
+          "team_zone_nll": 634.8829285813024,
+          "actor_nll": 695.3139941697557,
+          "attacking_third_top5_named": 18.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1225.5354260539614,
+          "team_zone_nll": 634.3530194897064,
+          "actor_nll": 695.3139941697558,
+          "attacking_third_top5_named": 17.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1231.2025474327752,
+          "team_zone_nll": 640.5979552254189,
+          "actor_nll": 698.4443816231128,
+          "attacking_third_top5_named": 17.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1234.6008988850451,
+          "team_zone_nll": 640.5979552254189,
+          "actor_nll": 695.3139941697558,
+          "attacking_third_top5_named": 19.0
+        }
+      }
+    },
+    {
+      "match_id": 2499964,
+      "all_actions": 324,
+      "attacking_actions": 107,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1389.6206997590668,
+          "team_zone_nll": 723.1009500766882,
+          "actor_nll": 767.9814529165096,
+          "attacking_third_top5_named": 43.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1391.3442930648785,
+          "team_zone_nll": 724.8245433824998,
+          "actor_nll": 768.6359513207047,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1395.168269933941,
+          "team_zone_nll": 728.6485202515623,
+          "actor_nll": 768.6443599747016,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1391.3702602922651,
+          "team_zone_nll": 724.9533854568406,
+          "actor_nll": 767.9814529165096,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1396.137617487917,
+          "team_zone_nll": 728.6485202515623,
+          "actor_nll": 767.9814529165096,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1416.3485294120233,
+          "team_zone_nll": 749.8287797296443,
+          "actor_nll": 771.5915153735326,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1421.0894934656526,
+          "team_zone_nll": 749.8287797296443,
+          "actor_nll": 767.9814529165097,
+          "attacking_third_top5_named": 44.0
+        }
+      }
+    },
+    {
+      "match_id": 2499965,
+      "all_actions": 379,
+      "attacking_actions": 144,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1542.9538406525728,
+          "team_zone_nll": 810.8106002450422,
+          "actor_nll": 892.8358112419888,
+          "attacking_third_top5_named": 75.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1543.3507706221583,
+          "team_zone_nll": 811.2075302146275,
+          "actor_nll": 892.5104004985237,
+          "attacking_third_top5_named": 75.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1542.233056119627,
+          "team_zone_nll": 810.0898157120964,
+          "actor_nll": 892.1166974328216,
+          "attacking_third_top5_named": 75.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1543.7207793631069,
+          "team_zone_nll": 811.6357162415305,
+          "actor_nll": 892.8358112419895,
+          "attacking_third_top5_named": 75.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1541.9365307576209,
+          "team_zone_nll": 810.0898157120964,
+          "actor_nll": 892.8358112419844,
+          "attacking_third_top5_named": 75.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1545.6799064863692,
+          "team_zone_nll": 813.5366660788384,
+          "actor_nll": 891.5699294725708,
+          "attacking_third_top5_named": 75.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1547.0771782997726,
+          "team_zone_nll": 813.5366660788384,
+          "actor_nll": 892.8358112419544,
+          "attacking_third_top5_named": 75.0
+        }
+      }
+    },
+    {
+      "match_id": 2499966,
+      "all_actions": 330,
+      "attacking_actions": 89,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1427.4258165325025,
+          "team_zone_nll": 698.4241646940433,
+          "actor_nll": 830.4933760326326,
+          "attacking_third_top5_named": 38.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1427.0141444481856,
+          "team_zone_nll": 698.0124926097262,
+          "actor_nll": 830.2243258548706,
+          "attacking_third_top5_named": 38.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1427.904204944081,
+          "team_zone_nll": 698.9025531056216,
+          "actor_nll": 829.8423823341558,
+          "attacking_third_top5_named": 38.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1427.0302091332576,
+          "team_zone_nll": 698.1274911712118,
+          "actor_nll": 830.4933760322388,
+          "attacking_third_top5_named": 39.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1428.4833314535904,
+          "team_zone_nll": 698.9025531056216,
+          "actor_nll": 830.493376031807,
+          "attacking_third_top5_named": 39.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1432.6033208382373,
+          "team_zone_nll": 703.601668999778,
+          "actor_nll": 829.1684771836387,
+          "attacking_third_top5_named": 38.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1435.7000756283903,
+          "team_zone_nll": 703.601668999778,
+          "actor_nll": 830.4933760320002,
+          "attacking_third_top5_named": 39.0
+        }
+      }
+    },
+    {
+      "match_id": 2499967,
+      "all_actions": 197,
+      "attacking_actions": 56,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 821.080747478047,
+          "team_zone_nll": 435.57859570005974,
+          "actor_nll": 470.72360258171466,
+          "attacking_third_top5_named": 27.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 820.7978915233933,
+          "team_zone_nll": 435.2957397454062,
+          "actor_nll": 470.87356448072774,
+          "attacking_third_top5_named": 27.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 820.4752726249533,
+          "team_zone_nll": 434.97312084696614,
+          "actor_nll": 470.7993195336915,
+          "attacking_third_top5_named": 27.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 820.6214620306819,
+          "team_zone_nll": 435.28145934909935,
+          "actor_nll": 470.72360258171466,
+          "attacking_third_top5_named": 27.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 820.3637811826893,
+          "team_zone_nll": 434.97312084696614,
+          "actor_nll": 470.72360258171466,
+          "attacking_third_top5_named": 27.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 820.2256003946172,
+          "team_zone_nll": 434.72344861663015,
+          "actor_nll": 471.2267958620514,
+          "attacking_third_top5_named": 28.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 820.0166653758517,
+          "team_zone_nll": 434.72344861663015,
+          "actor_nll": 470.72360258171466,
+          "attacking_third_top5_named": 28.0
+        }
+      }
+    },
+    {
+      "match_id": 2499968,
+      "all_actions": 372,
+      "attacking_actions": 91,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1526.8928499368758,
+          "team_zone_nll": 806.411042565926,
+          "actor_nll": 882.2197525955897,
+          "attacking_third_top5_named": 47.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1526.8569021327878,
+          "team_zone_nll": 806.3750947618381,
+          "actor_nll": 882.395393952427,
+          "attacking_third_top5_named": 48.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1524.5794550058501,
+          "team_zone_nll": 804.0976476349003,
+          "actor_nll": 882.3918193775221,
+          "attacking_third_top5_named": 47.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1526.536074267279,
+          "team_zone_nll": 806.2323837394534,
+          "actor_nll": 882.2197525955899,
+          "attacking_third_top5_named": 48.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1523.9039973470417,
+          "team_zone_nll": 804.0976476349001,
+          "actor_nll": 882.2197525955899,
+          "attacking_third_top5_named": 47.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1523.7916332334771,
+          "team_zone_nll": 803.3098258625274,
+          "actor_nll": 883.2816790195001,
+          "attacking_third_top5_named": 39.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1522.2240493742183,
+          "team_zone_nll": 803.3098258625273,
+          "actor_nll": 882.2197525955899,
+          "attacking_third_top5_named": 39.0
+        }
+      }
+    },
+    {
+      "match_id": 2499969,
+      "all_actions": 294,
+      "attacking_actions": 72,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1217.3217691970524,
+          "team_zone_nll": 646.5824077000946,
+          "actor_nll": 702.0591545862683,
+          "attacking_third_top5_named": 30.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1217.5677958240913,
+          "team_zone_nll": 646.8284343271337,
+          "actor_nll": 702.2976614559752,
+          "attacking_third_top5_named": 28.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1216.5601501729736,
+          "team_zone_nll": 645.8207886760158,
+          "actor_nll": 702.5662813486033,
+          "attacking_third_top5_named": 28.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1217.5672631606794,
+          "team_zone_nll": 646.8133473211946,
+          "actor_nll": 702.0591545862683,
+          "attacking_third_top5_named": 28.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1215.8676336959543,
+          "team_zone_nll": 645.8207886760157,
+          "actor_nll": 702.0591545862684,
+          "attacking_third_top5_named": 28.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1218.5171484032285,
+          "team_zone_nll": 647.7777869062706,
+          "actor_nll": 704.7321971736637,
+          "attacking_third_top5_named": 22.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1217.1223196107117,
+          "team_zone_nll": 647.7777869062706,
+          "actor_nll": 702.0591545862683,
+          "attacking_third_top5_named": 25.0
+        }
+      }
+    },
+    {
+      "match_id": 2499970,
+      "all_actions": 374,
+      "attacking_actions": 106,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1549.7944726921955,
+          "team_zone_nll": 800.3737935526638,
+          "actor_nll": 872.4090275069904,
+          "attacking_third_top5_named": 50.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1551.6078294263639,
+          "team_zone_nll": 802.1871502868323,
+          "actor_nll": 872.0498831714872,
+          "attacking_third_top5_named": 50.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1550.956663466796,
+          "team_zone_nll": 801.5359843272643,
+          "actor_nll": 872.2510618852533,
+          "attacking_third_top5_named": 50.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1552.834051806293,
+          "team_zone_nll": 802.0704691362816,
+          "actor_nll": 872.4090275069904,
+          "attacking_third_top5_named": 50.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1551.9456138924675,
+          "team_zone_nll": 801.5359843272644,
+          "actor_nll": 872.4090275069904,
+          "attacking_third_top5_named": 50.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1558.5092459571101,
+          "team_zone_nll": 809.0885668175787,
+          "actor_nll": 872.2423884521199,
+          "attacking_third_top5_named": 50.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1563.307952662738,
+          "team_zone_nll": 809.0885668175787,
+          "actor_nll": 872.4090275069904,
+          "attacking_third_top5_named": 51.0
+        }
+      }
+    },
+    {
+      "match_id": 2499971,
+      "all_actions": 329,
+      "attacking_actions": 104,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1354.2093776715622,
+          "team_zone_nll": 719.4490718758382,
+          "actor_nll": 776.1009933986551,
+          "attacking_third_top5_named": 51.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1354.01047911805,
+          "team_zone_nll": 719.2501733223257,
+          "actor_nll": 775.7639875249283,
+          "attacking_third_top5_named": 50.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1353.8079663825336,
+          "team_zone_nll": 719.0476605868095,
+          "actor_nll": 775.2725516521834,
+          "attacking_third_top5_named": 52.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1354.0980472802107,
+          "team_zone_nll": 719.2837605098636,
+          "actor_nll": 776.1009933986627,
+          "attacking_third_top5_named": 54.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1354.4186512439123,
+          "team_zone_nll": 719.0476605868095,
+          "actor_nll": 776.1009933986651,
+          "attacking_third_top5_named": 54.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1362.9167265023984,
+          "team_zone_nll": 728.1564207066742,
+          "actor_nll": 774.9575339723331,
+          "attacking_third_top5_named": 52.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1367.8476259047704,
+          "team_zone_nll": 728.1564207066742,
+          "actor_nll": 776.1009933986566,
+          "attacking_third_top5_named": 54.0
+        }
+      }
+    },
+    {
+      "match_id": 2499972,
+      "all_actions": 377,
+      "attacking_actions": 104,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1528.4680612432244,
+          "team_zone_nll": 831.737979970577,
+          "actor_nll": 898.8962608349761,
+          "attacking_third_top5_named": 45.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1528.2201136581027,
+          "team_zone_nll": 831.4900323854554,
+          "actor_nll": 898.9762920558104,
+          "attacking_third_top5_named": 41.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1527.4068529101555,
+          "team_zone_nll": 830.6767716375081,
+          "actor_nll": 897.9628163376129,
+          "attacking_third_top5_named": 41.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1528.2783601727947,
+          "team_zone_nll": 831.586261106205,
+          "actor_nll": 898.8962608349761,
+          "attacking_third_top5_named": 41.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1528.4816649355544,
+          "team_zone_nll": 830.6767716375082,
+          "actor_nll": 898.8962608349761,
+          "attacking_third_top5_named": 41.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1530.864237002021,
+          "team_zone_nll": 834.1341557293734,
+          "actor_nll": 896.7582989416564,
+          "attacking_third_top5_named": 39.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1535.7326783037715,
+          "team_zone_nll": 834.1341557293734,
+          "actor_nll": 898.8962608349761,
+          "attacking_third_top5_named": 39.0
+        }
+      }
+    },
+    {
+      "match_id": 2499973,
+      "all_actions": 333,
+      "attacking_actions": 93,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1381.1284216508766,
+          "team_zone_nll": 717.5750223003081,
+          "actor_nll": 777.2198316883586,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1379.9951576485278,
+          "team_zone_nll": 716.4417582979593,
+          "actor_nll": 777.0082456739248,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1379.172425834639,
+          "team_zone_nll": 715.6190264840704,
+          "actor_nll": 777.0994353062476,
+          "attacking_third_top5_named": 42.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1380.075043701307,
+          "team_zone_nll": 716.5240579904531,
+          "actor_nll": 777.2198316883586,
+          "attacking_third_top5_named": 42.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1378.9622419576758,
+          "team_zone_nll": 715.6190264840704,
+          "actor_nll": 777.2198316883586,
+          "attacking_third_top5_named": 42.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1378.239830216316,
+          "team_zone_nll": 714.6864308657474,
+          "actor_nll": 777.3773684113513,
+          "attacking_third_top5_named": 45.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1378.4361227367929,
+          "team_zone_nll": 714.6864308657474,
+          "actor_nll": 777.2198316883586,
+          "attacking_third_top5_named": 41.0
+        }
+      }
+    },
+    {
+      "match_id": 2499974,
+      "all_actions": 344,
+      "attacking_actions": 106,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1492.7951368893105,
+          "team_zone_nll": 759.0108539890381,
+          "actor_nll": 854.3652318094347,
+          "attacking_third_top5_named": 53.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1493.4739772057346,
+          "team_zone_nll": 759.6896943054627,
+          "actor_nll": 854.6739871792461,
+          "attacking_third_top5_named": 53.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1495.5133790323462,
+          "team_zone_nll": 761.7290961320737,
+          "actor_nll": 854.7332062266644,
+          "attacking_third_top5_named": 53.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1493.2868892911142,
+          "team_zone_nll": 759.7603986354206,
+          "actor_nll": 854.3652318094371,
+          "attacking_third_top5_named": 53.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1495.424279300529,
+          "team_zone_nll": 761.7290961320737,
+          "actor_nll": 854.3652318094404,
+          "attacking_third_top5_named": 53.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1506.5447944157154,
+          "team_zone_nll": 772.760511515443,
+          "actor_nll": 856.8639538067282,
+          "attacking_third_top5_named": 53.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1507.0915589686433,
+          "team_zone_nll": 772.760511515443,
+          "actor_nll": 854.3652318094394,
+          "attacking_third_top5_named": 53.0
+        }
+      }
+    },
+    {
+      "match_id": 2499975,
+      "all_actions": 383,
+      "attacking_actions": 106,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1571.7910400715623,
+          "team_zone_nll": 830.8783274101735,
+          "actor_nll": 918.5561392229984,
+          "attacking_third_top5_named": 55.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1571.2821978759075,
+          "team_zone_nll": 830.3694852145188,
+          "actor_nll": 918.7207186651545,
+          "attacking_third_top5_named": 55.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1570.1063551702002,
+          "team_zone_nll": 829.1936425088115,
+          "actor_nll": 918.3430468253141,
+          "attacking_third_top5_named": 55.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1570.900474249498,
+          "team_zone_nll": 830.4567594603939,
+          "actor_nll": 918.5561392229984,
+          "attacking_third_top5_named": 55.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1569.6148314060124,
+          "team_zone_nll": 829.1936425088115,
+          "actor_nll": 918.5561392229984,
+          "attacking_third_top5_named": 57.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1571.9748470382015,
+          "team_zone_nll": 831.0621343768125,
+          "actor_nll": 919.0353101217895,
+          "attacking_third_top5_named": 56.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1571.7336411634262,
+          "team_zone_nll": 831.0621343768125,
+          "actor_nll": 918.5561392229984,
+          "attacking_third_top5_named": 56.0
+        }
+      }
+    },
+    {
+      "match_id": 2499976,
+      "all_actions": 394,
+      "attacking_actions": 122,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1599.7053843517886,
+          "team_zone_nll": 830.5881662112913,
+          "actor_nll": 935.2781012888414,
+          "attacking_third_top5_named": 60.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1597.3160595138354,
+          "team_zone_nll": 828.198841373338,
+          "actor_nll": 935.3762614835507,
+          "attacking_third_top5_named": 62.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1592.8100548216794,
+          "team_zone_nll": 823.6928366811821,
+          "actor_nll": 935.0655728304171,
+          "attacking_third_top5_named": 61.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1596.7166683585942,
+          "team_zone_nll": 828.0422493567725,
+          "actor_nll": 935.2781012888413,
+          "attacking_third_top5_named": 62.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1592.1861563406312,
+          "team_zone_nll": 823.6928366811821,
+          "actor_nll": 935.278101288843,
+          "attacking_third_top5_named": 61.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1591.2325522609362,
+          "team_zone_nll": 822.115334120439,
+          "actor_nll": 936.1768729861851,
+          "attacking_third_top5_named": 61.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1591.141212897092,
+          "team_zone_nll": 822.1153341204391,
+          "actor_nll": 935.278101288842,
+          "attacking_third_top5_named": 61.0
+        }
+      }
+    },
+    {
+      "match_id": 2499977,
+      "all_actions": 322,
+      "attacking_actions": 65,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1293.3713948998275,
+          "team_zone_nll": 693.3799263339473,
+          "actor_nll": 780.5032208557163,
+          "attacking_third_top5_named": 31.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1293.0102914552936,
+          "team_zone_nll": 693.0188228894132,
+          "actor_nll": 780.2550615065159,
+          "attacking_third_top5_named": 31.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1294.4848385135008,
+          "team_zone_nll": 694.4933699476205,
+          "actor_nll": 779.968182274288,
+          "attacking_third_top5_named": 31.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1293.2204905868184,
+          "team_zone_nll": 693.0896322128428,
+          "actor_nll": 780.503220855709,
+          "attacking_third_top5_named": 31.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1295.5777433089474,
+          "team_zone_nll": 694.4933699476204,
+          "actor_nll": 780.5032208556705,
+          "attacking_third_top5_named": 31.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1304.0584601024257,
+          "team_zone_nll": 704.0669915365454,
+          "actor_nll": 780.0762022728436,
+          "attacking_third_top5_named": 26.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1310.717822244179,
+          "team_zone_nll": 704.0669915365454,
+          "actor_nll": 780.5032208556927,
+          "attacking_third_top5_named": 25.0
+        }
+      }
+    },
+    {
+      "match_id": 2499978,
+      "all_actions": 313,
+      "attacking_actions": 72,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1273.7382657821277,
+          "team_zone_nll": 680.8216837196891,
+          "actor_nll": 726.0189819766713,
+          "attacking_third_top5_named": 25.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1272.5208537455212,
+          "team_zone_nll": 679.6042716830827,
+          "actor_nll": 725.9772981970963,
+          "attacking_third_top5_named": 25.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1272.6425126331592,
+          "team_zone_nll": 679.7259305707207,
+          "actor_nll": 726.0427016676244,
+          "attacking_third_top5_named": 25.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1272.3323224984242,
+          "team_zone_nll": 679.6734522943422,
+          "actor_nll": 726.0189819766713,
+          "attacking_third_top5_named": 27.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1272.3901289180728,
+          "team_zone_nll": 679.7259305707208,
+          "actor_nll": 726.0189819766713,
+          "attacking_third_top5_named": 25.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1273.5474382397972,
+          "team_zone_nll": 680.6308561773586,
+          "actor_nll": 726.5389895571676,
+          "attacking_third_top5_named": 25.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1272.9405944209252,
+          "team_zone_nll": 680.6308561773586,
+          "actor_nll": 726.0189819766713,
+          "attacking_third_top5_named": 25.0
+        }
+      }
+    },
+    {
+      "match_id": 2499980,
+      "all_actions": 314,
+      "attacking_actions": 86,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1315.9622530789404,
+          "team_zone_nll": 678.7663485442911,
+          "actor_nll": 750.7372602034411,
+          "attacking_third_top5_named": 32.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1315.5787330297435,
+          "team_zone_nll": 678.3828284950943,
+          "actor_nll": 750.5870440383718,
+          "attacking_third_top5_named": 32.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1315.5210044611965,
+          "team_zone_nll": 678.3250999265474,
+          "actor_nll": 751.1292702171768,
+          "attacking_third_top5_named": 32.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1315.6463312711414,
+          "team_zone_nll": 678.3187658222953,
+          "actor_nll": 750.7372602034411,
+          "attacking_third_top5_named": 32.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1314.7134740331564,
+          "team_zone_nll": 678.3250999265474,
+          "actor_nll": 750.7372602034411,
+          "attacking_third_top5_named": 32.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1317.6963495604782,
+          "team_zone_nll": 680.5004450258291,
+          "actor_nll": 752.8753998738724,
+          "attacking_third_top5_named": 30.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1315.1282508617721,
+          "team_zone_nll": 680.5004450258289,
+          "actor_nll": 750.7372602034411,
+          "attacking_third_top5_named": 32.0
+        }
+      }
+    },
+    {
+      "match_id": 2499982,
+      "all_actions": 423,
+      "attacking_actions": 138,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1678.036988152058,
+          "team_zone_nll": 889.8015960217065,
+          "actor_nll": 998.4246923568655,
+          "attacking_third_top5_named": 69.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1678.4429054851953,
+          "team_zone_nll": 890.2075133548437,
+          "actor_nll": 998.6304100654838,
+          "attacking_third_top5_named": 69.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1675.086602108349,
+          "team_zone_nll": 886.851209977998,
+          "actor_nll": 998.9871325376981,
+          "attacking_third_top5_named": 71.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1678.11344707898,
+          "team_zone_nll": 890.4206858438441,
+          "actor_nll": 998.4246923568654,
+          "attacking_third_top5_named": 69.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1673.6170471665887,
+          "team_zone_nll": 886.8512099779978,
+          "actor_nll": 998.4246923568655,
+          "attacking_third_top5_named": 71.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1672.7453828971534,
+          "team_zone_nll": 884.509990766802,
+          "actor_nll": 1001.1700787454703,
+          "attacking_third_top5_named": 70.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1668.350625967922,
+          "team_zone_nll": 884.509990766802,
+          "actor_nll": 998.4246923568655,
+          "attacking_third_top5_named": 70.0
+        }
+      }
+    },
+    {
+      "match_id": 2499985,
+      "all_actions": 364,
+      "attacking_actions": 137,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1526.8993138912238,
+          "team_zone_nll": 796.8246546686356,
+          "actor_nll": 865.5272841604519,
+          "attacking_third_top5_named": 65.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1527.969373453927,
+          "team_zone_nll": 797.8947142313384,
+          "actor_nll": 865.9178203754913,
+          "attacking_third_top5_named": 65.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1528.3575787087668,
+          "team_zone_nll": 798.2829194861783,
+          "actor_nll": 866.3318440274778,
+          "attacking_third_top5_named": 64.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1528.4523969556205,
+          "team_zone_nll": 797.9436853372322,
+          "actor_nll": 865.5272841604675,
+          "attacking_third_top5_named": 63.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1527.866719679954,
+          "team_zone_nll": 798.2829194861783,
+          "actor_nll": 865.5272841604808,
+          "attacking_third_top5_named": 62.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1538.8253612923463,
+          "team_zone_nll": 808.7507020697581,
+          "actor_nll": 869.1440453719326,
+          "attacking_third_top5_named": 60.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1538.7414613768956,
+          "team_zone_nll": 808.7507020697581,
+          "actor_nll": 865.527284160495,
+          "attacking_third_top5_named": 56.0
+        }
+      }
+    },
+    {
+      "match_id": 2499986,
+      "all_actions": 353,
+      "attacking_actions": 110,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1411.989711671457,
+          "team_zone_nll": 766.238578938169,
+          "actor_nll": 835.9461275428005,
+          "attacking_third_top5_named": 59.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1411.9310434687723,
+          "team_zone_nll": 766.1799107354844,
+          "actor_nll": 835.9256020650671,
+          "attacking_third_top5_named": 59.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1408.5687073205245,
+          "team_zone_nll": 762.8175745872364,
+          "actor_nll": 835.3509105727586,
+          "attacking_third_top5_named": 59.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1412.1776071860427,
+          "team_zone_nll": 766.2956780786293,
+          "actor_nll": 835.946127542907,
+          "attacking_third_top5_named": 59.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1408.7374697193209,
+          "team_zone_nll": 762.8175745872363,
+          "actor_nll": 835.9461275429265,
+          "attacking_third_top5_named": 59.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1405.9796065522266,
+          "team_zone_nll": 760.2284738189387,
+          "actor_nll": 834.4728684293514,
+          "attacking_third_top5_named": 60.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1407.223559732492,
+          "team_zone_nll": 760.2284738189387,
+          "actor_nll": 835.946127542916,
+          "attacking_third_top5_named": 60.0
+        }
+      }
+    },
+    {
+      "match_id": 2499987,
+      "all_actions": 462,
+      "attacking_actions": 101,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1817.1978549677012,
+          "team_zone_nll": 989.944823271916,
+          "actor_nll": 1094.4144725530837,
+          "attacking_third_top5_named": 61.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1816.0914646347226,
+          "team_zone_nll": 988.8384329389371,
+          "actor_nll": 1094.2095253364475,
+          "attacking_third_top5_named": 61.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1815.380982425909,
+          "team_zone_nll": 988.1279507301238,
+          "actor_nll": 1094.0718975663283,
+          "attacking_third_top5_named": 61.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1816.0736618281326,
+          "team_zone_nll": 988.872973343426,
+          "actor_nll": 1094.4144725530837,
+          "attacking_third_top5_named": 61.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1815.446005290582,
+          "team_zone_nll": 988.1279507301238,
+          "actor_nll": 1094.4144725530846,
+          "attacking_third_top5_named": 61.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1816.3612533968121,
+          "team_zone_nll": 989.1082217010269,
+          "actor_nll": 1094.3894091001039,
+          "attacking_third_top5_named": 62.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1818.5635050012347,
+          "team_zone_nll": 989.1082217010269,
+          "actor_nll": 1094.41447255309,
+          "attacking_third_top5_named": 64.0
+        }
+      }
+    },
+    {
+      "match_id": 2499988,
+      "all_actions": 269,
+      "attacking_actions": 67,
+      "numerators": {
+        "person_gate_anchor": {
+          "joint_nll": 1104.6406111836336,
+          "team_zone_nll": 572.0883794663969,
+          "actor_nll": 636.748478897375,
+          "attacking_third_top5_named": 34.0
+        },
+        "lane_fixed_actor_given_cell": {
+          "joint_nll": 1104.6367578240256,
+          "team_zone_nll": 572.0845261067889,
+          "actor_nll": 637.0613237906532,
+          "attacking_third_top5_named": 34.0
+        },
+        "nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1106.6857841070575,
+          "team_zone_nll": 574.1335523898208,
+          "actor_nll": 637.0435598342733,
+          "attacking_third_top5_named": 34.0
+        },
+        "lane_keep_actor": {
+          "joint_nll": 1104.680824696371,
+          "team_zone_nll": 572.1086256748931,
+          "actor_nll": 636.7484788973743,
+          "attacking_third_top5_named": 34.0
+        },
+        "nine_zones_keep_actor": {
+          "joint_nll": 1106.7435401532448,
+          "team_zone_nll": 574.1335523898208,
+          "actor_nll": 636.7484788973715,
+          "attacking_third_top5_named": 34.0
+        },
+        "diagnostic_k100_nine_zones_fixed_actor_given_cell": {
+          "joint_nll": 1116.3973558271898,
+          "team_zone_nll": 583.8451241099533,
+          "actor_nll": 638.2427693836725,
+          "attacking_third_top5_named": 32.0
+        },
+        "diagnostic_k100_nine_zones_keep_actor": {
+          "joint_nll": 1117.1984656285103,
+          "team_zone_nll": 583.8451241099533,
+          "actor_nll": 636.7484788973742,
+          "attacking_third_top5_named": 32.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "design": "England_train only. First 88 warmup, 52 fit published lane gate, next 59 fit the three-predictor team-quantity NB regression and one previously fixed allocation dispersion, final reused 67 score. Both whole-window laws issue P(C|H) at 15 and 30 minutes. No observed target N is required as input. The shortlist always comprises five named player-region cells picked over all nine pitch zones at the forecast cutoff; future contributions by any outsider count in the total team-action model.",
+  "inputs": {
+    "data": "/home/li/football/scene_regularity_release/data/processed/England_train",
+    "gate": "/home/li/football/onball_participation/ads_research_review/method_study/calendar_gate_fits.json",
+    "conditional": "/home/li/football/onball_participation/ads_research_review/method_study/window_count_uncertainty.json",
+    "joint": "/home/li/football/onball_participation/ads_research_review/window_joint.json"
+  },
+  "held": {
+    "matches": 67,
+    "windows": 268,
+    "actions": 24231
+  },
+  "nb": {
+    "coefficients_order": [
+      "intercept",
+      "minute30",
+      "log((previous15min_team_count+1)/90)",
+      "log(prior_team_mean_same_cutoff/90)"
+    ],
+    "coefficients": [
+      4.467727797937407,
+      0.006046319387666761,
+      0.39821549644820553,
+      0.7057991402659934
+    ],
+    "size": 17.191842753723726,
+    "prior_pseudo_team_windows": 5,
+    "mean_observed": 90.41417910447761,
+    "mean_predicted": 89.53040081507258,
+    "mean_nll_per_window": 4.561120186773429,
+    "central_80": {
+      "coverage": 0.7985074626865671,
+      "mean_width": 59.87686567164179,
+      "mean_interval_score_80": 80.6231343283582
+    }
+  },
+  "allocation_mean_fixed": true,
+  "allocation_concentration": 168.68498775221335,
+  "full_window_nll": {
+    "NB_and_multinomial": 107.07101324892348,
+    "NB_and_Dirichlet_multinomial": 102.54037623584387
+  },
+  "full_window_nll_gain": {
+    "mean_improvement": 4.530637013079612,
+    "paired_match_95": [
+      3.7376052506823703,
+      5.368037058426105
+    ]
+  },
+  "top5_all_pitch": {
+    "target": "Actual count at the five named player-zone cells over the whole pitch. Both models predict expected count E[N|H]*sum(top five probabilities).",
+    "observed_mean_count": 17.705223880597014,
+    "common_forecast_mean_count": 18.38306795080288,
+    "NB_and_multinomial": {
+      "coverage": 0.7425373134328358,
+      "mean_width": 15.64179104477612,
+      "mean_interval_score_80": 25.753731343283583,
+      "mean_log_score_loss": 3.3398501539057945
+    },
+    "NB_and_Dirichlet_multinomial": {
+      "coverage": 0.7947761194029851,
+      "mean_width": 17.078358208955223,
+      "mean_interval_score_80": 25.175373134328357,
+      "mean_log_score_loss": 3.3115013289425765
+    },
+    "interval_score_gain": {
+      "mean_improvement": 0.5783582089552238,
+      "paired_match_95": [
+        0.11194029850746269,
+        1.085820895522388
+      ]
+    },
+    "log_score_gain": {
+      "mean_improvement": 0.028348824963218226,
+      "paired_match_95": [
+        0.012598303210965967,
+        0.04595707677424519
+      ]
+    }
+  },
+  "first_scoring_example": {
+    "selection": "First scored match by chronological order, 15th minute, lowest team ID.",
+    "match_id": 2499911,
+    "team_id": 1609,
+    "minute": 15,
+    "five_player_id_and_zone": [
+      [
+        171283,
+        5
+      ],
+      [
+        7855,
+        3
+      ],
+      [
+        20612,
+        1
+      ],
+      [
+        49876,
+        4
+      ],
+      [
+        20612,
+        4
+      ]
+    ],
+    "forecast_mean_total": 122.00551879614764,
+    "forecast_mean_count_in_shortlist": 26.633191741697125,
+    "issued_central80_for_shortlist": {
+      "NB_and_multinomial": [
+        17,
+        38
+      ],
+      "NB_and_Dirichlet_multinomial": [
+        16,
+        39
+      ]
+    },
+    "realized_total": 188,
+    "realized_count_in_shortlist": 34
+  }
+}

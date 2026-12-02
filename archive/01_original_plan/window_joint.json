@@ -1,0 +1,430 @@
+{
+  "protocol": "First-half minute 15 and 30. Every known-team qualifying action in next 15 minutes in 266-match training prefix, any actor outside initial active roster mapped to OTHER with 9 possible zones. Forecast per team's action across window; no claim to predict total number or order of touches. 88 warmup/111 shrinkage tuning/last 67 scored. Pregame profiles online through strictly earlier UTC date. Score per touch, bootstrap by match.",
+  "score_sample": {
+    "games": 67,
+    "team_windows": 268,
+    "all_actions": 24231,
+    "outside_actions": 101,
+    "outside_fraction": 0.004168214270975197,
+    "action_weighted_mean_predicted_outside_prob": 0.0019059995491716645,
+    "empty_team_windows": 0,
+    "initial_candidates": 2947,
+    "initial_candidates_with_zero_target_actions": 38,
+    "anomaly_zero_exposure_touch_counts_training_all": 1.0
+  },
+  "choices": {
+    "z_prior": [
+      "entire",
+      20
+    ],
+    "teammate_weights": [
+      0.25,
+      0
+    ],
+    "z_self": 20,
+    "z_self_and_team": 20,
+    "actor_history_prior_minutes": 90,
+    "actor_live_prior_minutes": 80,
+    "last_window_joint_counts_pseudo_per_cell": 0.5,
+    "recent_zone_shrunk_to_team_role": {
+      "team_weight": 0,
+      "role_weight": 0,
+      "pseudo": 10
+    }
+  },
+  "attacking_third_shortlist": {
+    "definition": "Rank five named actor-zone pairs from zones 6,7,8; denominator all target-team attacking-third actions including OTHER. Wyscout x increases toward opponent goal, zone=3*x_band+y_band.",
+    "actions": 6876,
+    "team_windows_with_attacking_third_action": 268,
+    "outside_attacking_third_actions": 26,
+    "coverage": {
+      "pregame": 0.4373182082606166,
+      "last_window_joint_counts": 0.41185680943604713,
+      "recent_zone_shrunk_to_team_role": 0.4200116346713205,
+      "recent_actor_and_own_zone": 0.456369982547993
+    },
+    "gain_fraction": 0.01905177428737638,
+    "pair95_fraction": [
+      0.00497131630998488,
+      0.033086166497522995
+    ],
+    "full_vs_baseline_fraction": {
+      "pregame": {
+        "gain": 0.01905177428737638,
+        "pair95": [
+          0.00497131630998488,
+          0.033086166497522995
+        ]
+      },
+      "last_window_joint_counts": {
+        "gain": 0.04451317311194585,
+        "pair95": [
+          0.03201402318269511,
+          0.05761590640099877
+        ]
+      },
+      "recent_zone_shrunk_to_team_role": {
+        "gain": 0.036358347876672484,
+        "pair95": [
+          0.022273884157519668,
+          0.05138809937748519
+        ]
+      }
+    },
+    "first_example": {
+      "match_id": 2499911,
+      "team_id": 1609,
+      "minute": 15,
+      "future_actions": 188,
+      "future_attacking_third_actions": 74,
+      "pregame": [
+        {
+          "player_id": 3361,
+          "role": "FW",
+          "zone": 6,
+          "probability": 0.032441847607791695,
+          "future_count": 14
+        },
+        {
+          "player_id": 14869,
+          "role": "DF",
+          "zone": 6,
+          "probability": 0.029176056807335215,
+          "future_count": 10
+        },
+        {
+          "player_id": 167145,
+          "role": "DF",
+          "zone": 8,
+          "probability": 0.02893825064543662,
+          "future_count": 6
+        },
+        {
+          "player_id": 7873,
+          "role": "MD",
+          "zone": 7,
+          "probability": 0.02410756896512646,
+          "future_count": 9
+        },
+        {
+          "player_id": 3319,
+          "role": "MD",
+          "zone": 8,
+          "probability": 0.024042301790459394,
+          "future_count": 2
+        }
+      ],
+      "recent_actor_and_own_zone": [
+        {
+          "player_id": 3361,
+          "role": "FW",
+          "zone": 6,
+          "probability": 0.03521123783296876,
+          "future_count": 14
+        },
+        {
+          "player_id": 3319,
+          "role": "MD",
+          "zone": 8,
+          "probability": 0.031764625381711306,
+          "future_count": 2
+        },
+        {
+          "player_id": 14869,
+          "role": "DF",
+          "zone": 6,
+          "probability": 0.030978482663587326,
+          "future_count": 10
+        },
+        {
+          "player_id": 167145,
+          "role": "DF",
+          "zone": 8,
+          "probability": 0.030088953959707076,
+          "future_count": 6
+        },
+        {
+          "player_id": 3319,
+          "role": "MD",
+          "zone": 7,
+          "probability": 0.019525880105786316,
+          "future_count": 4
+        }
+      ]
+    }
+  },
+  "scores": {
+    "uniform_person_role_zone": {
+      "person_nll": 2.4153933193929666,
+      "zone_given_person_nll": 2.0166594840615932,
+      "joint_nll": 4.432052803454559,
+      "top5_coverage": 0.10256352055906348
+    },
+    "role_rates_role_zone": {
+      "person_nll": 2.3820556203175043,
+      "zone_given_person_nll": 2.0166594840615932,
+      "joint_nll": 4.398715104379098,
+      "top5_coverage": 0.10305118787228482
+    },
+    "pregame": {
+      "person_nll": 2.3778353913428343,
+      "zone_given_person_nll": 1.798059530179747,
+      "joint_nll": 4.175894921522581,
+      "top5_coverage": 0.1675952292517849
+    },
+    "recent_actor_only": {
+      "person_nll": 2.375843391289494,
+      "zone_given_person_nll": 1.7980595301797468,
+      "joint_nll": 4.1739029214692405,
+      "top5_coverage": 0.16990631835252362
+    },
+    "recent_zone_only": {
+      "person_nll": 2.3778353913428343,
+      "zone_given_person_nll": 1.739773554478462,
+      "joint_nll": 4.1176089458212966,
+      "top5_coverage": 0.18831249226197846
+    },
+    "recent_actor_and_own_zone": {
+      "person_nll": 2.375843391289494,
+      "zone_given_person_nll": 1.739773554478462,
+      "joint_nll": 4.115616945767956,
+      "top5_coverage": 0.18967438405348522
+    },
+    "recent_actor_and_team_zone": {
+      "person_nll": 2.3758433912894934,
+      "zone_given_person_nll": 1.7968567370531408,
+      "joint_nll": 4.172700128342635,
+      "top5_coverage": 0.17238248524617225
+    },
+    "recent_actor_and_teammates_and_own_zone": {
+      "person_nll": 2.375843391289494,
+      "zone_given_person_nll": 1.742702177342056,
+      "joint_nll": 4.118545568631549,
+      "top5_coverage": 0.18922042012298296
+    },
+    "last_window_joint_counts": {
+      "person_nll": 2.4146910232603873,
+      "zone_given_person_nll": 1.8943352561208562,
+      "joint_nll": 4.309026279381243,
+      "top5_coverage": 0.17610631771211194
+    },
+    "recent_zone_shrunk_to_team_role": {
+      "person_nll": 2.3758433912894934,
+      "zone_given_person_nll": 1.8387726812422232,
+      "joint_nll": 4.214616072531716,
+      "top5_coverage": 0.18150303330444473
+    },
+    "same_marginals_without_person_zone_dependency": {
+      "person_nll": 2.3758433912894934,
+      "zone_given_person_nll": 2.1522864822948233,
+      "joint_nll": 4.528129873584317,
+      "top5_coverage": 0.10284346498287318
+    },
+    "same_role_zone_and_person_marginals": {
+      "person_nll": 2.3758433912894934,
+      "zone_given_person_nll": 2.0079087741565442,
+      "joint_nll": 4.383752165446038,
+      "top5_coverage": 0.12847179233213651
+    }
+  },
+  "contrasts": {
+    "pregame_over_role_rates_role_zone": {
+      "person_nll": [
+        0.00422022897466992,
+        0.0021989810264442834,
+        0.006289883196795675
+      ],
+      "zone_given_person_nll": [
+        0.21859995388184641,
+        0.19924219016997285,
+        0.23700192282855384
+      ],
+      "joint_nll": [
+        0.22282018285651642,
+        0.20299271258920437,
+        0.24141534192001404
+      ],
+      "top5_coverage": [
+        0.0645440413795001,
+        0.057000200061666936,
+        0.07239028376652042
+      ]
+    },
+    "recent_actor_only_over_pregame": {
+      "person_nll": [
+        0.00199200005334099,
+        0.0009601107991357556,
+        0.00295137526426478
+      ],
+      "zone_given_person_nll": [
+        4.691793063497834e-18,
+        -3.324044884811169e-17,
+        4.232058212029012e-17
+      ],
+      "joint_nll": [
+        0.0019920000533410415,
+        0.0009601107991357369,
+        0.0029513752642650365
+      ],
+      "top5_coverage": [
+        0.002311089100738723,
+        -0.0015073307233058,
+        0.006290158111219058
+      ]
+    },
+    "recent_zone_only_over_pregame": {
+      "person_nll": [
+        5.160972369847618e-17,
+        9.308912454044163e-18,
+        1.028986204678216e-16
+      ],
+      "zone_given_person_nll": [
+        0.05828597570128476,
+        0.04532589194529958,
+        0.07163073256693281
+      ],
+      "joint_nll": [
+        0.05828597570128487,
+        0.04532589194529975,
+        0.07163073256693284
+      ],
+      "top5_coverage": [
+        0.020717263010193554,
+        0.014003407559700498,
+        0.02749765850144092
+      ]
+    },
+    "recent_actor_and_own_zone_over_pregame": {
+      "person_nll": [
+        0.0019920000533410137,
+        0.0009601107991358217,
+        0.002951375264264784
+      ],
+      "zone_given_person_nll": [
+        0.05828597570128476,
+        0.04532589194529958,
+        0.07163073256693284
+      ],
+      "joint_nll": [
+        0.06027797575462576,
+        0.04715438415956872,
+        0.073633466857868
+      ],
+      "top5_coverage": [
+        0.0220791548017003,
+        0.01515721697491902,
+        0.028673598510554416
+      ]
+    },
+    "recent_actor_and_own_zone_over_last_window_joint_counts": {
+      "person_nll": [
+        0.03884763197089425,
+        0.03140595399017445,
+        0.04578467450113272
+      ],
+      "zone_given_person_nll": [
+        0.1545617016423939,
+        0.14207670615869195,
+        0.16789138704267606
+      ],
+      "joint_nll": [
+        0.19340933361328813,
+        0.17935837222666634,
+        0.20864960707762617
+      ],
+      "top5_coverage": [
+        0.013568066341373261,
+        0.008364315777899367,
+        0.018540748554684315
+      ]
+    },
+    "recent_actor_and_own_zone_over_recent_zone_shrunk_to_team_role": {
+      "person_nll": [
+        -1.4075379190493504e-17,
+        -5.665345380313772e-17,
+        2.867147984343216e-17
+      ],
+      "zone_given_person_nll": [
+        0.09899912676376081,
+        0.08964023306413972,
+        0.10810106949071134
+      ],
+      "joint_nll": [
+        0.09899912676376081,
+        0.08964023306413975,
+        0.10810106949071137
+      ],
+      "top5_coverage": [
+        0.008171350749040485,
+        0.003756146212456124,
+        0.012427594394243001
+      ]
+    },
+    "recent_actor_and_teammates_and_own_zone_over_recent_actor_and_team_zone": {
+      "person_nll": [
+        3.284255144448484e-17,
+        -1.9106992598183813e-17,
+        8.644721207575352e-17
+      ],
+      "zone_given_person_nll": [
+        0.05415455971108442,
+        0.04141282959982502,
+        0.067341216635317
+      ],
+      "joint_nll": [
+        0.05415455971108453,
+        0.041412829599824987,
+        0.06734121663531717
+      ],
+      "top5_coverage": [
+        0.016837934876810696,
+        0.009959597647752937,
+        0.02378186271456909
+      ]
+    },
+    "recent_actor_and_own_zone_over_same_marginals_without_person_zone_dependency": {
+      "person_nll": [
+        -4.2226137571480514e-17,
+        -9.659562305000217e-17,
+        9.576511488606062e-18
+      ],
+      "zone_given_person_nll": [
+        0.4125129278163609,
+        0.39462827108066983,
+        0.4298320716746924
+      ],
+      "joint_nll": [
+        0.4125129278163609,
+        0.39462827108066983,
+        0.4298320716746925
+      ],
+      "top5_coverage": [
+        0.08683091907061202,
+        0.0773453766229484,
+        0.09581764269456113
+      ]
+    },
+    "recent_actor_and_own_zone_over_same_role_zone_and_person_marginals": {
+      "person_nll": [
+        -1.4075379190493504e-17,
+        -5.3316787456007707e-17,
+        2.2987406959619418e-17
+      ],
+      "zone_given_person_nll": [
+        0.2681352196780823,
+        0.25250451501725607,
+        0.2834946375916547
+      ],
+      "joint_nll": [
+        0.2681352196780823,
+        0.2525045150172561,
+        0.2834946375916546
+      ],
+      "top5_coverage": [
+        0.06120259172134868,
+        0.05347828591055319,
+        0.06866988717190532
+      ]
+    }
+  }
+}

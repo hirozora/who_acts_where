@@ -1,0 +1,160 @@
+{
+  "design": "Early within-France local check of a formulation chosen inside England. France_nontest only. Same-league historical profiles roll forward strictly by earlier UTC date. Real actor must be on the roster at cutoff. First-half open-play action starts from the existing extract; per-action natural-log loss, conditional on identity.",
+  "warmup_period_utc": [
+    "2017-08-01",
+    "2017-11-30"
+  ],
+  "scoring_period_utc": [
+    "2017-12-01",
+    "2017-12-31"
+  ],
+  "first_last_match_days": [
+    "2017-08-04",
+    "2017-12-20"
+  ],
+  "warmup_matches": 150,
+  "scoring_matches": 40,
+  "team_windows": 160,
+  "scoring_match_ids": [
+    2500837,
+    2500838,
+    2500839,
+    2500841,
+    2500842,
+    2500844,
+    2500845,
+    2500836,
+    2500840,
+    2500843,
+    2500848,
+    2500847,
+    2500849,
+    2500851,
+    2500852,
+    2500854,
+    2500855,
+    2500846,
+    2500850,
+    2500853,
+    2500863,
+    2500856,
+    2500857,
+    2500859,
+    2500862,
+    2500864,
+    2500865,
+    2500858,
+    2500860,
+    2500861,
+    2500866,
+    2500867,
+    2500868,
+    2500869,
+    2500870,
+    2500871,
+    2500872,
+    2500873,
+    2500874,
+    2500875
+  ],
+  "inputs": {
+    "manifest": "/home/li/football/scene_regularity_release/configs/manifests/France_nontest.json",
+    "actions": "/home/li/football/scene_regularity_release/data/processed/France_nontest/actions.parquet",
+    "roster": "/home/li/football/scene_regularity_release/data/processed/France_nontest/onpitch.parquet"
+  },
+  "cutoffs_seconds": [
+    900,
+    1800
+  ],
+  "duration_seconds": 900,
+  "vision_lag_seconds": 2,
+  "pseudo_counts": {
+    "global_role_per_zone": 1,
+    "team_role": 60,
+    "team_person": 20,
+    "live_person": 20
+  },
+  "bootstrap": {
+    "resampling_unit": "whole match, both teams and cutoffs together",
+    "replicates": 10000,
+    "seed": 20260715,
+    "interval": "paired percentile, pointwise"
+  },
+  "combined": {
+    "all_future_actions": 14652,
+    "roster_future_actions": 14596,
+    "nll_per_roster_action": {
+      "pregame": 1.7613758755144298,
+      "own_recent_9zone": 1.7042088179660504,
+      "own_recent_width": 1.7126064141116621
+    },
+    "gain_over_pregame_nats": {
+      "own_recent_9zone": {
+        "estimate": 0.057167057548379856,
+        "paired_match_95": [
+          0.041938525968097724,
+          0.07287436378258569
+        ]
+      },
+      "own_recent_width": {
+        "estimate": 0.048769461402768055,
+        "paired_match_95": [
+          0.03685142836457773,
+          0.061274336184714534
+        ]
+      }
+    }
+  },
+  "per_cutoff": {
+    "15": {
+      "all_future_actions": 7584,
+      "roster_future_actions": 7567,
+      "nll_per_roster_action": {
+        "pregame": 1.7615391844782342,
+        "own_recent_9zone": 1.701527553663225,
+        "own_recent_width": 1.7124535986881668
+      },
+      "gain_over_pregame_nats": {
+        "own_recent_9zone": {
+          "estimate": 0.06001163081500969,
+          "paired_match_95": [
+            0.0425480216638517,
+            0.07765010639558224
+          ]
+        },
+        "own_recent_width": {
+          "estimate": 0.0490855857900674,
+          "paired_match_95": [
+            0.036003377653486435,
+            0.06221974741979272
+          ]
+        }
+      }
+    },
+    "30": {
+      "all_future_actions": 7068,
+      "roster_future_actions": 7029,
+      "nll_per_roster_action": {
+        "pregame": 1.7612000668746375,
+        "own_recent_9zone": 1.70709530636831,
+        "own_recent_width": 1.7127709260350639
+      },
+      "gain_over_pregame_nats": {
+        "own_recent_9zone": {
+          "estimate": 0.054104760506327156,
+          "paired_match_95": [
+            0.03759081381998155,
+            0.0717059331647213
+          ]
+        },
+        "own_recent_width": {
+          "estimate": 0.04842914083957348,
+          "paired_match_95": [
+            0.036266411203938816,
+            0.06152331652421337
+          ]
+        }
+      }
+    }
+  }
+}

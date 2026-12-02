@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-02T02:23:58+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "core.py",
+    "confirm",
+    "sb"
+  ],
+  "outputs": [
+    "results/confirm/sb/core_probs_eng.npz",
+    "results/confirm/sb/core_probs_fra.npz",
+    "results/confirm/sb/core_probs_ita.npz",
+    "results/confirm/sb/core_probs_esp.npz",
+    "results/confirm/sb/core_windows.parquet"
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "source": "wys",
+  "mark": "pass",
+  "trained_source": "wys",
+  "out_of_fit": true,
+  "start": "2017-12-01",
+  "stop": "2018-01-01",
+  "primary_view": "coarse",
+  "primary_band": "early",
+  "bootstrap_unit": "match",
+  "bootstrap_draws": 5000,
+  "bootstrap_interval": "pointwise percentile",
+  "max_ipf_error": 9.992007221626409e-14,
+  "prefix_audit": "Inputs equal after deletion of future actions/position announcements, and censoring future roster moves at each cutoff.",
+  "results": {
+    "coarse/early": {
+      "matches": 40,
+      "models": {
+        "fixed": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 3.9803717099497273,
+          "attack_top5": 0.481145584725537,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "fixed_matched": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 3.9801075842149234,
+          "attack_top5": 0.4835322195704057,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "gate": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 3.9626442720403947,
+          "attack_top5": 0.49976133651551313,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "mlp": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 3.9680649167023563,
+          "attack_top5": 0.4964200477326969,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "mlp_matched": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 3.9682373649011407,
+          "attack_top5": 0.4992840095465394,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "pregame": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 4.046144191996699,
+          "attack_top5": 0.45966587112171836,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "pregame_matched": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 4.031387492058582,
+          "attack_top5": 0.4610978520286396,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "prematch_full": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 4.041775610905094,
+          "attack_top5": 0.45775656324582337,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "single": {
+          "events": 11036,
+          "windows": 160,
+          "nll": 3.9914234414895153,
+          "attack_top5": 0.4720763723150358,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        }
+      },
+      "contrast": {
+        "gate_over_pregame_matched": {
+          "nll_gain": {
+            "gain": 0.0687432200181867,
+            "ci95": [
+              0.04862275347805263,
+              0.09144873334464634
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.03866348448687351,
+            "ci95": [
+              0.02111530764677697,
+              0.05885373644654957
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.50625,
+            "ci95": [
+              0.26875,
+              0.76875
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_pregame": {
+          "nll_gain": {
+            "gain": 0.08349991995630411,
+            "ci95": [
+              0.06320343391610928,
+              0.10610391180550265
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.04009546539379475,
+            "ci95": [
+              0.02183607269676221,
+              0.06100589306782713
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.525,
+            "ci95": [
+              0.28125,
+              0.8125
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_prematch_full": {
+          "nll_gain": {
+            "gain": 0.07913133886469927,
+            "ci95": [
+              0.0573298056042369,
+              0.10355268385229409
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.04200477326968974,
+            "ci95": [
+              0.021572698690856613,
+              0.06408270659319078
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.55,
+            "ci95": [
+              0.28734375,
+              0.8314062499999978
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "fixed_over_single": {
+          "nll_gain": {
+            "gain": 0.011051731539787595,
+            "ci95": [
+              0.006305668249855445,
+              0.015983726518884987
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.009069212410501194,
+            "ci95": [
+              -0.00592275389488386,
+              0.022631328709463022
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.11875,
+            "ci95": [
+              -0.075,
+              0.3
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_fixed": {
+          "nll_gain": {
+            "gain": 0.01772743790933296,
+            "ci95": [
+              0.01133956175051164,
+              0.024800718547389005
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.018615751789976133,
+            "ci95": [
+              0.006049019259637393,
+              0.03313402837768861
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.24375,
+            "ci95": [
+              0.08125,
+              0.425
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_mlp": {
+          "nll_gain": {
+            "gain": 0.0054206446619614,
+            "ci95": [
+              0.003021378103807384,
+              0.008041780472145424
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.003341288782816229,
+            "ci95": [
+              -0.004348089272555006,
+              0.011133118250161035
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.04375,
+            "ci95": [
+              -0.05625,
+              0.14375
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_fixed_matched": {
+          "nll_gain": {
+            "gain": 0.017463312174529035,
+            "ci95": [
+              0.011743183401269182,
+              0.023925081013314652
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.016229116945107397,
+            "ci95": [
+              0.002727867703993216,
+              0.031205410965301952
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.2125,
+            "ci95": [
+              0.0375,
+              0.40625
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_mlp_matched": {
+          "nll_gain": {
+            "gain": 0.005593092860745651,
+            "ci95": [
+              0.003399202772977023,
+              0.007953469054974367
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.00047732696897374703,
+            "ci95": [
+              -0.006377350139829694,
+              0.00713212275126557
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.00625,
+            "ci95": [
+              -0.08125,
+              0.09375
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        }
+      }
+    },
+    "coarse/late": {
+      "matches": 40,
+      "models": {
+        "fixed": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.1604661844464905,
+          "attack_top5": 0.4338756779307468,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "fixed_matched": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.160276470792237,
+          "attack_top5": 0.4401335002085941,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "gate": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.140190812499056,
+          "attack_top5": 0.4422194409678765,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "mlp": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.147739654308045,
+          "attack_top5": 0.44138506466416355,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "mlp_matched": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.147904896525009,
+          "attack_top5": 0.4430538172715895,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "pregame": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.216932175579464,
+          "attack_top5": 0.40842720066750104,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "pregame_matched": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.20809959095141,
+          "attack_top5": 0.40592407175636214,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "prematch_full": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.214178147196276,
+          "attack_top5": 0.41134751773049644,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        },
+        "single": {
+          "events": 9688,
+          "windows": 160,
+          "nll": 4.17520898151764,
+          "attack_top5": 0.4234459741343346,
+          "known_fine_share": 0.0,
+          "common_fine_slots": 0,
+          "common_fine_events": 0,
+          "common_fine_nll": null
+        }
+      },
+      "contrast": {
+        "gate_over_pregame_matched": {
+          "nll_gain": {
+            "gain": 0.06790877845235355,
+            "ci95": [
+              0.04606673649190238,
+              0.09452727888449089
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.03629536921151439,
+            "ci95": [
+              0.014100721212349733,
+              0.05832039733239453
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.54375,
+            "ci95": [
+              0.20625,
+              0.9125
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_pregame": {
+          "nll_gain": {
+            "gain": 0.076741363080407,
+            "ci95": [
+              0.052629964622042676,
+              0.10506517335340326
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.03379224030037547,
+            "ci95": [
+              0.014538777993368088,
+              0.05401343915261579
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.50625,
+            "ci95": [
+              0.21234375000000005,
+              0.8439062499999977
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_prematch_full": {
+          "nll_gain": {
+            "gain": 0.0739873346972193,
+            "ci95": [
+              0.0484854148596472,
+              0.10332080262652743
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.03087192323738006,
+            "ci95": [
+              0.009819456949248921,
+              0.050515891929699346
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.4625,
+            "ci95": [
+              0.14375,
+              0.7876562499999977
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "fixed_over_single": {
+          "nll_gain": {
+            "gain": 0.014742797071149076,
+            "ci95": [
+              0.009299475642847357,
+              0.020218508629496347
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.010429703796412181,
+            "ci95": [
+              -0.005845503562035273,
+              0.028795071519315908
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.15625,
+            "ci95": [
+              -0.0875,
+              0.425
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_fixed": {
+          "nll_gain": {
+            "gain": 0.02027537194743404,
+            "ci95": [
+              0.013439921798589148,
+              0.027633760226584935
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.008343763037129746,
+            "ci95": [
+              -0.0051804090835374334,
+              0.021267378527956127
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.125,
+            "ci95": [
+              -0.075,
+              0.325
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_mlp": {
+          "nll_gain": {
+            "gain": 0.007548841808988379,
+            "ci95": [
+              0.005073107688450343,
+              0.010308359115421124
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.0008343763037129745,
+            "ci95": [
+              -0.004587636193198408,
+              0.0060364344964432505
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.0125,
+            "ci95": [
+              -0.06875,
+              0.0875
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_fixed_matched": {
+          "nll_gain": {
+            "gain": 0.02008565829318095,
+            "ci95": [
+              0.013401351683280367,
+              0.02760366344391688
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": 0.0020859407592824365,
+            "ci95": [
+              -0.010861303585761789,
+              0.014058176167567769
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": 0.03125,
+            "ci95": [
+              -0.1625,
+              0.2125
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        },
+        "gate_over_mlp_matched": {
+          "nll_gain": {
+            "gain": 0.007714084025953264,
+            "ci95": [
+              0.005156320175461521,
+              0.010667095215323259
+            ]
+          },
+          "attack_top5_gain": {
+            "gain": -0.0008343763037129745,
+            "ci95": [
+              -0.008105914498614605,
+              0.005496932591783415
+            ]
+          },
+          "extra_hits_per_window": {
+            "gain": -0.0125,
+            "ci95": [
+              -0.11890624999999994,
+              0.08125
+            ]
+          },
+          "common_fine_nll_gain": {
+            "gain": null,
+            "ci95": null
+          }
+        }
+      }
+    }
+  }
+}

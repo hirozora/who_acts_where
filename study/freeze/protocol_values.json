@@ -1,0 +1,91 @@
+{
+  "frozen_at_utc": "2026-12-02T02:23:05.273427+00:00",
+  "code_commit": "b0a3e8bb377f273ab242d9c5b7c616e8f25aa427",
+  "statsbomb_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "manifests_sha256": {
+    "wy_eng": "f63de144b5897e89d3c124c2ba628f87c4a736f32dca8045ef755dc0ff8f96c5",
+    "wy_fra": "0a4e20d908f8a29d5f0a40096d6db04586733008a51cd881b9c6598a7b07480a",
+    "wy_ger": "56d89a048cef9e411fa476ebbdc9f3cb04f58443e3783a04f09327a45903fab9",
+    "wy_ita": "eb789bcfbf96dfa6ce4df0554ba8eb4a078e718b280a7a7f2bb1b0ba1c4d88b5",
+    "wy_esp": "c306051a10bda8f93eeb35669aad02e569dc2b86a68d7659630f6d42cf79e447",
+    "sb_eng": "09ca2b89bcaf85d6e07c5056f1faf5f946c11717a7cdfccb54f6e17002df0928",
+    "sb_fra": "05b35a32dc370b5d85704a1e4e6aced3bf83afa8384d288b107940f0b5db6bbb",
+    "sb_ita": "56b54744f5cd07000cb41740ccb9dd06937fcef8333de463c6bd6eafa722f2df",
+    "sb_esp": "30f27302796f01f33f07dc468381cabf794b0b5ed4ae61d1dac0d38cc2a40225"
+  },
+  "confirmation_matches": {
+    "wy": 1091,
+    "sb": 1127
+  },
+  "thresholds": {
+    "wys": {
+      "H1a": 0.02,
+      "H1b": 0.01
+    },
+    "sb": {
+      "H1a": 0.019743049424638642,
+      "H1b": 0.009993202878598584,
+      "H3": 0.019743049424638642
+    },
+    "development_equal_league_M1": {
+      "wys": {
+        "zone": 1.8053123161160982,
+        "actor": 2.407484993370214
+      },
+      "sb": {
+        "zone": 1.7821185141994493,
+        "actor": 2.405848596593011
+      }
+    },
+    "ratio_SB_to_WYS": {
+      "zone": 0.9871524712319321,
+      "actor": 0.9993202878598584
+    },
+    "H4_margin": 0.005
+  },
+  "decisions": {
+    "wys": {
+      "main_model": "M5",
+      "development_M7_loss_minus_M5": {
+        "gain": 0.0104046800870112,
+        "lo95": 0.0063758441028405,
+        "hi95": 0.0143594001914017
+      },
+      "substitution_model": "R1",
+      "substitution_development": {
+        "gain": 0.03904279538857636,
+        "ci95": [
+          0.02504399363269775,
+          0.05409496926544305
+        ],
+        "leagues": 3,
+        "valid_draws": 5000
+      }
+    },
+    "sb": {
+      "main_model": "M5",
+      "development_M7_loss_minus_M5": {
+        "gain": 0.0134913112519654,
+        "lo95": 0.0088536327495295,
+        "hi95": 0.0181363439925595
+      },
+      "substitution_model": "R1",
+      "substitution_development": {
+        "gain": 0.00305487529659863,
+        "ci95": [
+          -0.008621776367387134,
+          0.014742559237824958
+        ],
+        "leagues": 1,
+        "valid_draws": 5000
+      },
+      "fine_development": {
+        "gain": 0.0257016369764423,
+        "lo95": 0.0179370053744109,
+        "hi95": 0.0344633385021904
+      },
+      "retains_fine_claim": true
+    }
+  },
+  "paired_draws": 5000
+}

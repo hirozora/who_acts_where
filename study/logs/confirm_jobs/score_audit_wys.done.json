@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-02T02:30:02+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "audit_scores.py",
+    "confirm",
+    "wys",
+    "--out",
+    "/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/results/confirm/audits/recomputed_wys.json"
+  ],
+  "outputs": [
+    "results/confirm/audits/recomputed_wys.json"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source": "England",
+  "end_exclusive": "2018-01-01",
+  "fixtures": 209,
+  "evaluation_fixtures": 69,
+  "actions": 239172,
+  "passes": 179348,
+  "substitutions": 1157,
+  "kickoff_excluded_at_half": 376,
+  "kickoff_excluded_after_conceding": 86,
+  "kickoff_rule": "first retained event in half at 0\u201315s, or first retained event after one goal conceded; five pass types originating at x,y in [48,52] percent. Other coded restart types are outside the five types. Untagged/offset restarts may remain.",
+  "pre_december_provider_coordinate_check": {
+    "goalkeeper_mean_x_percent": 12.092941176470589,
+    "monreal_left_back_mean_y_percent": 24.418960244648318,
+    "bellerin_right_back_mean_y_percent": 76.5513888888889
+  },
+  "roster_clock": "substitution minute closes at (m+1)*60",
+  "half_end": "last observed event or regulation"
+}

@@ -1,0 +1,14 @@
+{
+  "rho": 0.00647722151199007,
+  "nb_size": 10.884980898516854,
+  "nb_coeff": [
+    4.073547117198026,
+    0.028244972948338803,
+    0.501894640577601,
+    0.450768088172683
+  ],
+  "mark": "pass",
+  "windows": 320,
+  "calibration_matches": 40,
+  "calibration_table": "models/regular_wy_pass_windows.parquet"
+}

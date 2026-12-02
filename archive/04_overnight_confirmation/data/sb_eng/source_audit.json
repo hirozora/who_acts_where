@@ -1,0 +1,20 @@
+{
+  "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "league": "eng",
+  "fixtures": 380,
+  "expected_home_away_pairings_missing": [],
+  "qualifying_passes_with_unique_active_actor": 329685,
+  "substitutions": 2109,
+  "entrant_coarse_role_audit_mismatches": 0,
+  "subs_with_strict_fine_at_issue": {
+    "entrant": 0,
+    "outgoing": 2100
+  },
+  "historical_entrant_role_available": 1878,
+  "cross_half_roster_spans_with_overlapping_nominal_clock": 2,
+  "official_sources": [
+    "https://github.com/statsbomb/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+    "https://github.com/statsbomb/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/doc/StatsBomb%20Open%20Data%20Specification%20v1.1.pdf",
+    "https://support.wyscout.com/matches-wyid-events"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "note": "Pilot 2: after a substitution, do continuing teammates change where they act?\n\nFor every substitution (minute 46-85) in a scoring-block match, compare each CONTINUING\noutfield teammate's zone distribution in the 15 minutes after t0 with what his own in-match\nhistory up to t0 predicts. Contrast with matched NON-substitution control windows of the\nsame team (same match, query times without any substitution of that team in\n[q - 15 min, q + 15 min)), so that the effect of a substitution is separated from ordinary\ndrift of in-match profiles.\n\nPredictor (same family as the review): pre-match profile (pseudo 20 to club x role prior)\nupdated with the player's own in-match counts since kick-off (pseudo B, chosen on calibration).\nReport the per-action NLL of continuing teammates in post-substitution windows vs control\nwindows, split by whether the substitution changed the static role (DF/MD/FW) of the slot.\nIf the in-match model degrades much more after role-changing substitutions, teammates are\nreorganizing and a relational/re-assignment model has something to learn.\n",
+  "pseudo": 40,
+  "control": {
+    "player_windows": 2169,
+    "actions": 18393,
+    "nll_pre": 1.8344312473816813,
+    "nll_inmatch": 1.7628296320522734,
+    "inmatch_gain": 0.07160161532940784,
+    "inmatch_gain_ci95": [
+      0.0456,
+      0.1004
+    ]
+  },
+  "sub_same_role": {
+    "player_windows": 1206,
+    "actions": 8684,
+    "nll_pre": 1.820530612622099,
+    "nll_inmatch": 1.7724559692506416,
+    "inmatch_gain": 0.04807464337145751,
+    "inmatch_gain_ci95": [
+      0.0256,
+      0.0718
+    ]
+  },
+  "sub_role_change": {
+    "player_windows": 833,
+    "actions": 6367,
+    "nll_pre": 1.851162856253614,
+    "nll_inmatch": 1.8023092056403154,
+    "inmatch_gain": 0.048853650613298924,
+    "inmatch_gain_ci95": [
+      0.028,
+      0.0709
+    ]
+  }
+}

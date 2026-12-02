@@ -1,0 +1,8 @@
+Tue Dec  1 16:10:54 UTC 2026
+Build and audit England
+Build and audit France
+Build and audit Germany
+Original French/German denominators and all four archived NLLs verified: {'France': {'positive_substitutions': 187, 'actions': 1508, 'reproduced_models': ['own', 'out_pre', 'out_live', 'mix']}, 'Germany': {'positive_substitutions': 170, 'actions': 1325, 'reproduced_models': ['own', 'out_pre', 'out_live', 'mix']}}
+Frozen before December scoring: {'B': {'same': 0.65, 'different': 0.85}, 'C': {'same': 0.65, 'different': 0.85}, 'C_strength': 20, 'D': {'same': 0.5, 'different': 0.25}, 'D_strength': 80, 'entrant_strength': 20}
+Wrote per-match sufficient statistics and paired intervals.
+Tue Dec  1 16:11:01 UTC 2026

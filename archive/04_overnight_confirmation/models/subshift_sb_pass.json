@@ -1,0 +1,74 @@
+{
+  "provider": "sb",
+  "marks": "pass",
+  "start": "2015-12-01",
+  "split": "2016-01-01",
+  "stop": "2016-02-01",
+  "sub": {
+    "archive": {
+      "B": {
+        "same": 1.0,
+        "different": 1.0
+      },
+      "C_strength": 2,
+      "D_strength": 80,
+      "C": {
+        "same": 0.95,
+        "different": 1.0
+      },
+      "D": {
+        "same": 0.25,
+        "different": 0.25
+      },
+      "entrant_strength": 10
+    },
+    "coarse": {
+      "B": {
+        "same": 0.95,
+        "different": 0.9
+      },
+      "C_strength": 2,
+      "D_strength": 5,
+      "C": {
+        "same": 0.85,
+        "different": 0.8
+      },
+      "D": {
+        "same": 0.25,
+        "different": 0.25
+      },
+      "entrant_strength": 10
+    },
+    "strict": {
+      "B": {
+        "same": 0.8,
+        "different": 0.85
+      },
+      "C_strength": 20,
+      "D_strength": 10,
+      "C": {
+        "same": 0.8,
+        "different": 0.8
+      },
+      "D": {
+        "same": 0.25,
+        "different": 0.25
+      },
+      "entrant_strength": 10
+    }
+  },
+  "fit_games": 90,
+  "fit_subs": 361,
+  "shift": {
+    "strength": 80,
+    "discount": "half",
+    "gate": false,
+    "development_vs_keep": {
+      "value": 0.00479514451182972,
+      "lo": -0.014447970177519105,
+      "hi": 0.025919024312481168,
+      "games": 15,
+      "actions": 247
+    }
+  }
+}

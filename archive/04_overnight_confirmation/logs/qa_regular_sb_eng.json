@@ -1,0 +1,25 @@
+{
+  "league": "sb_eng",
+  "matches": 150,
+  "norm_error": 3.3306690738754696e-16,
+  "max_match_loss_difference": 3.637978807091713e-11,
+  "views": [
+    "strict",
+    "archive",
+    "coarse"
+  ],
+  "replayed_methods": [
+    "gate",
+    "pregame_matched"
+  ],
+  "common_fine_slots": 6538,
+  "common_fine_events": 40443,
+  "named_slots": 6553,
+  "events": 40627,
+  "windows": 596,
+  "position_slots": {
+    "strict": 6538,
+    "archive": 6553,
+    "coarse": 0
+  }
+}

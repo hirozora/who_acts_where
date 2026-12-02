@@ -1,0 +1,7 @@
+hypothesis,sb,wys,applies_to,passes_required_providers
+H1a,True,True,both providers,True
+H1b,True,True,both providers,True
+H2,True,True,both providers,True
+H3,True,,StatsBomb,True
+H4,False,False,both providers,False
+H5,False,True,both providers,False

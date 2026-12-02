@@ -1,0 +1,134 @@
+{
+  "note": "Pilot: where does a substitute act in his first 15 minutes?\n\nTarget: the incoming player's 3x3 start-zone distribution (given he is the actor) over\n[t0, t0 + 15 min), t0 = (sub minute + 1) * 60 s of match time (2nd half = 2700 s + period clock).\nMatches ordered by kick-off; same split as the review: first 88 build profiles only,\nnext 111 = calibration (fit 1-2 weights), last 67 = scoring. Pre-match profiles use strictly\nearlier match days only (both halves), shrunk to the club x static-role prior.\n\nPredictors for the incoming player's conditional zone distribution:\n  own      : incoming player's own pre-match profile\n  out_pre  : the replaced player's pre-match profile (slot prior)\n  out_live : the replaced player's in-match counts up to t0, shrunk to out_pre\n  mix      : w * own + (1 - w) * out_live, w fitted on calibration, separately for\n             same static role vs different static role\n  live_k   : the incoming player's own update after observing his first k actions is NOT\n             used here (pure cold start at t0).\n",
+  "settings": {
+    "out_live_k": 80,
+    "w_same_role": 0.65,
+    "w_diff_role": 0.9
+  },
+  "counts": {
+    "subs_cal": 502,
+    "subs_score": 285,
+    "actions_score": 2170,
+    "same_role_share_score": 0.5894736842105263
+  },
+  "all": {
+    "subs": 285,
+    "actions": 2170,
+    "nll": {
+      "own": 2.0018187914550594,
+      "out_pre": 2.2111520684552346,
+      "out_live": 2.1782071444931734,
+      "mix": 1.9522119760300622
+    },
+    "gains": {
+      "out_live_over_own": {
+        "gain": -0.17638835303811437,
+        "ci95": [
+          -0.2782,
+          -0.0813
+        ]
+      },
+      "mix_over_own": {
+        "gain": 0.04960681542499699,
+        "ci95": [
+          0.0241,
+          0.0777
+        ]
+      },
+      "mix_over_out_live": {
+        "gain": 0.22599516846311138,
+        "ci95": [
+          0.1514,
+          0.3097
+        ]
+      },
+      "out_live_over_out_pre": {
+        "gain": 0.03294492396206097,
+        "ci95": [
+          0.0105,
+          0.0569
+        ]
+      }
+    }
+  },
+  "same_role": {
+    "subs": 168,
+    "actions": 1301,
+    "nll": {
+      "own": 2.0502233058349137,
+      "out_pre": 2.1095770357395436,
+      "out_live": 2.065954862817009,
+      "mix": 1.9735441786575103
+    },
+    "gains": {
+      "out_live_over_own": {
+        "gain": -0.015731556982095222,
+        "ci95": [
+          -0.1478,
+          0.1083
+        ]
+      },
+      "mix_over_own": {
+        "gain": 0.07667912717740319,
+        "ci95": [
+          0.0355,
+          0.1221
+        ]
+      },
+      "mix_over_out_live": {
+        "gain": 0.09241068415949844,
+        "ci95": [
+          0.0067,
+          0.1953
+        ]
+      },
+      "out_live_over_out_pre": {
+        "gain": 0.04362217292253521,
+        "ci95": [
+          0.0182,
+          0.0709
+        ]
+      }
+    }
+  },
+  "diff_role": {
+    "subs": 117,
+    "actions": 869,
+    "nll": {
+      "own": 1.9293512733788902,
+      "out_pre": 2.3632223993679076,
+      "out_live": 2.3462626317897097,
+      "mix": 1.9202750420619261
+    },
+    "gains": {
+      "out_live_over_own": {
+        "gain": -0.4169113584108197,
+        "ci95": [
+          -0.5465,
+          -0.2898
+        ]
+      },
+      "mix_over_own": {
+        "gain": 0.009076231316964231,
+        "ci95": [
+          -0.0037,
+          0.0231
+        ]
+      },
+      "mix_over_out_live": {
+        "gain": 0.42598758972778383,
+        "ci95": [
+          0.3093,
+          0.5464
+        ]
+      },
+      "out_live_over_out_pre": {
+        "gain": 0.01695976757819793,
+        "ci95": [
+          -0.0236,
+          0.0629
+        ]
+      }
+    }
+  }
+}

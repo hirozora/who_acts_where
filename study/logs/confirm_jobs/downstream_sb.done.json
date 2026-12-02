@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-02T02:26:41+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "downstream.py",
+    "confirm",
+    "sb"
+  ],
+  "outputs": [
+    "results/confirm/sb/actor_identification_matches.parquet",
+    "results/confirm/sb/attribution_risk_histograms.parquet",
+    "results/confirm/sb/downstream_eligibility.csv",
+    "results/confirm/sb/downstream_metrics.csv"
+  ]
+}

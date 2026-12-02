@@ -1,0 +1,86 @@
+{
+  "note": "Does knowing WHERE a player acts today improve forecasting his shots in the next 15 minutes?\n\nSame England_train panel and protocol as window_roles.py / window_joint.py (88 warm-up /\n111 calibration / 67 scoring matches; cuts 15 and 30 of the first half; prefix = previous\n15 minutes with a 2 s embargo; target = next 15 minutes). Target: each active named\nplayer's number of shots in the target window.\n\nAll variants share the same expected number of on-ball actions for the player,\n    E[actions_i] = alpha * (team actions in the prefix) * share_i,\nwith share_i the review's in-match actor share (window_joint.py actor model) and alpha a\nlevel factor fitted on calibration per variant. They differ only in shots per action:\n  zones_pre     sum_z p_pre(z | i)  * s_i(z)      pre-match zone profile\n  zones_live    sum_z p_live(z | i) * s_i(z)      review's in-match zone update (self_only)\n  shots_live    (prefix shots_i + k * zones_pre rate) / (prefix actions_i + k)\n                direct in-match update of the shot rate, no zones (a volume/rate model)\n  zones+shots   (prefix shots_i + k * zones_live rate) / (prefix actions_i + k)\ns_i(z) = player's shots per action in zone z on earlier match days (both halves), shrunk\nwith pseudo-count kappa to the league rate of his static role in that zone.\nScores: Poisson negative log-likelihood per player-window (log y! dropped, identical across\nvariants) and Bernoulli log loss for P(at least one shot) = 1 - exp(-lambda).\n",
+  "settings": {
+    "kappa": 50,
+    "k_shots": 500,
+    "k_both": 5000
+  },
+  "sample": {
+    "player_windows": 2947,
+    "shots": 456,
+    "windows_with_shot": 403,
+    "prefix_shots": 445
+  },
+  "poisson_nll_per_player_window": {
+    "zones_pre": 0.4101368042752307,
+    "zones_live": 0.41399828182561793,
+    "shots_live": 0.40932493801009234,
+    "zones_shots": 0.41395907873916454
+  },
+  "bernoulli_logloss_per_player_window": {
+    "zones_pre": 0.36713327441218624,
+    "zones_live": 0.3711034741803758,
+    "shots_live": 0.36651494914180166,
+    "zones_shots": 0.37107812936296036
+  },
+  "poisson_gains": {
+    "zones_live_over_zones_pre": {
+      "gain_per_player_window": -0.0038614775503871463,
+      "ci95": [
+        -0.008139,
+        0.000854
+      ]
+    },
+    "shots_live_over_zones_pre": {
+      "gain_per_player_window": 0.000811866265138377,
+      "ci95": [
+        -0.000186,
+        0.001939
+      ]
+    },
+    "zones_shots_over_shots_live": {
+      "gain_per_player_window": -0.004634140729072255,
+      "ci95": [
+        -0.008663,
+        -0.000294
+      ]
+    },
+    "zones_shots_over_zones_live": {
+      "gain_per_player_window": 3.920308645326849e-05,
+      "ci95": [
+        -4.2e-05,
+        0.000129
+      ]
+    }
+  },
+  "bernoulli_gains": {
+    "zones_live_over_zones_pre": {
+      "gain_per_player_window": -0.003970199768189673,
+      "ci95": [
+        -0.007412,
+        -0.000244
+      ]
+    },
+    "shots_live_over_zones_pre": {
+      "gain_per_player_window": 0.0006183252703844894,
+      "ci95": [
+        -0.000211,
+        0.001506
+      ]
+    },
+    "zones_shots_over_shots_live": {
+      "gain_per_player_window": -0.004563180221158674,
+      "ci95": [
+        -0.00773,
+        -0.001169
+      ]
+    },
+    "zones_shots_over_zones_live": {
+      "gain_per_player_window": 2.5344817415488622e-05,
+      "ci95": [
+        -4.4e-05,
+        0.0001
+      ]
+    }
+  }
+}

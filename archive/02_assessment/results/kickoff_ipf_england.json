@@ -1,0 +1,37 @@
+{
+  "note": "Pilot 3: at kick-off, does line-up composition (via team-level zone margins) help?\n\nFor each team-match in the scoring block, forecast each STARTING outfield player's\nfirst-half zone distribution (given he is the actor) at kick-off, with no in-match evidence.\n  pre     : own pre-match profile (pseudo 20 to club x role prior)\n  ipf     : seed q[i,z] = r_i * pre_i(z); rescale rows/columns (IPF) so that row sums equal\n            r (player share from his historical actions per match, normalized over the XI)\n            and column sums equal the team's historical zone distribution (earlier days only).\n            The conditional q(z|i) then reflects competition for zones inside today's XI.\n  ipf_a   : geometric blend pre^(1-a) * ipf^a, a fitted on calibration.\n  side    : oracle tilt toward today's dominant lane measured on the SECOND half only\n            (not available at kick-off; stands in for a team sheet), 2 params fitted on cal.\nTarget: 1st-half actions (0-45 min) of starters who play the whole first half.\n",
+  "alpha": 0.5,
+  "side_theta": [
+    0.20928398813074656,
+    0.5430432135206132
+  ],
+  "player_halves": 1321,
+  "actions": 36984,
+  "nll": {
+    "pre": 1.8124371524635554,
+    "ipf": 1.8083647661466882,
+    "ipf_blend": 1.8066830877464466,
+    "side_oracle": 1.7990473937508298
+  },
+  "ipf_over_pre": {
+    "gain": 0.004072386316867158,
+    "ci95": [
+      -0.0007,
+      0.0089
+    ]
+  },
+  "ipf_blend_over_pre": {
+    "gain": 0.005754064717108873,
+    "ci95": [
+      0.0032,
+      0.0084
+    ]
+  },
+  "side_oracle_over_pre": {
+    "gain": 0.013389758712725712,
+    "ci95": [
+      0.0079,
+      0.0191
+    ]
+  }
+}

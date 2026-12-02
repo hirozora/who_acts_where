@@ -1,0 +1,226 @@
+{
+  "protocol": "Training-only England 266: 88 warmup, 111 tune, 67 held forward within training. Half 1 at minute 15,30 to next 15min. Hist prior-15min embargo2sec. Correct candidate conditional event-weighted.",
+  "configs": {
+    "personal_prior": [
+      "entire",
+      20
+    ],
+    "team_all_role_weights": [
+      0.25,
+      0
+    ],
+    "self_pseudo": [
+      20
+    ],
+    "self_plus_teammates_pseudo": [
+      20
+    ]
+  },
+  "coverage": {
+    "cal": {
+      "total_future_actions": 40679,
+      "covered_actions": 40607
+    },
+    "score": {
+      "total_future_actions": 24231,
+      "covered_actions": 24130
+    }
+  },
+  "results": {
+    "all": {
+      "active_windows": 2947,
+      "scored_windows": 2909,
+      "matches": 67,
+      "actions": 24130,
+      "scores": {
+        "personal_pregame": 1.7963408938649,
+        "role_pregame": 2.015855833048945,
+        "self_and_teammates": 1.7407518339142123,
+        "self_only": 1.7378109528281058,
+        "teammates": 1.7951330662540084
+      },
+      "gain": {
+        "personal_pregame_over_role_pregame": {
+          "nll_per_action": 0.21951493918404558,
+          "ci95_match": [
+            0.2002166045576747,
+            0.23787355452794645
+          ],
+          "equal_active_scored_player_window": 0.19940658276297643
+        },
+        "teammates_over_personal_pregame": {
+          "nll_per_action": 0.00120782761089103,
+          "ci95_match": [
+            -0.0016821347788709385,
+            0.004277865400466001
+          ],
+          "equal_active_scored_player_window": -0.00043203227770951836
+        },
+        "self_only_over_personal_pregame": {
+          "nll_per_action": 0.05852994103679368,
+          "ci95_match": [
+            0.04549158588218406,
+            0.07196476021917317
+          ],
+          "equal_active_scored_player_window": 0.04960765053303929
+        },
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": 0.0543812323397964,
+          "ci95_match": [
+            0.04155748514764563,
+            0.06762112803503458
+          ],
+          "equal_active_scored_player_window": 0.04654069918768418
+        },
+        "self_and_teammates_over_personal_pregame": {
+          "nll_per_action": 0.05558905995068743,
+          "ci95_match": [
+            0.04178794458147563,
+            0.06957653576707022
+          ],
+          "equal_active_scored_player_window": 0.046108666909974665
+        }
+      }
+    },
+    "15": {
+      "active_windows": 1474,
+      "scored_windows": 1459,
+      "matches": 67,
+      "actions": 12303,
+      "scores": {
+        "self_and_teammates": 1.7159301319487144,
+        "teammates": 1.77498612586062
+      },
+      "gain": {
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": 0.05905599391190582,
+          "ci95_match": [
+            0.04471860778409906,
+            0.07418855281752683
+          ],
+          "equal_active_scored_player_window": 0.04608981451582869
+        }
+      }
+    },
+    "30": {
+      "active_windows": 1473,
+      "scored_windows": 1450,
+      "matches": 67,
+      "actions": 11827,
+      "scores": {
+        "self_and_teammates": 1.766572532255425,
+        "teammates": 1.8160908583957063
+      },
+      "gain": {
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": 0.04951832614028155,
+          "ci95_match": [
+            0.03514679180813399,
+            0.0642060839180842
+          ],
+          "equal_active_scored_player_window": 0.046994382454054635
+        }
+      }
+    },
+    "n0": {
+      "active_windows": 26,
+      "scored_windows": 20,
+      "matches": 16,
+      "actions": 70,
+      "scores": {
+        "self_and_teammates": 1.3900479811496451,
+        "teammates": 1.3900479811496451
+      },
+      "gain": {
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": -6.3441315692866086e-18,
+          "ci95_match": [
+            -4.070817756958907e-17,
+            2.4512457221080448e-17
+          ],
+          "equal_active_scored_player_window": -9.251858538542972e-18
+        }
+      }
+    },
+    "n1_4": {
+      "active_windows": 596,
+      "scored_windows": 578,
+      "matches": 67,
+      "actions": 3272,
+      "scores": {
+        "self_and_teammates": 1.6646789660119716,
+        "teammates": 1.6801381087678096
+      },
+      "gain": {
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": 0.01545914275583817,
+          "ci95_match": [
+            0.0015543303665702906,
+            0.03078208204216132
+          ],
+          "equal_active_scored_player_window": 0.013140638773166879
+        }
+      }
+    },
+    "n5_9": {
+      "active_windows": 1230,
+      "scored_windows": 1217,
+      "matches": 67,
+      "actions": 9215,
+      "scores": {
+        "self_and_teammates": 1.772767090622449,
+        "teammates": 1.8031490649523743
+      },
+      "gain": {
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": 0.03038197432992495,
+          "ci95_match": [
+            0.01823788150151849,
+            0.0431935146216878
+          ],
+          "equal_active_scored_player_window": 0.032486095862891806
+        }
+      }
+    },
+    "n10plus": {
+      "active_windows": 1095,
+      "scored_windows": 1094,
+      "matches": 67,
+      "actions": 11573,
+      "scores": {
+        "self_and_teammates": 1.7388887995154612,
+        "teammates": 1.8237126937357948
+      },
+      "gain": {
+        "self_and_teammates_over_teammates": {
+          "nll_per_action": 0.08482389422033408,
+          "ci95_match": [
+            0.06401080718182497,
+            0.10659503199560924
+          ],
+          "equal_active_scored_player_window": 0.08067278433358639
+        }
+      }
+    },
+    "swap_same_evidence": {
+      "active_windows": 2580,
+      "scored_windows": 2569,
+      "matches": 67,
+      "actions": 22776,
+      "scores": {
+        "matched_peer": 1.9041622525916155,
+        "matched_self": 1.7744145602447348
+      },
+      "gain": {
+        "matched_self_over_matched_peer": {
+          "nll_per_action": 0.12974769234688063,
+          "ci95_match": [
+            0.10887757627063173,
+            0.15228226876591255
+          ],
+          "equal_active_scored_player_window": 0.12211211675123489
+        }
+      }
+    }
+  }
+}

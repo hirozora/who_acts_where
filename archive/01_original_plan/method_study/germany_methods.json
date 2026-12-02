@@ -1,0 +1,1134 @@
+{
+  "design": "Protocol specified before first German scores in germany_check_plan.md. Germany_model_train IDs dated 2017-08-01 through 2017-12-31 only. December scoring; rolling completed prior days contribute local histories. Two first-half team windows, next 15 minutes; previous 15 minutes omit the last 2 seconds. England coefficients, scalers, actor and OTHER equations frozen. Target is the distribution per team action; no event-count forecast.",
+  "metrics": "Conditional NLL per named action, joint NLL per observed team action including nine OTHER cells, and top five named player x attacking-third cells per team with credit divided by all attacking-third actions including OTHER. Positive contrasts favor lane_gate. Match-cluster percentile 95% pointwise bootstrap, 10000 draws.",
+  "inputs": {
+    "data": "scene_regularity_release/data/processed/Germany_nontest",
+    "manifest": "scene_regularity_release/configs/manifests/Germany_model_train.json",
+    "english_axis": "onball_participation/ads_research_review/method_study/window_axis_shrinkage.json",
+    "english_lanes": "onball_participation/ads_research_review/method_study/teammate_histories.json",
+    "english_gate": "onball_participation/ads_research_review/method_study/gate_lanes.json"
+  },
+  "fixed": {
+    "template": {
+      "shrink": 5,
+      "strength": 20,
+      "evidence_weight": 0.5
+    },
+    "depth_conditional": 64,
+    "two_marginal": [
+      10,
+      36
+    ],
+    "gate": {
+      "penalty": 0.0001,
+      "validation_lane_nll": {
+        "0.0001": 0.7969002499346574,
+        "0.001": 0.7977205565896347,
+        "0.01": 0.8006182493973009,
+        "0.1": 0.8094869424611237
+      },
+      "features": [
+        "log_current_count",
+        "log_historical_match_count",
+        "log_historical_action_count",
+        "pregame_central_probability",
+        "pregame_lateral_asymmetry",
+        "pregame_mean_depth",
+        "absolute_live_central_shift",
+        "absolute_live_wing_contrast_shift",
+        "absolute_live_depth_shift",
+        "historical_central_sd",
+        "historical_wing_contrast_sd",
+        "role_DF",
+        "role_GK",
+        "role_FW",
+        "is_central",
+        "pregame_lane_probability",
+        "live_minus_pregame_lane",
+        "historical_lane_sd"
+      ],
+      "centers": [
+        2.1326228833233905,
+        2.218215331665752,
+        5.178285752683622,
+        0.3275519140037069,
+        0.3588976328159461,
+        0.9238638244748368,
+        0.11806671731630076,
+        0.25242481203318823,
+        0.17244478745433672,
+        0.08865685956806982,
+        0.2117181842171309,
+        0.37556191254597465,
+        0.09072333469554557,
+        0.16755210461789946,
+        0.3333333333333333,
+        0.33333333333333587,
+        -7.070280125490542e-19,
+        0.10522225071499754
+      ],
+      "scales": [
+        0.583674971441669,
+        0.5935493480292237,
+        1.0621175731311792,
+        0.205246049619217,
+        0.28545263749572314,
+        0.4486857574852543,
+        0.09245143060078984,
+        0.23119951333510266,
+        0.14943578386689743,
+        0.04236131796972495,
+        0.13644376022841878,
+        0.4842676557346913,
+        0.2872152698539409,
+        0.3734680667152418,
+        0.4714045207910519,
+        0.23691377340550962,
+        0.17541975894518305,
+        0.06579604469634881
+      ],
+      "weights_with_intercept": [
+        0.5022385427855175,
+        -0.005101853265518282,
+        -0.19091878645774252,
+        0.6561790411925681,
+        -0.12997682088711912,
+        -0.48131110746883365,
+        -0.07197717100683966,
+        0.032658320425457146,
+        -0.2679619094875839,
+        -0.04674882950766269,
+        0.17084563571859396,
+        -0.3726540996163084,
+        -0.7781743306460733,
+        0.27391270588311456,
+        0.010132750515039386,
+        1.2570015959552345,
+        -0.5553548165942127,
+        -0.10657489807621649,
+        -0.3748759131760218
+      ]
+    },
+    "actor_pregame_minutes": 90,
+    "actor_live_minutes": 80
+  },
+  "warmup_games": 117,
+  "scoring_games": 36,
+  "first_scored_date": "2017-12-01",
+  "last_scored_date": "2017-12-17",
+  "bootstrap_seed": 20260715,
+  "counts": {
+    "team_windows": 144,
+    "named_candidate_windows": 1582,
+    "named_candidate_windows_zero_target": 10,
+    "named_actions": 12826,
+    "all_actions": 12901,
+    "attacking_third_actions": 3077,
+    "attacking_third_other_actions": 27,
+    "other_actions": 75,
+    "named_action_coverage": 0.9941864971707619
+  },
+  "scores": {
+    "lane_gate": {
+      "zone_nll_given_named_person": 1.6885719848900844,
+      "joint_nll_including_other": 4.079789815114139,
+      "named_top5_attacking_third": 0.46376340591485216
+    },
+    "own_lane_matches": {
+      "zone_nll_given_named_person": 1.6939795008382228,
+      "joint_nll_including_other": 4.085165894453014,
+      "named_top5_attacking_third": 0.46603834904127395
+    },
+    "two_marginal": {
+      "zone_nll_given_named_person": 1.7133437645799507,
+      "joint_nll_including_other": 4.104417583992693,
+      "named_top5_attacking_third": 0.4614884627884303
+    }
+  },
+  "contrasts": {
+    "lane_gate_over_own_lane_matches": {
+      "zone_nll_given_named_person": {
+        "gain": 0.005407515948138859,
+        "paired_match_95": [
+          0.0016107613017983691,
+          0.009231538285405471
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.005376079338875186,
+        "paired_match_95": [
+          0.0015978079164333057,
+          0.009176631309232982
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": -0.0022749431264218393,
+        "paired_match_95": [
+          -0.012064004465608371,
+          0.008193992802332805
+        ]
+      }
+    },
+    "lane_gate_over_two_marginal": {
+      "zone_nll_given_named_person": {
+        "gain": 0.024771779689866737,
+        "paired_match_95": [
+          0.018079730486832417,
+          0.03161395459710376
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.02462776887855443,
+        "paired_match_95": [
+          0.01797447230792437,
+          0.031422277973614604
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": 0.0022749431264218393,
+        "paired_match_95": [
+          -0.01262552850781851,
+          0.015729922207722576
+        ]
+      }
+    }
+  },
+  "match_totals": [
+    {
+      "day": "2017-12-01",
+      "match_id": 2516859,
+      "denominators": {
+        "zone_nll_given_named_person": 349,
+        "joint_nll_including_other": 349,
+        "named_top5_attacking_third": 97
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 596.9876718773955,
+          "joint_nll_including_other": 1424.9001979704522,
+          "named_top5_attacking_third": 46.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 594.8664472569128,
+          "joint_nll_including_other": 1422.7789733499694,
+          "named_top5_attacking_third": 53.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 594.0885793419477,
+          "joint_nll_including_other": 1422.0011054350045,
+          "named_top5_attacking_third": 48.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516856,
+      "denominators": {
+        "zone_nll_given_named_person": 354,
+        "joint_nll_including_other": 354,
+        "named_top5_attacking_third": 121
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 602.6776859027591,
+          "joint_nll_including_other": 1429.9243910379273,
+          "named_top5_attacking_third": 69.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 604.3046093346218,
+          "joint_nll_including_other": 1431.5513144697898,
+          "named_top5_attacking_third": 69.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 607.1494022720451,
+          "joint_nll_including_other": 1434.3961074072133,
+          "named_top5_attacking_third": 69.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516857,
+      "denominators": {
+        "zone_nll_given_named_person": 412,
+        "joint_nll_including_other": 412,
+        "named_top5_attacking_third": 84
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 722.2641750854459,
+          "joint_nll_including_other": 1686.6118813600606,
+          "named_top5_attacking_third": 23.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 716.7905659028434,
+          "joint_nll_including_other": 1681.138272177458,
+          "named_top5_attacking_third": 28.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 719.2062275094103,
+          "joint_nll_including_other": 1683.5539337840248,
+          "named_top5_attacking_third": 23.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516860,
+      "denominators": {
+        "zone_nll_given_named_person": 401,
+        "joint_nll_including_other": 401,
+        "named_top5_attacking_third": 111
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 704.3732253802361,
+          "joint_nll_including_other": 1655.7594327921583,
+          "named_top5_attacking_third": 51.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 706.8474916656157,
+          "joint_nll_including_other": 1658.233699077538,
+          "named_top5_attacking_third": 54.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 714.3275220143743,
+          "joint_nll_including_other": 1665.7137294262966,
+          "named_top5_attacking_third": 65.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516861,
+      "denominators": {
+        "zone_nll_given_named_person": 368,
+        "joint_nll_including_other": 368,
+        "named_top5_attacking_third": 84
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 616.9780707745944,
+          "joint_nll_including_other": 1492.0473653380582,
+          "named_top5_attacking_third": 45.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 621.2989056849892,
+          "joint_nll_including_other": 1496.368200248453,
+          "named_top5_attacking_third": 46.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 622.8082098182099,
+          "joint_nll_including_other": 1497.8775043816736,
+          "named_top5_attacking_third": 48.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516862,
+      "denominators": {
+        "zone_nll_given_named_person": 346,
+        "joint_nll_including_other": 351,
+        "named_top5_attacking_third": 94
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 583.088105282146,
+          "joint_nll_including_other": 1430.5201572257038,
+          "named_top5_attacking_third": 31.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 591.1106699125451,
+          "joint_nll_including_other": 1438.5427218561028,
+          "named_top5_attacking_third": 32.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 589.6907762320037,
+          "joint_nll_including_other": 1437.1228281755614,
+          "named_top5_attacking_third": 28.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516863,
+      "denominators": {
+        "zone_nll_given_named_person": 302,
+        "joint_nll_including_other": 304,
+        "named_top5_attacking_third": 71
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 506.11257204448333,
+          "joint_nll_including_other": 1243.0781084178332,
+          "named_top5_attacking_third": 29.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 509.6698888614379,
+          "joint_nll_including_other": 1246.6354252347876,
+          "named_top5_attacking_third": 27.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 518.508127086295,
+          "joint_nll_including_other": 1255.4736634596447,
+          "named_top5_attacking_third": 31.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-03",
+      "match_id": 2516858,
+      "denominators": {
+        "zone_nll_given_named_person": 372,
+        "joint_nll_including_other": 372,
+        "named_top5_attacking_third": 77
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 648.6350194384352,
+          "joint_nll_including_other": 1532.8286261590406,
+          "named_top5_attacking_third": 46.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 654.7292303846125,
+          "joint_nll_including_other": 1538.9228371052177,
+          "named_top5_attacking_third": 46.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 662.2768786457746,
+          "joint_nll_including_other": 1546.47048536638,
+          "named_top5_attacking_third": 46.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-03",
+      "match_id": 2516864,
+      "denominators": {
+        "zone_nll_given_named_person": 321,
+        "joint_nll_including_other": 336,
+        "named_top5_attacking_third": 75
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 523.5099842534788,
+          "joint_nll_including_other": 1414.1608060036947,
+          "named_top5_attacking_third": 37.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 523.4252591677782,
+          "joint_nll_including_other": 1414.0760809179937,
+          "named_top5_attacking_third": 38.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 535.5529164214418,
+          "joint_nll_including_other": 1426.2037381716575,
+          "named_top5_attacking_third": 39.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-08",
+      "match_id": 2516873,
+      "denominators": {
+        "zone_nll_given_named_person": 385,
+        "joint_nll_including_other": 385,
+        "named_top5_attacking_third": 76
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 615.8479700977099,
+          "joint_nll_including_other": 1536.7356389073466,
+          "named_top5_attacking_third": 33.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 616.5198266924511,
+          "joint_nll_including_other": 1537.4074955020878,
+          "named_top5_attacking_third": 33.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 641.6362150531862,
+          "joint_nll_including_other": 1562.523883862823,
+          "named_top5_attacking_third": 26.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516865,
+      "denominators": {
+        "zone_nll_given_named_person": 429,
+        "joint_nll_including_other": 432,
+        "named_top5_attacking_third": 76
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 663.278209446504,
+          "joint_nll_including_other": 1706.3035787536753,
+          "named_top5_attacking_third": 39.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 661.1613117211284,
+          "joint_nll_including_other": 1704.1866810283,
+          "named_top5_attacking_third": 39.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 672.1022575448503,
+          "joint_nll_including_other": 1715.1276268520219,
+          "named_top5_attacking_third": 40.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516866,
+      "denominators": {
+        "zone_nll_given_named_person": 262,
+        "joint_nll_including_other": 262,
+        "named_top5_attacking_third": 64
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 502.59395939055963,
+          "joint_nll_including_other": 1121.6778164725317,
+          "named_top5_attacking_third": 26.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 507.1045735475734,
+          "joint_nll_including_other": 1126.1884306295456,
+          "named_top5_attacking_third": 26.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 510.54117204782347,
+          "joint_nll_including_other": 1129.6250291297956,
+          "named_top5_attacking_third": 23.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516868,
+      "denominators": {
+        "zone_nll_given_named_person": 366,
+        "joint_nll_including_other": 366,
+        "named_top5_attacking_third": 82
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 628.7560663698595,
+          "joint_nll_including_other": 1487.669242331569,
+          "named_top5_attacking_third": 44.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 628.0934140003911,
+          "joint_nll_including_other": 1487.0065899621006,
+          "named_top5_attacking_third": 35.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 643.6361093614547,
+          "joint_nll_including_other": 1502.5492853231644,
+          "named_top5_attacking_third": 41.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516869,
+      "denominators": {
+        "zone_nll_given_named_person": 385,
+        "joint_nll_including_other": 385,
+        "named_top5_attacking_third": 95
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 661.151935606295,
+          "joint_nll_including_other": 1567.1388869264158,
+          "named_top5_attacking_third": 48.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 669.0139308444552,
+          "joint_nll_including_other": 1575.000882164576,
+          "named_top5_attacking_third": 45.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 672.243380832783,
+          "joint_nll_including_other": 1578.230332152904,
+          "named_top5_attacking_third": 51.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516871,
+      "denominators": {
+        "zone_nll_given_named_person": 367,
+        "joint_nll_including_other": 367,
+        "named_top5_attacking_third": 73
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 616.9408119165485,
+          "joint_nll_including_other": 1487.087668395914,
+          "named_top5_attacking_third": 36.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 622.6968373263416,
+          "joint_nll_including_other": 1492.843693805707,
+          "named_top5_attacking_third": 36.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 637.5171218057201,
+          "joint_nll_including_other": 1507.6639782850857,
+          "named_top5_attacking_third": 32.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-10",
+      "match_id": 2516867,
+      "denominators": {
+        "zone_nll_given_named_person": 273,
+        "joint_nll_including_other": 283,
+        "named_top5_attacking_third": 83
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 470.3638506182691,
+          "joint_nll_including_other": 1216.9675230192192,
+          "named_top5_attacking_third": 37.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 469.015480411916,
+          "joint_nll_including_other": 1215.619152812866,
+          "named_top5_attacking_third": 37.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 475.6573024164242,
+          "joint_nll_including_other": 1222.2609748173743,
+          "named_top5_attacking_third": 36.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-10",
+      "match_id": 2516870,
+      "denominators": {
+        "zone_nll_given_named_person": 286,
+        "joint_nll_including_other": 286,
+        "named_top5_attacking_third": 71
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 484.0285818094454,
+          "joint_nll_including_other": 1163.6952537881045,
+          "named_top5_attacking_third": 33.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 487.5289999564816,
+          "joint_nll_including_other": 1167.1956719351406,
+          "named_top5_attacking_third": 33.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 490.7154985611878,
+          "joint_nll_including_other": 1170.3821705398468,
+          "named_top5_attacking_third": 35.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-10",
+      "match_id": 2516872,
+      "denominators": {
+        "zone_nll_given_named_person": 384,
+        "joint_nll_including_other": 384,
+        "named_top5_attacking_third": 85
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 676.7990575665303,
+          "joint_nll_including_other": 1579.3762592023131,
+          "named_top5_attacking_third": 42.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 678.0489547126206,
+          "joint_nll_including_other": 1580.6261563484031,
+          "named_top5_attacking_third": 42.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 680.253977159625,
+          "joint_nll_including_other": 1582.8311787954076,
+          "named_top5_attacking_third": 39.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516877,
+      "denominators": {
+        "zone_nll_given_named_person": 395,
+        "joint_nll_including_other": 395,
+        "named_top5_attacking_third": 78
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 604.0620723715688,
+          "joint_nll_including_other": 1544.4623397332412,
+          "named_top5_attacking_third": 44.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 613.7979870416161,
+          "joint_nll_including_other": 1554.1982544032885,
+          "named_top5_attacking_third": 42.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 611.1658311008787,
+          "joint_nll_including_other": 1551.566098462551,
+          "named_top5_attacking_third": 44.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516880,
+      "denominators": {
+        "zone_nll_given_named_person": 272,
+        "joint_nll_including_other": 273,
+        "named_top5_attacking_third": 89
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 456.59791617664536,
+          "joint_nll_including_other": 1109.0866967590748,
+          "named_top5_attacking_third": 39.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 458.20229873707655,
+          "joint_nll_including_other": 1110.691079319506,
+          "named_top5_attacking_third": 36.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 457.59866354848805,
+          "joint_nll_including_other": 1110.0874441309174,
+          "named_top5_attacking_third": 35.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516881,
+      "denominators": {
+        "zone_nll_given_named_person": 417,
+        "joint_nll_including_other": 417,
+        "named_top5_attacking_third": 92
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 656.1818389109422,
+          "joint_nll_including_other": 1624.5551969693338,
+          "named_top5_attacking_third": 49.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 656.3101194863295,
+          "joint_nll_including_other": 1624.6834775447214,
+          "named_top5_attacking_third": 45.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 662.5479894539901,
+          "joint_nll_including_other": 1630.9213475123815,
+          "named_top5_attacking_third": 45.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516882,
+      "denominators": {
+        "zone_nll_given_named_person": 303,
+        "joint_nll_including_other": 303,
+        "named_top5_attacking_third": 87
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 550.5235725983839,
+          "joint_nll_including_other": 1271.9870564249425,
+          "named_top5_attacking_third": 35.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 558.1376927746617,
+          "joint_nll_including_other": 1279.6011766012202,
+          "named_top5_attacking_third": 37.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 563.2353478999164,
+          "joint_nll_including_other": 1284.6988317264747,
+          "named_top5_attacking_third": 32.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516874,
+      "denominators": {
+        "zone_nll_given_named_person": 378,
+        "joint_nll_including_other": 378,
+        "named_top5_attacking_third": 117
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 595.8880815385365,
+          "joint_nll_including_other": 1473.494922640433,
+          "named_top5_attacking_third": 70.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 593.6231594692174,
+          "joint_nll_including_other": 1471.2300005711136,
+          "named_top5_attacking_third": 70.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 605.0811366665883,
+          "joint_nll_including_other": 1482.6879777684844,
+          "named_top5_attacking_third": 70.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516875,
+      "denominators": {
+        "zone_nll_given_named_person": 427,
+        "joint_nll_including_other": 438,
+        "named_top5_attacking_third": 83
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 660.568147871985,
+          "joint_nll_including_other": 1774.598531216544,
+          "named_top5_attacking_third": 29.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 656.1546860527634,
+          "joint_nll_including_other": 1770.1850693973224,
+          "named_top5_attacking_third": 29.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 671.3951606027086,
+          "joint_nll_including_other": 1785.4255439472677,
+          "named_top5_attacking_third": 28.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516876,
+      "denominators": {
+        "zone_nll_given_named_person": 352,
+        "joint_nll_including_other": 352,
+        "named_top5_attacking_third": 62
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 637.2671129584782,
+          "joint_nll_including_other": 1476.1617718225518,
+          "named_top5_attacking_third": 18.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 634.1181890786731,
+          "joint_nll_including_other": 1473.012847942747,
+          "named_top5_attacking_third": 18.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 636.9216748202109,
+          "joint_nll_including_other": 1475.8163336842845,
+          "named_top5_attacking_third": 18.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516878,
+      "denominators": {
+        "zone_nll_given_named_person": 409,
+        "joint_nll_including_other": 409,
+        "named_top5_attacking_third": 93
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 646.7863354924477,
+          "joint_nll_including_other": 1613.658841423174,
+          "named_top5_attacking_third": 47.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 646.9830834170581,
+          "joint_nll_including_other": 1613.8555893477844,
+          "named_top5_attacking_third": 48.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 641.8770893699335,
+          "joint_nll_including_other": 1608.7495953006598,
+          "named_top5_attacking_third": 49.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516879,
+      "denominators": {
+        "zone_nll_given_named_person": 341,
+        "joint_nll_including_other": 341,
+        "named_top5_attacking_third": 63
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 540.9266304367785,
+          "joint_nll_including_other": 1354.0518424207326,
+          "named_top5_attacking_third": 28.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 540.8419481940077,
+          "joint_nll_including_other": 1353.9671601779614,
+          "named_top5_attacking_third": 28.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 551.8295729199504,
+          "joint_nll_including_other": 1364.954784903904,
+          "named_top5_attacking_third": 30.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-15",
+      "match_id": 2516887,
+      "denominators": {
+        "zone_nll_given_named_person": 375,
+        "joint_nll_including_other": 375,
+        "named_top5_attacking_third": 78
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 603.7624642920734,
+          "joint_nll_including_other": 1489.7521397376654,
+          "named_top5_attacking_third": 42.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 614.3019315931093,
+          "joint_nll_including_other": 1500.2916070387014,
+          "named_top5_attacking_third": 43.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 629.1359577277526,
+          "joint_nll_including_other": 1515.1256331733446,
+          "named_top5_attacking_third": 39.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516883,
+      "denominators": {
+        "zone_nll_given_named_person": 399,
+        "joint_nll_including_other": 399,
+        "named_top5_attacking_third": 57
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 632.5804004256422,
+          "joint_nll_including_other": 1566.026039665767,
+          "named_top5_attacking_third": 25.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 633.0999445955981,
+          "joint_nll_including_other": 1566.5455838357234,
+          "named_top5_attacking_third": 25.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 641.0596191068557,
+          "joint_nll_including_other": 1574.5052583469806,
+          "named_top5_attacking_third": 29.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516885,
+      "denominators": {
+        "zone_nll_given_named_person": 452,
+        "joint_nll_including_other": 452,
+        "named_top5_attacking_third": 125
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 810.574049454269,
+          "joint_nll_including_other": 1864.3686479648875,
+          "named_top5_attacking_third": 60.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 817.5170345461205,
+          "joint_nll_including_other": 1871.311633056739,
+          "named_top5_attacking_third": 62.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 838.9775553923196,
+          "joint_nll_including_other": 1892.772153902938,
+          "named_top5_attacking_third": 55.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516886,
+      "denominators": {
+        "zone_nll_given_named_person": 320,
+        "joint_nll_including_other": 320,
+        "named_top5_attacking_third": 83
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 583.340931549352,
+          "joint_nll_including_other": 1337.1101619347653,
+          "named_top5_attacking_third": 32.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 584.096225677822,
+          "joint_nll_including_other": 1337.8654560632353,
+          "named_top5_attacking_third": 34.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 589.6736943167986,
+          "joint_nll_including_other": 1343.442924702212,
+          "named_top5_attacking_third": 31.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516888,
+      "denominators": {
+        "zone_nll_given_named_person": 305,
+        "joint_nll_including_other": 307,
+        "named_top5_attacking_third": 94
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 528.4974001481708,
+          "joint_nll_including_other": 1272.2706695030315,
+          "named_top5_attacking_third": 45.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 524.7963285646985,
+          "joint_nll_including_other": 1268.569597919559,
+          "named_top5_attacking_third": 48.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 526.9566229822591,
+          "joint_nll_including_other": 1270.7298923371197,
+          "named_top5_attacking_third": 48.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516889,
+      "denominators": {
+        "zone_nll_given_named_person": 335,
+        "joint_nll_including_other": 337,
+        "named_top5_attacking_third": 87
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 585.5743702325129,
+          "joint_nll_including_other": 1404.8826981264315,
+          "named_top5_attacking_third": 42.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 591.1926094970559,
+          "joint_nll_including_other": 1410.5009373909745,
+          "named_top5_attacking_third": 43.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 596.166440154127,
+          "joint_nll_including_other": 1415.4747680480457,
+          "named_top5_attacking_third": 44.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516891,
+      "denominators": {
+        "zone_nll_given_named_person": 374,
+        "joint_nll_including_other": 374,
+        "named_top5_attacking_third": 89
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 640.1633565000237,
+          "joint_nll_including_other": 1535.5962221992131,
+          "named_top5_attacking_third": 41.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 642.6118876628891,
+          "joint_nll_including_other": 1538.044753362079,
+          "named_top5_attacking_third": 42.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 650.3143574608885,
+          "joint_nll_including_other": 1545.7472231600782,
+          "named_top5_attacking_third": 41.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-17",
+      "match_id": 2516884,
+      "denominators": {
+        "zone_nll_given_named_person": 313,
+        "joint_nll_including_other": 337,
+        "named_top5_attacking_third": 96
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 575.2953886784983,
+          "joint_nll_including_other": 1518.5266372964293,
+          "named_top5_attacking_third": 31.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 571.9723195517132,
+          "joint_nll_including_other": 1515.203568169644,
+          "named_top5_attacking_third": 34.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 576.5754861685923,
+          "joint_nll_including_other": 1519.8067347865233,
+          "named_top5_attacking_third": 34.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-17",
+      "match_id": 2516890,
+      "denominators": {
+        "zone_nll_given_named_person": 297,
+        "joint_nll_including_other": 297,
+        "named_top5_attacking_third": 85
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 524.6472557032156,
+          "joint_nll_including_other": 1226.2951548472688,
+          "named_top5_attacking_third": 35.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 526.9972344259231,
+          "joint_nll_including_other": 1228.6451335699762,
+          "named_top5_attacking_third": 31.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 536.9232506856351,
+          "joint_nll_including_other": 1238.5711498296887,
+          "named_top5_attacking_third": 28.0
+        }
+      }
+    }
+  ]
+}

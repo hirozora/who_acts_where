@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-02T02:24:30+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "calibration.py",
+    "confirm",
+    "sb"
+  ],
+  "outputs": [
+    "results/confirm/sb/calibration_matches.csv"
+  ]
+}

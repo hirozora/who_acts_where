@@ -1,0 +1,171 @@
+% Working title supplied by the authors:
+% 基于双边际约束交互学习的球员感知足球赛中有球分工预测
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\textheight}{246mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\headheight}{10mm}
+\setlength{\headsep}{4mm}
+\setlength{\footskip}{12mm}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.14}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{2.0ex plus .4ex minus .2ex}{-.75em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcommand{\other}{\textsc{other}}
+\hypersetup{pdftitle={Player-Aware Forecasting of In-Match On-Ball Responsibilities in Football via Interaction Learning under Dual Marginal Constraints}}
+\date{}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Player-Aware Forecasting of In-Match On-Ball\par
+Responsibilities in Football via Interaction Learning\par
+under Dual Marginal Constraints\par}
+\vspace{0.55em}
+{\small Research manuscript \enspace$\cdot$\enspace December 2026}
+\end{center}
+
+\begin{abstract}
+At minute 15, which players will pass from which parts of the pitch over the next quarter-hour? A forecast can improve by anticipating a player's workload, a team's use of space, or the assignment of particular players to particular zones. We isolate the third source of improvement. We learn how strongly to update each player's historical passing profile from recent events, then compare forecasts under identical predicted player and zone totals. Across 692 matches from two event-data providers, the value of updating depends on what the lineup reveals. In a frozen evaluation of 248 Italian and Spanish league matches with coarse playing positions, updating reduced joint log loss by 0.0752 nats per pass and raised attacking-third top-five coverage from 49.87\% to 53.08\%. On the same 299 English and French matches from a second provider, the reduction was 0.0540 with coarse positions and 0.0057 with announced tactical positions. In the latter setting, shortlist coverage changed by 0.05 percentage points. For incoming substitutes, the outgoing player's match-day profile improved over a static handover by 0.0074 nats per pass in Italy and Spain. These results quantify how much an event feed can add to a lineup when forecasting who will pass from each zone.
+\end{abstract}
+
+\section{Introduction}
+An opposition analyst can read two fullbacks' names from a team sheet. Even a lineup that specifies their sides leaves a practical question open. In the next 15 minutes, which players should the analyst watch for passes from the attacking left? Passes already observed in the match provide evidence about those assignments between lineup announcements.
+
+We define \emph{on-ball responsibility} as the share of all team passes attributable to a particular player and origin zone. Our main action is an open-play pass attempt. This definition supplies an observable outcome even without tracking data or annotated tactical intentions. Player Vectors established that event locations characterize individual playing style \cite{players}. Wang et al. related player positions and passing relationships to latent tactics \cite{tactics}. Seq2Event forecasts the next event from a sequence \cite{seq2event}, and Romero et al. found limited additional value from identity embeddings for next-action type \cite{romero}. Our question concerns the allocation of a team's passes \emph{over a future interval}, conditional on each player's usual profile and the role information already available.
+
+We make three contributions. First, we formulate a player--zone forecasting task and a comparison that holds both forecast margins fixed, so that improved workload or territory estimates cannot explain an assignment gain. Second, we learn a player-specific spatial update that allows recent evidence about playing side and depth to carry different weights. Third, we measure how much this update contributes under coarse and detailed role information, including a handover test at substitutions. We examine both probability scores and the decisions those probabilities induce.
+
+\section{Forecasting player--zone responsibilities}
+\paragraph{Target and available information.}
+At a cutoff $t$, the candidates for a team are its players currently on the pitch. We add an \other{} row for future passes by anyone outside this set, including players who enter after the cutoff. The pitch is oriented in the attacking direction and divided into nine equal rectangles. Zone $z=(d,\ell)$ combines defensive, middle or attacking depth $d$ with left, central or right lane $\ell$. Let $Y_{iz}$ count the passes initiated by player $i$ in zone $z$ during $[t,t+15\,\mathrm{min})$. A forecast $Q_{iz}$ is a positive table of shares summing to one. The player, the zone and the number of future passes are revealed only for scoring.
+
+\paragraph{A spatial prior and an in-match update.}
+For player $i$, let $p_{id\ell}$ be a pass-origin profile estimated from earlier match dates. We pool a sparse player--club history towards the club's coarse-role profile and a league-wide role profile. At issue time, an available tactical position selects a prior that also conditions on that position. Profiles advance only after all matches on a date have been processed. Let $n_{id\ell}$ count the player's delivered passes in the preceding 15 minutes, excluding the final two seconds before the cutoff. A dot in a subscript denotes a sum over that index.
+
+A fullback who usually passes from the left can accumulate evidence of playing on the right before there is much evidence about how high he will play there. We therefore update the lane first and the depth \emph{within that lane} second. The fixed version uses a lane pseudo-count of 10 and spreads 64 prior observations over the nine cells for the depth update. The learned version replaces 10 by a positive lane-specific strength $K_{i\ell}$:
+\begin{align}
+ u_{i\ell} &= \frac{n_{i\cdot\ell}+K_{i\ell}p_{i\cdot\ell}}
+                         {n_{i\cdot\cdot}+K_{i\ell}},
+ &g_{i\ell}&=\frac{u_{i\ell}}{\sum_j u_{ij}}, \label{eq:lane}\\
+ h_{id\mid\ell}&=\frac{n_{id\ell}+64p_{id\ell}}{n_{i\cdot\ell}+64p_{i\cdot\ell}},
+ &Q_{i,d\ell}&=r_i\,g_{i\ell}\,h_{id\mid\ell}. \label{eq:joint}
+\end{align}
+Here $r_i$ is the predicted share of team passes made by player $i$. It combines a historical, role-smoothed pass rate with recent counts and minutes of exposure. We reserve probability for \other{} using earlier matches and distribute it over the nine zones using historical outside-roster origins.
+
+The gate uses one coefficient vector $w$ shared by all players and lanes. With 18 standardized inputs and an intercept, it sets $K_{i\ell}=10\exp\{5\tanh(w^\top x_{i\ell}/5)\}$. Inputs describe the size of the recent and historical samples, the player's role, the usual lane distribution, variation across past matches, and the size and direction of the current lane shift. A larger $K_{i\ell}$ gives the historical profile more weight. We learn the 19 coefficients using future named-player lane counts as labels, minimizing the per-pass average of the multinomial loss $-\sum_{i,\ell}Y_{i\cdot\ell}\log g_{i\ell}$ over training windows, with a ridge penalty on the non-intercept coefficients. We selected the penalty on a chronological split within the English fitting month and refitted on that month. A same-input neural control replaces this gate with a 179-parameter lane updater. These parameter counts refer to the lane component.
+
+\paragraph{Interaction under two fixed margins.}
+Suppose two players each make half of a team's passes and two zones each supply half of its pass origins. One forecast might put most of the left-zone mass on the fullback and the right-zone mass on the winger. A second forecast can reverse those assignments while agreeing on both totals. An ordinary comparison of two unconstrained tables cannot tell whether an improvement came from this player--zone interaction.
+
+We use the learned forecast $Q$ as the anchor. Its row sums give the predicted player shares $r_i$. Its named-player column sums give $c_z=\sum_{i\ne\other} Q_{iz}$, the predicted share of passes made from each zone by those players. For each positive comparator table $S$ we compute the unique rescaling of its named block
+\begin{equation}
+ S^*_{iz}=a_i S_{iz} b_z,\qquad
+ \sum_z S^*_{iz}=r_i,\qquad \sum_{i\ne\other}S^*_{iz}=c_z .
+ \label{eq:ipf}
+\end{equation}
+We use iterative proportional fitting \cite{fitting} and copy the anchor's nine \other{} cells into every comparator. The two forecasts then agree on total player workload and total team territory. Row and column scaling preserves every player--zone cross-product ratio in $S$. The assignment gain per pass is the count-weighted mean of $\log(Q_{iz}/S^*_{iz})$. A positive value means the updated interaction placed more probability on the player--zone pairs that followed, at those same margins. The gate is fitted by the lane loss above. Equation~\eqref{eq:ipf} is applied to the fitted comparators at forecast comparison time. The two margins come entirely from the available history. In an earlier sensitivity analysis on 67 exploratory English matches using all ten on-ball action types, we reversed the choice of anchor. The live interaction improved NLL by 0.0799 nats per action at the static margins and by 0.0817 at the live margins.
+
+\section{Experimental design}
+\paragraph{Data and splits.}
+We used Wyscout's 2017/18 event data for five European leagues \cite{wyscout} and StatsBomb's 2015/16 event and lineup data for England and France \cite{statsbomb}. The two sources code restarts differently. Wyscout uses five pass types with a conservative filter for identifiable kickoffs. StatsBomb excludes passes tagged as kickoffs, corners, throw-ins, free kicks or goal kicks. Both sources score the origin of a qualifying pass attempt. No tracking or 360 frames enter the forecasts.
+
+On Wyscout we built initial profiles in August--September, fitted the regular gate in October and reserved November for calibration of window-count uncertainty. December matches in England, France and Germany formed a previously explored replication set (145 matches). We froze the procedure before scoring Italy and Spain from December 2017 through February 2018 (121 and 127 matches). On StatsBomb, August--November supplied initial profiles, England in December supplied gate fitting and January supplied calibration. The February--May evaluation contained 150 English and 149 French matches. For each source, weights came from England. Clubs and players in each evaluation league accumulated local profiles from strictly earlier match dates. This tests transfer of the update rule with local match histories.
+
+StatsBomb supports a within-match information comparison. The \emph{coarse} view supplies one of four playing roles when known. The \emph{announced} view adds the latest detailed position in a Starting XI or Tactical Shift event available by the cutoff. An \emph{archive} view uses the retrospective lineup timeline as a sensitivity analysis. We froze the StatsBomb gate in the announced view and evaluated the same coefficients in all views. Thus the coarse view masks detailed roles at prediction time. Wyscout has only coarse roles in this study.
+
+\paragraph{Comparators and metrics.}
+The main comparator keeps each player's historical spatial profile and receives both predicted margins through Eq.~\eqref{eq:ipf}. The fixed-axis and neural controls see the same recent counts as the gate and receive the same margins. At minutes 15 and 30, we predict the next complete 15 minutes of play in the same half. Minutes 60 and 75 provide a secondary test. We compute joint negative log likelihood (NLL) as $-\sum Y_{iz}\log Q_{iz}/\sum Y_{iz}$ over windows in each league. For a practical ranking, we select five named player--zone cells in the attacking third and report the fraction of all subsequent attacking-third passes originating in those cells. Ties at the fifth cell receive fractional credit.
+
+We estimate paired differences by resampling whole matches 5,000 times within each league, retaining both teams and all cutoffs. Pooled estimates give leagues equal weight after weighting passes within each league. Intervals are pointwise 95\% bootstrap percentile intervals. The frozen Italy--Spain comparison has two primary endpoints, the regular assignment gain and the substitute handover gain. We use centered two-sided bootstrap tests with Holm adjustment across these two endpoints.
+
+\section{Results}
+\paragraph{Does recent play identify who will pass from where?}
+The learned interaction improved the regular-window log score in each Wyscout league (Table~\ref{tab:league}). In the frozen Italian and Spanish matches, the difference was 0.0752 nats per pass [0.0679, 0.0828], Holm-adjusted $p=0.0004$, over 67,334 passes. The attacking-third shortlist covered 53.08\% of passes compared with 49.87\% under the static interaction. The 3.21 percentage-point gain [2.53, 3.93] amounts to 0.50 additional attacking-third passes per team per 15-minute window [0.39, 0.61]. At the later cutoffs the NLL gain was 0.0575 [0.0510, 0.0645].
+
+\begin{table}[htbp]
+\centering\small
+\caption{Early-window forecasts under matched predicted margins. NLL is in nats per pass. Coverage is the percentage of attacking-third passes covered by five named player--zone pairs. StatsBomb rows use announced tactical positions.}\label{tab:league}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Evaluation league & Matches & Passes & Static NLL & Gate NLL & Coverage, static $\to$ gate \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Wyscout, previously explored}}\\
+England & 69 & 18,744 & 4.0835 & 4.0017 & 45.53 $\to$ 50.47 \\
+France & 40 & 11,036 & 4.0314 & 3.9626 & 46.11 $\to$ 49.98 \\
+Germany & 36 & 9,679 & 4.0711 & 3.9908 & 45.10 $\to$ 49.61 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Wyscout, frozen confirmation}}\\
+Italy & 121 & 33,374 & 4.0315 & 3.9493 & 49.48 $\to$ 52.75 \\
+Spain & 127 & 33,960 & 4.0454 & 3.9771 & 50.25 $\to$ 53.40 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{StatsBomb, chronological evaluation}}\\
+England & 150 & 40,627 & 4.0315 & 4.0265 & 49.68 $\to$ 49.82 \\
+France & 149 & 43,452 & 3.9768 & 3.9705 & 49.00 $\to$ 48.96 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An individual forecast can still miss an entire spell. We inspected the earliest Italian confirmation date, then the lowest match and team identifiers, to select one example independently of its outcome. At minute 15 of Napoli--Juventus on 1 December 2017, the Juventus shortlist put Douglas Costa and Mattia De Sciglio in the attacking right. Over the next 15 minutes Juventus made 46 qualifying passes, only three from the attacking third. Gonzalo Higua\'in and Miralem Pjani\'c passed from the left and Douglas Costa from the centre. All three fell outside the five predicted cells, including Costa's pass despite his presence on the list. This is the distinction the player--zone metric is designed to capture.
+
+\paragraph{How much do published positions already tell us?}
+Table~\ref{tab:roles} holds the 299 StatsBomb matches and their future passes fixed. With coarse roles the gain from recent events was 0.0540 nats per pass. With the detailed tactical position available at the cutoff it fell to 0.0057. The latter gain also held when scoring only named players whose detailed positions were present in both the announced and archived views (83,725 passes, gain 0.0056 [0.0039, 0.0074]). A small improvement in the probability of the observed pair survived the position control, while the early shortlist moved by only 0.05 percentage points. A retrospective position timeline gave similar results.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The same StatsBomb matches under three position-information conditions. Gains favour the learned update over the static interaction at matched margins. Coverage changes are in percentage points (pp).}\label{tab:roles}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Available position information & NLL gain [95\% interval] & Coverage gain [95\% interval], pp \\
+\midrule
+Coarse role & 0.0540 [0.0486, 0.0598] & 3.12 [2.56, 3.67] \\
+Announced tactical position & 0.0057 [0.0040, 0.0074] & 0.05 [$-$0.36, 0.46] \\
+Archived tactical position & 0.0056 [0.0040, 0.0074] & 0.06 [$-$0.35, 0.48] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A separate descriptive comparison asks how closely a coarse-role forecast approaches a forecast issued with detailed positions. Here each model retains its own zone totals. The coarse static, coarse live and announced-position static forecasts scored 4.0934, 4.0315 and 4.0090 nats per pass, respectively, using the same player participation rates. Recent passes closed about 73\% of the gap to the detailed static forecast. The remaining gap was 0.0225 [0.0179, 0.0269]. This percentage concerns downstream predictive performance. It does not measure recovery of a player's tactical role.
+
+\paragraph{Which part of the method earns its complexity?}
+Table~\ref{tab:ablation} gives each comparator the same margins as the gate. In Italy and Spain fixed lane/depth shrinkage recovered 0.0559 of the 0.0752 gain over the static interaction. Learning when to trust the current lane counts yielded a further 0.0193 [0.0173, 0.0215]. With detailed positions on StatsBomb, fixed updating slightly worsened the point estimate relative to the static profile. The learned gate improved it. Giving the same features to a larger neural update yielded a similar score on StatsBomb, with a difference of only 0.00049 [0.00033, 0.00063] in favour of the gate. The case for the gate is strongest when set against indiscriminate updating.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ablation of the player--zone interaction. Entries are equal-league mean NLLs at identical margins. The first two columns of scores use Wyscout. The StatsBomb column uses announced positions. The two learned updates see the same features.}\label{tab:ablation}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Interaction model & ENG/FRA/GER & ITA/ESP & StatsBomb \\
+\midrule
+Static player profile & 4.0620 & 4.0384 & 4.0042 \\
+Fixed lane/depth update & 4.0043 & 3.9825 & 4.0062 \\
+Neural lane update (179 parameters) & 3.9908 & 3.9694 & 3.9990 \\
+Adaptive lane gate (19 parameters) & \textbf{3.9851} & \textbf{3.9632} & \textbf{3.9985} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Can a substitute borrow evidence from the outgoing player?}
+At substitutions recorded in minutes 46--85, we forecast the entrant's origin zone given that they make a pass in the next 15 minutes or before full time. The static handover mixes the entrant's and outgoing player's historical profiles. The live handover first updates the outgoing profile from that player's match-day passes. Mixing weights for same- and different-role substitutions were selected in English development matches for each method. In Italy and Spain, 1,228 substitutions produced 6,999 eligible passes. The live handover reduced NLL from 1.8822 to 1.8748, a gain of 0.0074 [0.0016, 0.0134], Holm-adjusted $p=0.0138$. Holding the outgoing player's historical profile fixed but borrowing the current shift from a similar teammate cost 0.0237 [0.0152, 0.0321] on matched cases.
+
+Wyscout reports substitutions to the minute. We issued the forecast at minute-end and masked all current-match passes by the entrant. Among the 774 entrants who genuinely had no observed pass by issue time, the gain was 0.0094 [0.0019, 0.0171]. StatsBomb provides an event timestamp, but the announced feed supplied the entrant's detailed position at none of the 1,313 eligible substitutions. The outgoing player's historical profile helped there (0.0288 [0.0196, 0.0400] over the entrant alone). Its live update added 0.0026 [$-$0.0004, 0.0055]. The outgoing player's baseline profile transfers more consistently across providers than the deviation specific to that match.
+
+\section{Discussion}
+For an analyst with only coarse lineup roles, recent events reveal a useful part of the assignment of players to zones. The matched-margin design makes this finding stronger than an improvement in an unrestricted joint score. Even a static comparator supplied with the learned forecast's player workloads and territorial distribution allocated too little probability to the pairs that subsequently occurred. Detailed tactical roles substantially narrowed the difference on the same matches. The measured shortlist benefit therefore depends on which data feed an analyst already has.
+
+The evaluation spans one season per provider. Local histories are available in each target league, and cross-provider replication uses a separate English fit. The published event order supports a chronological replay, while actual live delivery delays are unknown. Coarse positions do not resolve off-ball occupancy, and our outcome covers pass origins. In a separate 57-match English development study of 13-class next-action prediction, adding candidate participation and player-history features to our Seq2Event adaptation reduced NLL from 1.9586 to 1.9190 with the same 32-event history. That experiment supports using player histories in an existing backbone. A full sequence model trained directly on the 15-minute allocation target remains an open comparison. Finally, shortlist coverage measures subsequent actions; a study with analysts would be needed to determine whether the extra covered passes change scouting decisions.
+
+\paragraph{Conclusion.}
+Holding predicted workloads and territory fixed isolates who is likely to use each zone. Recent events improved this assignment in all five Wyscout leagues. Once tactical positions were available, the remaining probability gain was small and the early shortlist barely changed. Event-based updating has its clearest practical value when the live lineup gives only coarse roles.
+
+\paragraph{Data attribution.}
+Event data were provided by Wyscout through the release of Pappalardo et al.~\cite{wyscout} and by StatsBomb Open Data~\cite{statsbomb}. We derived the nine-zone pass counts and chronological windows.\enspace\raisebox{-.6ex}{\includegraphics[width=23mm]{statsbomb-logo.png}}
+
+\small
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-02T02:24:16+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "sequence_models.py",
+    "confirm",
+    "wys",
+    "--device",
+    "cuda:0"
+  ],
+  "outputs": [
+    "results/confirm/wys/sequence_probs_eng.npz",
+    "results/confirm/wys/sequence_probs_fra.npz",
+    "results/confirm/wys/sequence_probs_ger.npz",
+    "results/confirm/wys/sequence_probs_ita.npz",
+    "results/confirm/wys/sequence_probs_esp.npz",
+    "results/confirm/wys/sequence_windows.parquet"
+  ]
+}

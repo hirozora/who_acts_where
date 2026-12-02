@@ -1,0 +1,40 @@
+{
+  "fixtures": 380,
+  "splits": {
+    "confirm": 320,
+    "warmup": 60
+  },
+  "primary_mark_counts": {
+    "short_pass": 242157,
+    "long_pass": 53387,
+    "head_pass": 18326,
+    "clearance": 16217,
+    "take_on": 14550,
+    "touch": 10422,
+    "cross": 8801,
+    "shot": 8661,
+    "through_ball": 1601
+  },
+  "primary_zone_counts": {
+    "0": 27376,
+    "1": 43741,
+    "2": 25615,
+    "3": 65719,
+    "4": 54792,
+    "5": 64201,
+    "6": 34013,
+    "7": 23665,
+    "8": 35000
+  },
+  "actions": 650293,
+  "roster": 10882,
+  "positions": 17281,
+  "confirm_subs_46_85": 1516,
+  "subs": 2190,
+  "reds": 109,
+  "goals": 1043,
+  "halves": 760,
+  "qa": {
+    "clipped_pitch_coordinates": 5
+  }
+}

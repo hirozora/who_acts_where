@@ -1,0 +1,24 @@
+step,deliverable,file
+I0.1,比赛名单及划分,table1_data.csv
+I0.2,上半场逐位比对,../../I02_legacy_parity.json
+I0.3,供应商字段与时间顺序,../../data_audit.json
+I0.4,窗口与模型数值核验,../../I04_wys.json
+I0.5,冻结协议,../../../PROTOCOL.md
+D1,模型与两个 NLL 分量,table2.csv
+D2,双边际,table2.csv
+D3,上限与分解,fig1_actor_vs_zone.png
+D4,可见前缀长度,fig2_prefix_by_axis.png
+D5,阵容位置,table3.csv
+D6,替补及替换边,table4.csv
+D7,开球及红牌,secondary.csv
+D8,已宣布战术换位,table5.csv
+D9,同钟换人队友对照,secondary.csv
+D10,整窗计数与区间,secondary.csv
+D11,执行者识别与模拟质检,table6.csv
+D11c,世界杯来源分歧,table6_worldcup.csv
+D12,时延、角色等敏感性,secondary.csv
+D13,队友、近期及射门对照,secondary.csv
+S5,概率档校准,secondary.csv
+A1,常规、替补与变阵案例,regular_cases.csv
+A2-wys,CPU耗时,../../A2_wys.json
+A2-sb,CPU耗时,../../A2_sb.json

@@ -1,0 +1,351 @@
+{
+  "note": "Diagnostic: how much of the in-match zone update is 'knowing today's side'?\n\nReuses the review's England_train panel (88 warmup / 111 cal / 67 score, cuts 15 and 30,\nprefix = previous 15 min with 2 s embargo, target = next 15 min, first half only).\n\nAdds an ORACLE proxy for the information on a team sheet: each player's dominant lateral lane\ntoday, measured on his events OUTSIDE the prefix and the target window (rest of the 1st half\nplus the whole 2nd half). It uses no prefix and no target events, but it is not available at\nthe query time; it stands in for \"the analyst knows today's side from the line-up\".\n\nModels (zone given true actor, active players, scoring block):\n  pre        : personal pre-match profile (review's choice: entire history, pseudo 20)\n  inmatch    : review's self_only update, norm(20*pre + prefix counts)\n  side       : pre tilted toward today's dominant lane: pre(z)*exp(theta_rel*[lane(z)==s]),\n               rel = (s equals / differs from the pre-match dominant lane); 2 params fit on cal\n  side_in    : in-match update applied on top of side, pseudo selected on cal\n  restlat    : lateral distribution from the rest of the match (shrunk to pre), depth|lane from pre\n               (stronger oracle: today's lateral usage, not just the side label)\n",
+  "fitted": {
+    "theta_same": 0.2119122901619,
+    "theta_diff": 0.7330132445906278,
+    "side_in_pseudo": 20,
+    "restlat_k": 20,
+    "restlat_in_pseudo": 40,
+    "min_rest_events": 5
+  },
+  "share": {
+    "rows_with_side": 0.9914059814369199,
+    "actions_side_differs_from_usual": 0.3214256112722752
+  },
+  "all": {
+    "actions": 24130,
+    "rows": 2909,
+    "nll": {
+      "pre": 1.7963408938649,
+      "inmatch": 1.737810952828106,
+      "side": 1.7720846402779775,
+      "side_in": 1.728374698579398,
+      "restlat": 1.7207940247937377,
+      "restlat_in": 1.6976514414650024
+    },
+    "gains": {
+      "inmatch_over_pre": {
+        "gain": 0.05852994103679368,
+        "ci95": [
+          0.04565,
+          0.07214
+        ]
+      },
+      "side_over_pre": {
+        "gain": 0.02425625358692233,
+        "ci95": [
+          0.01691,
+          0.0321
+        ]
+      },
+      "side_in_over_side": {
+        "gain": 0.04370994169857951,
+        "ci95": [
+          0.03287,
+          0.05502
+        ]
+      },
+      "side_in_over_inmatch": {
+        "gain": 0.00943625424870817,
+        "ci95": [
+          0.00561,
+          0.0134
+        ]
+      },
+      "restlat_over_pre": {
+        "gain": 0.07554686907116213,
+        "ci95": [
+          0.06168,
+          0.09002
+        ]
+      },
+      "restlat_in_over_restlat": {
+        "gain": 0.02314258332873539,
+        "ci95": [
+          0.01853,
+          0.0276
+        ]
+      }
+    }
+  },
+  "side_same_as_usual": {
+    "actions": 16231,
+    "rows": 1986,
+    "nll": {
+      "pre": 1.6554896488357955,
+      "inmatch": 1.629205351235376,
+      "side": 1.650792129461598,
+      "side_in": 1.6275730151961876,
+      "restlat": 1.626874013228401,
+      "restlat_in": 1.6084447905890689
+    },
+    "gains": {
+      "inmatch_over_pre": {
+        "gain": 0.026284297600419542,
+        "ci95": [
+          0.01624,
+          0.03635
+        ]
+      },
+      "side_over_pre": {
+        "gain": 0.00469751937419765,
+        "ci95": [
+          0.00243,
+          0.00707
+        ]
+      },
+      "side_in_over_side": {
+        "gain": 0.02321911426540998,
+        "ci95": [
+          0.01319,
+          0.03348
+        ]
+      },
+      "side_in_over_inmatch": {
+        "gain": 0.0016323360391880895,
+        "ci95": [
+          0.00016,
+          0.00312
+        ]
+      },
+      "restlat_over_pre": {
+        "gain": 0.02861563560739468,
+        "ci95": [
+          0.02135,
+          0.03581
+        ]
+      },
+      "restlat_in_over_restlat": {
+        "gain": 0.01842922263933196,
+        "ci95": [
+          0.01312,
+          0.02375
+        ]
+      }
+    }
+  },
+  "side_differs_from_usual": {
+    "actions": 7756,
+    "rows": 898,
+    "nll": {
+      "pre": 2.094261094205217,
+      "inmatch": 1.9673934415389602,
+      "side": 2.02862700935609,
+      "side_in": 1.9414519293201278,
+      "restlat": 1.9191416061852407,
+      "restlat_in": 1.8860852036825995
+    },
+    "gains": {
+      "inmatch_over_pre": {
+        "gain": 0.12686765266625694,
+        "ci95": [
+          0.09247,
+          0.16427
+        ]
+      },
+      "side_over_pre": {
+        "gain": 0.06563408484912764,
+        "ci95": [
+          0.04457,
+          0.08681
+        ]
+      },
+      "side_in_over_side": {
+        "gain": 0.08717508003596199,
+        "ci95": [
+          0.06069,
+          0.1156
+        ]
+      },
+      "side_in_over_inmatch": {
+        "gain": 0.02594151221883268,
+        "ci95": [
+          0.0147,
+          0.03691
+        ]
+      },
+      "restlat_over_pre": {
+        "gain": 0.17511948801997643,
+        "ci95": [
+          0.13527,
+          0.21618
+        ]
+      },
+      "restlat_in_over_restlat": {
+        "gain": 0.03305640250264109,
+        "ci95": [
+          0.02408,
+          0.04218
+        ]
+      }
+    }
+  },
+  "no_side_info": {
+    "actions": 143,
+    "rows": 25,
+    "nll": {
+      "pre": 1.6249246996543292,
+      "inmatch": 1.6128860368156352,
+      "side": 1.6249246996543292,
+      "side_in": 1.6128860368156352,
+      "restlat": 1.6231147691607497,
+      "restlat_in": 1.6026926345250605
+    },
+    "gains": {
+      "inmatch_over_pre": {
+        "gain": 0.012038662838694038,
+        "ci95": [
+          -0.05512,
+          0.08726
+        ]
+      },
+      "side_over_pre": {
+        "gain": -1.9409493437502737e-19,
+        "ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "side_in_over_side": {
+        "gain": 0.012038662838694052,
+        "ci95": [
+          -0.05512,
+          0.08726
+        ]
+      },
+      "side_in_over_inmatch": {
+        "gain": 5.434658162500766e-18,
+        "ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "restlat_over_pre": {
+        "gain": 0.0018099304935795082,
+        "ci95": [
+          -0.019,
+          0.01378
+        ]
+      },
+      "restlat_in_over_restlat": {
+        "gain": 0.02042213463568889,
+        "ci95": [
+          -0.02276,
+          0.0692
+        ]
+      }
+    }
+  },
+  "cut15": {
+    "actions": 12303,
+    "rows": 1459,
+    "nll": {
+      "pre": 1.7765109250500015,
+      "inmatch": 1.7134406478302566,
+      "side": 1.7497383957615522,
+      "side_in": 1.702139789574899,
+      "restlat": 1.6949114888069599,
+      "restlat_in": 1.669854368741531
+    },
+    "gains": {
+      "inmatch_over_pre": {
+        "gain": 0.06307027721974502,
+        "ci95": [
+          0.04877,
+          0.07831
+        ]
+      },
+      "side_over_pre": {
+        "gain": 0.02677252928844889,
+        "ci95": [
+          0.01819,
+          0.03595
+        ]
+      },
+      "side_in_over_side": {
+        "gain": 0.04759860618665347,
+        "ci95": [
+          0.03596,
+          0.05997
+        ]
+      },
+      "side_in_over_inmatch": {
+        "gain": 0.011300858255357349,
+        "ci95": [
+          0.00591,
+          0.01676
+        ]
+      },
+      "restlat_over_pre": {
+        "gain": 0.08159943624304142,
+        "ci95": [
+          0.06511,
+          0.09894
+        ]
+      },
+      "restlat_in_over_restlat": {
+        "gain": 0.025057120065428894,
+        "ci95": [
+          0.01921,
+          0.03071
+        ]
+      }
+    }
+  },
+  "cut30": {
+    "actions": 11827,
+    "rows": 1450,
+    "nll": {
+      "pre": 1.8169689573069978,
+      "inmatch": 1.7631620868763467,
+      "side": 1.7953302516997733,
+      "side_in": 1.7556654811516776,
+      "restlat": 1.7477182524292605,
+      "restlat_in": 1.726567259991836
+    },
+    "gains": {
+      "inmatch_over_pre": {
+        "gain": 0.05380687043065093,
+        "ci95": [
+          0.03887,
+          0.06944
+        ]
+      },
+      "side_over_pre": {
+        "gain": 0.02163870560722492,
+        "ci95": [
+          0.01371,
+          0.02967
+        ]
+      },
+      "side_in_over_side": {
+        "gain": 0.039664770548095564,
+        "ci95": [
+          0.02672,
+          0.05383
+        ]
+      },
+      "side_in_over_inmatch": {
+        "gain": 0.007496605724669546,
+        "ci95": [
+          0.00301,
+          0.01202
+        ]
+      },
+      "restlat_over_pre": {
+        "gain": 0.0692507048777377,
+        "ci95": [
+          0.05522,
+          0.08397
+        ]
+      },
+      "restlat_in_over_restlat": {
+        "gain": 0.02115099243742397,
+        "ci95": [
+          0.01513,
+          0.02724
+        ]
+      }
+    }
+  }
+}

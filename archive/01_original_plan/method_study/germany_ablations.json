@@ -1,0 +1,2294 @@
+{
+  "design": "Post-hoc mechanism checks on the same December 2017 German 36 games. Added after evaluating the pre-specified controls in germany_methods.json. English fits, input windows, actor probabilities, OTHER and scoring rules are identical. The linear logit model has the same 19 free coefficients as the lane gate. The no-dispersion model drops separate past-match profile features and retains the aggregated history.",
+  "metrics": "Conditional NLL per named action, joint NLL per observed team action including nine OTHER cells, and top five named player x attacking-third cells per team with credit divided by all attacking-third actions including OTHER. Positive contrasts favor lane_gate. Match-cluster percentile 95% pointwise bootstrap, 10000 draws.",
+  "inputs": {
+    "data": "scene_regularity_release/data/processed/Germany_nontest",
+    "manifest": "scene_regularity_release/configs/manifests/Germany_model_train.json",
+    "english_axis": "onball_participation/ads_research_review/method_study/window_axis_shrinkage.json",
+    "english_lanes": "onball_participation/ads_research_review/method_study/teammate_histories.json",
+    "english_gate": "onball_participation/ads_research_review/method_study/gate_lanes.json",
+    "english_controls": "onball_participation/ads_research_review/method_study/gate_ablations.json",
+    "english_calendar": "onball_participation/ads_research_review/method_study/calendar_gate_fits.json"
+  },
+  "fixed": {
+    "template": {
+      "shrink": 5,
+      "strength": 20,
+      "evidence_weight": 0.5
+    },
+    "depth_conditional": 64,
+    "two_marginal": [
+      10,
+      36
+    ],
+    "gate": {
+      "penalty": 0.0001,
+      "validation_lane_nll": {
+        "0.0001": 0.7969002499346574,
+        "0.001": 0.7977205565896347,
+        "0.01": 0.8006182493973009,
+        "0.1": 0.8094869424611237
+      },
+      "features": [
+        "log_current_count",
+        "log_historical_match_count",
+        "log_historical_action_count",
+        "pregame_central_probability",
+        "pregame_lateral_asymmetry",
+        "pregame_mean_depth",
+        "absolute_live_central_shift",
+        "absolute_live_wing_contrast_shift",
+        "absolute_live_depth_shift",
+        "historical_central_sd",
+        "historical_wing_contrast_sd",
+        "role_DF",
+        "role_GK",
+        "role_FW",
+        "is_central",
+        "pregame_lane_probability",
+        "live_minus_pregame_lane",
+        "historical_lane_sd"
+      ],
+      "centers": [
+        2.1326228833233905,
+        2.218215331665752,
+        5.178285752683622,
+        0.3275519140037069,
+        0.3588976328159461,
+        0.9238638244748368,
+        0.11806671731630076,
+        0.25242481203318823,
+        0.17244478745433672,
+        0.08865685956806982,
+        0.2117181842171309,
+        0.37556191254597465,
+        0.09072333469554557,
+        0.16755210461789946,
+        0.3333333333333333,
+        0.33333333333333587,
+        -7.070280125490542e-19,
+        0.10522225071499754
+      ],
+      "scales": [
+        0.583674971441669,
+        0.5935493480292237,
+        1.0621175731311792,
+        0.205246049619217,
+        0.28545263749572314,
+        0.4486857574852543,
+        0.09245143060078984,
+        0.23119951333510266,
+        0.14943578386689743,
+        0.04236131796972495,
+        0.13644376022841878,
+        0.4842676557346913,
+        0.2872152698539409,
+        0.3734680667152418,
+        0.4714045207910519,
+        0.23691377340550962,
+        0.17541975894518305,
+        0.06579604469634881
+      ],
+      "weights_with_intercept": [
+        0.5022385427855175,
+        -0.005101853265518282,
+        -0.19091878645774252,
+        0.6561790411925681,
+        -0.12997682088711912,
+        -0.48131110746883365,
+        -0.07197717100683966,
+        0.032658320425457146,
+        -0.2679619094875839,
+        -0.04674882950766269,
+        0.17084563571859396,
+        -0.3726540996163084,
+        -0.7781743306460733,
+        0.27391270588311456,
+        0.010132750515039386,
+        1.2570015959552345,
+        -0.5553548165942127,
+        -0.10657489807621649,
+        -0.3748759131760218
+      ]
+    },
+    "actor_pregame_minutes": 90,
+    "actor_live_minutes": 80,
+    "posthoc_controls": {
+      "linear_logit": {
+        "features": [
+          "log_current_count",
+          "log_historical_match_count",
+          "log_historical_action_count",
+          "pregame_central_probability",
+          "pregame_lateral_asymmetry",
+          "pregame_mean_depth",
+          "absolute_live_central_shift",
+          "absolute_live_wing_contrast_shift",
+          "absolute_live_depth_shift",
+          "historical_central_sd",
+          "historical_wing_contrast_sd",
+          "role_DF",
+          "role_GK",
+          "role_FW",
+          "is_central",
+          "pregame_lane_probability",
+          "live_minus_pregame_lane",
+          "historical_lane_sd"
+        ],
+        "centers": [
+          2.1326228833233905,
+          2.218215331665752,
+          5.178285752683622,
+          0.3275519140037069,
+          0.3588976328159461,
+          0.9238638244748368,
+          0.11806671731630076,
+          0.25242481203318823,
+          0.17244478745433672,
+          0.08865685956806982,
+          0.2117181842171309,
+          0.37556191254597465,
+          0.09072333469554557,
+          0.16755210461789946,
+          0.3333333333333333,
+          0.33333333333333587,
+          -7.070280125490542e-19,
+          0.10522225071499754
+        ],
+        "scales": [
+          0.583674971441669,
+          0.5935493480292237,
+          1.0621175731311792,
+          0.205246049619217,
+          0.28545263749572314,
+          0.4486857574852543,
+          0.09245143060078984,
+          0.23119951333510266,
+          0.14943578386689743,
+          0.04236131796972495,
+          0.13644376022841878,
+          0.4842676557346913,
+          0.2872152698539409,
+          0.3734680667152418,
+          0.4714045207910519,
+          0.23691377340550962,
+          0.17541975894518305,
+          0.06579604469634881
+        ],
+        "weights_with_intercept": [
+          -0.019998293818144892,
+          -0.08988771588130572,
+          -0.03087016856055654,
+          -0.18932659743354233,
+          0.14240401816106787,
+          0.2601106013699477,
+          0.04089496246720761,
+          0.0007507932666496473,
+          0.09298317348342798,
+          0.03249391602497876,
+          -0.07691272923054343,
+          0.2293427250911315,
+          0.25180722339566314,
+          -0.13497036534661838,
+          -0.01971390171950432,
+          -0.4649623086435439,
+          0.454916531296936,
+          0.006667845075802174,
+          0.10712774189770796
+        ],
+        "penalty": 0.0001,
+        "validation_lane_nll": {
+          "0.0001": 0.8017302217667471,
+          "0.001": 0.8018649037768191,
+          "0.01": 0.8026645535673252,
+          "0.1": 0.8063890146868429
+        }
+      },
+      "no_match_dispersion": {
+        "features": [
+          "log_current_count",
+          "log_historical_action_count",
+          "pregame_central_probability",
+          "pregame_lateral_asymmetry",
+          "pregame_mean_depth",
+          "absolute_live_central_shift",
+          "absolute_live_wing_contrast_shift",
+          "absolute_live_depth_shift",
+          "role_DF",
+          "role_GK",
+          "role_FW",
+          "is_central",
+          "pregame_lane_probability",
+          "live_minus_pregame_lane"
+        ],
+        "centers": [
+          2.1326228833233905,
+          5.178285752683622,
+          0.3275519140037069,
+          0.3588976328159461,
+          0.9238638244748368,
+          0.11806671731630076,
+          0.25242481203318823,
+          0.17244478745433672,
+          0.37556191254597465,
+          0.09072333469554557,
+          0.16755210461789946,
+          0.3333333333333333,
+          0.33333333333333587,
+          -7.070280125490542e-19
+        ],
+        "scales": [
+          0.583674971441669,
+          1.0621175731311792,
+          0.205246049619217,
+          0.28545263749572314,
+          0.4486857574852543,
+          0.09245143060078984,
+          0.23119951333510266,
+          0.14943578386689743,
+          0.4842676557346913,
+          0.2872152698539409,
+          0.3734680667152418,
+          0.4714045207910519,
+          0.23691377340550962,
+          0.17541975894518305
+        ],
+        "weights_with_intercept": [
+          0.4931775211523719,
+          0.03360680215263471,
+          0.21134453814559498,
+          0.7298416121879644,
+          0.21005134516225177,
+          -0.033901935976099994,
+          0.028982022040736157,
+          -0.30472952238373796,
+          -0.06282853086852315,
+          -0.9794661031042986,
+          0.12385074677669815,
+          0.06313175741438092,
+          1.4085086491163226,
+          -0.8526010698230789,
+          -0.11033868988526555
+        ],
+        "penalty": 0.0001,
+        "validation_lane_nll": {
+          "0.0001": 0.7996637671019817,
+          "0.001": 0.8007947090385605,
+          "0.01": 0.8044445872835597,
+          "0.1": 0.8130124235449027
+        }
+      }
+    },
+    "calendar_coefficients": {
+      "lane_gate": {
+        "features": [
+          "log_current_count",
+          "log_historical_match_count",
+          "log_historical_action_count",
+          "pregame_central_probability",
+          "pregame_lateral_asymmetry",
+          "pregame_mean_depth",
+          "absolute_live_central_shift",
+          "absolute_live_wing_contrast_shift",
+          "absolute_live_depth_shift",
+          "historical_central_sd",
+          "historical_wing_contrast_sd",
+          "role_DF",
+          "role_GK",
+          "role_FW",
+          "is_central",
+          "pregame_lane_probability",
+          "live_minus_pregame_lane",
+          "historical_lane_sd"
+        ],
+        "centers": [
+          2.153641993092389,
+          2.0550227965110763,
+          4.99538170844586,
+          0.3284817178909831,
+          0.35984877312421243,
+          0.92080769958765,
+          0.11500006321614537,
+          0.24683400908272152,
+          0.1697777772008316,
+          0.08760194491774548,
+          0.2034748851510343,
+          0.38253275109170304,
+          0.09082969432314411,
+          0.16506550218340613,
+          0.3333333333333333,
+          0.33333333333333265,
+          -1.3413174824437845e-18,
+          0.10205804156506036
+        ],
+        "scales": [
+          0.5679443085321225,
+          0.5505299179208641,
+          1.0511801343629417,
+          0.20541602911740403,
+          0.2852275115227291,
+          0.4473493239488962,
+          0.08967129544396454,
+          0.22491088278846671,
+          0.14750305236781924,
+          0.0453945001737058,
+          0.13024318070507904,
+          0.4860056022660157,
+          0.287366770786567,
+          0.371239655980265,
+          0.471404520791008,
+          0.23717213243434784,
+          0.1709336131053436,
+          0.06464587653388436
+        ],
+        "weights_with_intercept": [
+          0.34987053076830243,
+          0.21561000470500905,
+          -0.3405261652865987,
+          0.7188972915166301,
+          0.003885321406457053,
+          -0.4557282455495208,
+          0.46264444399550814,
+          0.05455704374723308,
+          -0.24977144317054073,
+          -0.0642623146608894,
+          0.10451288419267894,
+          -0.3586107502806007,
+          -0.5083330020626751,
+          0.6040729502109499,
+          -0.07957252714964741,
+          1.1132320032275391,
+          -0.49476564827102654,
+          -0.06489347239540294,
+          -0.2040988783205844
+        ],
+        "penalty": 0.0001,
+        "validation_lane_nll": {
+          "0.0001": 0.7878052140083197,
+          "0.001": 0.7880747861327971,
+          "0.01": 0.7905012022516095,
+          "0.1": 0.7989448370199512
+        }
+      },
+      "linear_logit": {
+        "features": [
+          "log_current_count",
+          "log_historical_match_count",
+          "log_historical_action_count",
+          "pregame_central_probability",
+          "pregame_lateral_asymmetry",
+          "pregame_mean_depth",
+          "absolute_live_central_shift",
+          "absolute_live_wing_contrast_shift",
+          "absolute_live_depth_shift",
+          "historical_central_sd",
+          "historical_wing_contrast_sd",
+          "role_DF",
+          "role_GK",
+          "role_FW",
+          "is_central",
+          "pregame_lane_probability",
+          "live_minus_pregame_lane",
+          "historical_lane_sd"
+        ],
+        "centers": [
+          2.153641993092389,
+          2.0550227965110763,
+          4.99538170844586,
+          0.3284817178909831,
+          0.35984877312421243,
+          0.92080769958765,
+          0.11500006321614537,
+          0.24683400908272152,
+          0.1697777772008316,
+          0.08760194491774548,
+          0.2034748851510343,
+          0.38253275109170304,
+          0.09082969432314411,
+          0.16506550218340613,
+          0.3333333333333333,
+          0.33333333333333265,
+          -1.3413174824437845e-18,
+          0.10205804156506036
+        ],
+        "scales": [
+          0.5679443085321225,
+          0.5505299179208641,
+          1.0511801343629417,
+          0.20541602911740403,
+          0.2852275115227291,
+          0.4473493239488962,
+          0.08967129544396454,
+          0.22491088278846671,
+          0.14750305236781924,
+          0.0453945001737058,
+          0.13024318070507904,
+          0.4860056022660157,
+          0.287366770786567,
+          0.371239655980265,
+          0.471404520791008,
+          0.23717213243434784,
+          0.1709336131053436,
+          0.06464587653388436
+        ],
+        "weights_with_intercept": [
+          0.03327203840226655,
+          -0.18572298018648592,
+          0.016230404047651893,
+          -0.2184932610162778,
+          0.07172233109275887,
+          0.24215023487598433,
+          -0.19558529144496706,
+          -0.026133074881101257,
+          0.06706248232504075,
+          0.049621691130149415,
+          -0.05619100780021137,
+          0.1587508197503074,
+          0.16637344912645533,
+          -0.2909025060626192,
+          0.015875130040464976,
+          -0.43099850422261515,
+          0.3785780531189428,
+          0.02443633666228297,
+          0.11513809721865499
+        ],
+        "penalty": 0.0001,
+        "validation_lane_nll": {
+          "0.0001": 0.7899842584718088,
+          "0.001": 0.7900608940963482,
+          "0.01": 0.7908944654021725,
+          "0.1": 0.7954273167019168
+        }
+      }
+    }
+  },
+  "warmup_games": 117,
+  "scoring_games": 36,
+  "first_scored_date": "2017-12-01",
+  "last_scored_date": "2017-12-17",
+  "bootstrap_seed": 20260715,
+  "counts": {
+    "team_windows": 144,
+    "named_candidate_windows": 1582,
+    "named_candidate_windows_zero_target": 10,
+    "named_actions": 12826,
+    "all_actions": 12901,
+    "attacking_third_actions": 3077,
+    "attacking_third_other_actions": 27,
+    "other_actions": 75,
+    "named_action_coverage": 0.9941864971707619
+  },
+  "scores": {
+    "lane_gate": {
+      "zone_nll_given_named_person": 1.6885719848900844,
+      "joint_nll_including_other": 4.079789815114139,
+      "named_top5_attacking_third": 0.46376340591485216
+    },
+    "own_lane_matches": {
+      "zone_nll_given_named_person": 1.6939795008382228,
+      "joint_nll_including_other": 4.085165894453014,
+      "named_top5_attacking_third": 0.46603834904127395
+    },
+    "two_marginal": {
+      "zone_nll_given_named_person": 1.7133437645799507,
+      "joint_nll_including_other": 4.104417583992693,
+      "named_top5_attacking_third": 0.4614884627884303
+    },
+    "linear_logit": {
+      "zone_nll_given_named_person": 1.6915693939749252,
+      "joint_nll_including_other": 4.082769798752785,
+      "named_top5_attacking_third": 0.4618134546636334
+    },
+    "no_match_dispersion": {
+      "zone_nll_given_named_person": 1.6912021374647246,
+      "joint_nll_including_other": 4.082404677289345,
+      "named_top5_attacking_third": 0.45596360090997723
+    },
+    "calendar_lane_gate": {
+      "zone_nll_given_named_person": 1.690105831586508,
+      "joint_nll_including_other": 4.081314744788454,
+      "named_top5_attacking_third": 0.4650633734156646
+    },
+    "calendar_linear_logit": {
+      "zone_nll_given_named_person": 1.6937341782634658,
+      "joint_nll_including_other": 4.0849219980617395,
+      "named_top5_attacking_third": 0.4601884952876178
+    }
+  },
+  "contrasts": {
+    "lane_gate_over_own_lane_matches": {
+      "zone_nll_given_named_person": {
+        "gain": 0.005407515948138859,
+        "paired_match_95": [
+          0.0016107613017983691,
+          0.009231538285405471
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.005376079338875186,
+        "paired_match_95": [
+          0.0015978079164333057,
+          0.009176631309232982
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": -0.0022749431264218393,
+        "paired_match_95": [
+          -0.012064004465608371,
+          0.008193992802332805
+        ]
+      }
+    },
+    "lane_gate_over_two_marginal": {
+      "zone_nll_given_named_person": {
+        "gain": 0.024771779689866737,
+        "paired_match_95": [
+          0.018079730486832417,
+          0.03161395459710376
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.02462776887855443,
+        "paired_match_95": [
+          0.01797447230792437,
+          0.031422277973614604
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": 0.0022749431264218393,
+        "paired_match_95": [
+          -0.01262552850781851,
+          0.015729922207722576
+        ]
+      }
+    },
+    "lane_gate_over_linear_logit": {
+      "zone_nll_given_named_person": {
+        "gain": 0.0029974090848408105,
+        "paired_match_95": [
+          0.0003753515698630858,
+          0.005847178353302336
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.002979983638645784,
+        "paired_match_95": [
+          0.00037351733795142744,
+          0.005811471033813672
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": 0.0019499512512187196,
+        "paired_match_95": [
+          -0.003436560520237926,
+          0.007718188168187338
+        ]
+      }
+    },
+    "lane_gate_over_no_match_dispersion": {
+      "zone_nll_given_named_person": {
+        "gain": 0.0026301525746403073,
+        "paired_match_95": [
+          2.2497968813844493e-06,
+          0.005313859071757413
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.0026148621752064625,
+        "paired_match_95": [
+          2.2343005611623154e-06,
+          0.005272760815527992
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": 0.007799805004874878,
+        "paired_match_95": [
+          -0.0019499670993270682,
+          0.02117488497647717
+        ]
+      }
+    },
+    "calendar_lane_gate_over_calendar_linear_logit": {
+      "zone_nll_given_named_person": {
+        "gain": 0.0036283466769579643,
+        "paired_match_95": [
+          0.0013479058825591594,
+          0.006075894451073175
+        ]
+      },
+      "joint_nll_including_other": {
+        "gain": 0.0036072532732858496,
+        "paired_match_95": [
+          0.0013398623589974145,
+          0.006044421424864485
+        ]
+      },
+      "named_top5_attacking_third": {
+        "gain": 0.004874878128046799,
+        "paired_match_95": [
+          -0.0020325203252032522,
+          0.011945405903009873
+        ]
+      }
+    }
+  },
+  "match_totals": [
+    {
+      "day": "2017-12-01",
+      "match_id": 2516859,
+      "denominators": {
+        "zone_nll_given_named_person": 349,
+        "joint_nll_including_other": 349,
+        "named_top5_attacking_third": 97
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 596.9876718773955,
+          "joint_nll_including_other": 1424.9001979704522,
+          "named_top5_attacking_third": 46.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 594.8664472569128,
+          "joint_nll_including_other": 1422.7789733499694,
+          "named_top5_attacking_third": 53.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 594.0885793419477,
+          "joint_nll_including_other": 1422.0011054350045,
+          "named_top5_attacking_third": 48.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 597.9145520366447,
+          "joint_nll_including_other": 1425.8270781297015,
+          "named_top5_attacking_third": 46.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 598.5773598939513,
+          "joint_nll_including_other": 1426.4898859870082,
+          "named_top5_attacking_third": 46.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 601.070027720577,
+          "joint_nll_including_other": 1428.9825538136333,
+          "named_top5_attacking_third": 45.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 600.1788338188128,
+          "joint_nll_including_other": 1428.0913599118696,
+          "named_top5_attacking_third": 46.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516856,
+      "denominators": {
+        "zone_nll_given_named_person": 354,
+        "joint_nll_including_other": 354,
+        "named_top5_attacking_third": 121
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 602.6776859027591,
+          "joint_nll_including_other": 1429.9243910379273,
+          "named_top5_attacking_third": 69.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 604.3046093346218,
+          "joint_nll_including_other": 1431.5513144697898,
+          "named_top5_attacking_third": 69.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 607.1494022720451,
+          "joint_nll_including_other": 1434.3961074072133,
+          "named_top5_attacking_third": 69.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 603.5402016546094,
+          "joint_nll_including_other": 1430.7869067897777,
+          "named_top5_attacking_third": 69.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 605.4909723138701,
+          "joint_nll_including_other": 1432.7376774490383,
+          "named_top5_attacking_third": 73.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 603.2341858473537,
+          "joint_nll_including_other": 1430.480890982522,
+          "named_top5_attacking_third": 73.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 605.0664862472196,
+          "joint_nll_including_other": 1432.313191382388,
+          "named_top5_attacking_third": 69.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516857,
+      "denominators": {
+        "zone_nll_given_named_person": 412,
+        "joint_nll_including_other": 412,
+        "named_top5_attacking_third": 84
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 722.2641750854459,
+          "joint_nll_including_other": 1686.6118813600606,
+          "named_top5_attacking_third": 23.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 716.7905659028434,
+          "joint_nll_including_other": 1681.138272177458,
+          "named_top5_attacking_third": 28.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 719.2062275094103,
+          "joint_nll_including_other": 1683.5539337840248,
+          "named_top5_attacking_third": 23.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 719.2697220349182,
+          "joint_nll_including_other": 1683.617428309533,
+          "named_top5_attacking_third": 25.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 715.9910806553564,
+          "joint_nll_including_other": 1680.3387869299713,
+          "named_top5_attacking_third": 24.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 720.2751667146302,
+          "joint_nll_including_other": 1684.6228729892448,
+          "named_top5_attacking_third": 23.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 717.4799790357326,
+          "joint_nll_including_other": 1681.8276853103473,
+          "named_top5_attacking_third": 27.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516860,
+      "denominators": {
+        "zone_nll_given_named_person": 401,
+        "joint_nll_including_other": 401,
+        "named_top5_attacking_third": 111
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 704.3732253802361,
+          "joint_nll_including_other": 1655.7594327921583,
+          "named_top5_attacking_third": 51.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 706.8474916656157,
+          "joint_nll_including_other": 1658.233699077538,
+          "named_top5_attacking_third": 54.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 714.3275220143743,
+          "joint_nll_including_other": 1665.7137294262966,
+          "named_top5_attacking_third": 65.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 701.4993282777148,
+          "joint_nll_including_other": 1652.885535689637,
+          "named_top5_attacking_third": 51.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 704.5058723838363,
+          "joint_nll_including_other": 1655.8920797957585,
+          "named_top5_attacking_third": 51.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 703.6185229674057,
+          "joint_nll_including_other": 1655.0047303793278,
+          "named_top5_attacking_third": 51.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 701.6939767993551,
+          "joint_nll_including_other": 1653.0801842112776,
+          "named_top5_attacking_third": 52.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516861,
+      "denominators": {
+        "zone_nll_given_named_person": 368,
+        "joint_nll_including_other": 368,
+        "named_top5_attacking_third": 84
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 616.9780707745944,
+          "joint_nll_including_other": 1492.0473653380582,
+          "named_top5_attacking_third": 45.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 621.2989056849892,
+          "joint_nll_including_other": 1496.368200248453,
+          "named_top5_attacking_third": 46.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 622.8082098182099,
+          "joint_nll_including_other": 1497.8775043816736,
+          "named_top5_attacking_third": 48.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 617.7703755343853,
+          "joint_nll_including_other": 1492.839670097849,
+          "named_top5_attacking_third": 45.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 616.5632615460742,
+          "joint_nll_including_other": 1491.6325561095382,
+          "named_top5_attacking_third": 45.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 618.2781609346305,
+          "joint_nll_including_other": 1493.3474554980944,
+          "named_top5_attacking_third": 45.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 620.0638036566003,
+          "joint_nll_including_other": 1495.133098220064,
+          "named_top5_attacking_third": 45.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516862,
+      "denominators": {
+        "zone_nll_given_named_person": 346,
+        "joint_nll_including_other": 351,
+        "named_top5_attacking_third": 94
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 583.088105282146,
+          "joint_nll_including_other": 1430.5201572257038,
+          "named_top5_attacking_third": 31.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 591.1106699125451,
+          "joint_nll_including_other": 1438.5427218561028,
+          "named_top5_attacking_third": 32.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 589.6907762320037,
+          "joint_nll_including_other": 1437.1228281755614,
+          "named_top5_attacking_third": 28.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 584.0773235833248,
+          "joint_nll_including_other": 1431.5093755268826,
+          "named_top5_attacking_third": 32.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 580.8507172134578,
+          "joint_nll_including_other": 1428.2827691570155,
+          "named_top5_attacking_third": 31.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 582.1578125173377,
+          "joint_nll_including_other": 1429.5898644608956,
+          "named_top5_attacking_third": 31.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 583.9226463260273,
+          "joint_nll_including_other": 1431.354698269585,
+          "named_top5_attacking_third": 31.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-02",
+      "match_id": 2516863,
+      "denominators": {
+        "zone_nll_given_named_person": 302,
+        "joint_nll_including_other": 304,
+        "named_top5_attacking_third": 71
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 506.11257204448333,
+          "joint_nll_including_other": 1243.0781084178332,
+          "named_top5_attacking_third": 29.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 509.6698888614379,
+          "joint_nll_including_other": 1246.6354252347876,
+          "named_top5_attacking_third": 27.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 518.508127086295,
+          "joint_nll_including_other": 1255.4736634596447,
+          "named_top5_attacking_third": 31.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 507.5544840032947,
+          "joint_nll_including_other": 1244.5200203766447,
+          "named_top5_attacking_third": 31.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 508.185389559502,
+          "joint_nll_including_other": 1245.150925932852,
+          "named_top5_attacking_third": 29.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 506.9200557119935,
+          "joint_nll_including_other": 1243.8855920853434,
+          "named_top5_attacking_third": 29.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 508.49409494994757,
+          "joint_nll_including_other": 1245.4596313232976,
+          "named_top5_attacking_third": 27.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-03",
+      "match_id": 2516858,
+      "denominators": {
+        "zone_nll_given_named_person": 372,
+        "joint_nll_including_other": 372,
+        "named_top5_attacking_third": 77
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 648.6350194384352,
+          "joint_nll_including_other": 1532.8286261590406,
+          "named_top5_attacking_third": 46.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 654.7292303846125,
+          "joint_nll_including_other": 1538.9228371052177,
+          "named_top5_attacking_third": 46.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 662.2768786457746,
+          "joint_nll_including_other": 1546.47048536638,
+          "named_top5_attacking_third": 46.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 648.2430779661603,
+          "joint_nll_including_other": 1532.4366846867656,
+          "named_top5_attacking_third": 46.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 651.1645141872995,
+          "joint_nll_including_other": 1535.3581209079048,
+          "named_top5_attacking_third": 46.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 650.7488653686178,
+          "joint_nll_including_other": 1534.9424720892234,
+          "named_top5_attacking_third": 46.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 650.7960617295879,
+          "joint_nll_including_other": 1534.9896684501932,
+          "named_top5_attacking_third": 46.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-03",
+      "match_id": 2516864,
+      "denominators": {
+        "zone_nll_given_named_person": 321,
+        "joint_nll_including_other": 336,
+        "named_top5_attacking_third": 75
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 523.5099842534788,
+          "joint_nll_including_other": 1414.1608060036947,
+          "named_top5_attacking_third": 37.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 523.4252591677782,
+          "joint_nll_including_other": 1414.0760809179937,
+          "named_top5_attacking_third": 38.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 535.5529164214418,
+          "joint_nll_including_other": 1426.2037381716575,
+          "named_top5_attacking_third": 39.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 527.6506084982929,
+          "joint_nll_including_other": 1418.3014302485085,
+          "named_top5_attacking_third": 38.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 527.8189402059029,
+          "joint_nll_including_other": 1418.4697619561184,
+          "named_top5_attacking_third": 37.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 526.582608017423,
+          "joint_nll_including_other": 1417.2334297676387,
+          "named_top5_attacking_third": 37.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 530.3808674171119,
+          "joint_nll_including_other": 1421.0316891673276,
+          "named_top5_attacking_third": 38.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-08",
+      "match_id": 2516873,
+      "denominators": {
+        "zone_nll_given_named_person": 385,
+        "joint_nll_including_other": 385,
+        "named_top5_attacking_third": 76
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 615.8479700977099,
+          "joint_nll_including_other": 1536.7356389073466,
+          "named_top5_attacking_third": 33.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 616.5198266924511,
+          "joint_nll_including_other": 1537.4074955020878,
+          "named_top5_attacking_third": 33.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 641.6362150531862,
+          "joint_nll_including_other": 1562.523883862823,
+          "named_top5_attacking_third": 26.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 624.4382889567884,
+          "joint_nll_including_other": 1545.325957766425,
+          "named_top5_attacking_third": 33.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 624.2681764422127,
+          "joint_nll_including_other": 1545.1558452518498,
+          "named_top5_attacking_third": 26.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 614.2649408691028,
+          "joint_nll_including_other": 1535.1526096787395,
+          "named_top5_attacking_third": 33.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 622.0600531414191,
+          "joint_nll_including_other": 1542.9477219510557,
+          "named_top5_attacking_third": 33.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516865,
+      "denominators": {
+        "zone_nll_given_named_person": 429,
+        "joint_nll_including_other": 432,
+        "named_top5_attacking_third": 76
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 663.278209446504,
+          "joint_nll_including_other": 1706.3035787536753,
+          "named_top5_attacking_third": 39.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 661.1613117211284,
+          "joint_nll_including_other": 1704.1866810283,
+          "named_top5_attacking_third": 39.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 672.1022575448503,
+          "joint_nll_including_other": 1715.1276268520219,
+          "named_top5_attacking_third": 40.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 660.8192448834889,
+          "joint_nll_including_other": 1703.8446141906602,
+          "named_top5_attacking_third": 39.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 664.2172869768028,
+          "joint_nll_including_other": 1707.2426562839742,
+          "named_top5_attacking_third": 39.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 663.6786848520848,
+          "joint_nll_including_other": 1706.7040541592562,
+          "named_top5_attacking_third": 39.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 662.7736079223318,
+          "joint_nll_including_other": 1705.7989772295032,
+          "named_top5_attacking_third": 39.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516866,
+      "denominators": {
+        "zone_nll_given_named_person": 262,
+        "joint_nll_including_other": 262,
+        "named_top5_attacking_third": 64
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 502.59395939055963,
+          "joint_nll_including_other": 1121.6778164725317,
+          "named_top5_attacking_third": 26.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 507.1045735475734,
+          "joint_nll_including_other": 1126.1884306295456,
+          "named_top5_attacking_third": 26.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 510.54117204782347,
+          "joint_nll_including_other": 1129.6250291297956,
+          "named_top5_attacking_third": 23.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 502.7072687783719,
+          "joint_nll_including_other": 1121.7911258603442,
+          "named_top5_attacking_third": 26.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 503.429678166797,
+          "joint_nll_including_other": 1122.5135352487691,
+          "named_top5_attacking_third": 26.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 503.1531140199949,
+          "joint_nll_including_other": 1122.2369711019671,
+          "named_top5_attacking_third": 26.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 503.44264156412686,
+          "joint_nll_including_other": 1122.526498646099,
+          "named_top5_attacking_third": 26.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516868,
+      "denominators": {
+        "zone_nll_given_named_person": 366,
+        "joint_nll_including_other": 366,
+        "named_top5_attacking_third": 82
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 628.7560663698595,
+          "joint_nll_including_other": 1487.669242331569,
+          "named_top5_attacking_third": 44.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 628.0934140003911,
+          "joint_nll_including_other": 1487.0065899621006,
+          "named_top5_attacking_third": 35.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 643.6361093614547,
+          "joint_nll_including_other": 1502.5492853231644,
+          "named_top5_attacking_third": 41.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 630.1074457300945,
+          "joint_nll_including_other": 1489.0206216918039,
+          "named_top5_attacking_third": 41.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 635.0533289931118,
+          "joint_nll_including_other": 1493.9665049548214,
+          "named_top5_attacking_third": 28.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 634.6987216011661,
+          "joint_nll_including_other": 1493.6118975628758,
+          "named_top5_attacking_third": 42.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 634.9960674295953,
+          "joint_nll_including_other": 1493.9092433913047,
+          "named_top5_attacking_third": 41.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516869,
+      "denominators": {
+        "zone_nll_given_named_person": 385,
+        "joint_nll_including_other": 385,
+        "named_top5_attacking_third": 95
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 661.151935606295,
+          "joint_nll_including_other": 1567.1388869264158,
+          "named_top5_attacking_third": 48.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 669.0139308444552,
+          "joint_nll_including_other": 1575.000882164576,
+          "named_top5_attacking_third": 45.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 672.243380832783,
+          "joint_nll_including_other": 1578.230332152904,
+          "named_top5_attacking_third": 51.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 662.766151508243,
+          "joint_nll_including_other": 1568.753102828364,
+          "named_top5_attacking_third": 48.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 659.1609901798031,
+          "joint_nll_including_other": 1565.147941499924,
+          "named_top5_attacking_third": 48.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 663.3679439965879,
+          "joint_nll_including_other": 1569.3548953167087,
+          "named_top5_attacking_third": 48.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 666.3550053296974,
+          "joint_nll_including_other": 1572.3419566498183,
+          "named_top5_attacking_third": 42.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-09",
+      "match_id": 2516871,
+      "denominators": {
+        "zone_nll_given_named_person": 367,
+        "joint_nll_including_other": 367,
+        "named_top5_attacking_third": 73
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 616.9408119165485,
+          "joint_nll_including_other": 1487.087668395914,
+          "named_top5_attacking_third": 36.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 622.6968373263416,
+          "joint_nll_including_other": 1492.843693805707,
+          "named_top5_attacking_third": 36.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 637.5171218057201,
+          "joint_nll_including_other": 1507.6639782850857,
+          "named_top5_attacking_third": 32.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 619.6612639662561,
+          "joint_nll_including_other": 1489.8081204456216,
+          "named_top5_attacking_third": 36.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 617.3894161983611,
+          "joint_nll_including_other": 1487.5362726777269,
+          "named_top5_attacking_third": 36.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 618.5482774388036,
+          "joint_nll_including_other": 1488.6951339181694,
+          "named_top5_attacking_third": 36.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 620.6282237451327,
+          "joint_nll_including_other": 1490.7750802244984,
+          "named_top5_attacking_third": 36.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-10",
+      "match_id": 2516867,
+      "denominators": {
+        "zone_nll_given_named_person": 273,
+        "joint_nll_including_other": 283,
+        "named_top5_attacking_third": 83
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 470.3638506182691,
+          "joint_nll_including_other": 1216.9675230192192,
+          "named_top5_attacking_third": 37.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 469.015480411916,
+          "joint_nll_including_other": 1215.619152812866,
+          "named_top5_attacking_third": 37.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 475.6573024164242,
+          "joint_nll_including_other": 1222.2609748173743,
+          "named_top5_attacking_third": 36.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 469.99392470331384,
+          "joint_nll_including_other": 1216.597597104264,
+          "named_top5_attacking_third": 37.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 470.67676063133285,
+          "joint_nll_including_other": 1217.2804330322829,
+          "named_top5_attacking_third": 37.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 470.3329200464335,
+          "joint_nll_including_other": 1216.9365924473836,
+          "named_top5_attacking_third": 37.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 470.36572366324685,
+          "joint_nll_including_other": 1216.969396064197,
+          "named_top5_attacking_third": 37.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-10",
+      "match_id": 2516870,
+      "denominators": {
+        "zone_nll_given_named_person": 286,
+        "joint_nll_including_other": 286,
+        "named_top5_attacking_third": 71
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 484.0285818094454,
+          "joint_nll_including_other": 1163.6952537881045,
+          "named_top5_attacking_third": 33.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 487.5289999564816,
+          "joint_nll_including_other": 1167.1956719351406,
+          "named_top5_attacking_third": 33.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 490.7154985611878,
+          "joint_nll_including_other": 1170.3821705398468,
+          "named_top5_attacking_third": 35.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 484.3590490734969,
+          "joint_nll_including_other": 1164.0257210521559,
+          "named_top5_attacking_third": 33.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 484.2726812874341,
+          "joint_nll_including_other": 1163.9393532660933,
+          "named_top5_attacking_third": 33.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 485.30425543106986,
+          "joint_nll_including_other": 1164.970927409729,
+          "named_top5_attacking_third": 33.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 485.5057592498565,
+          "joint_nll_including_other": 1165.1724312285155,
+          "named_top5_attacking_third": 33.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-10",
+      "match_id": 2516872,
+      "denominators": {
+        "zone_nll_given_named_person": 384,
+        "joint_nll_including_other": 384,
+        "named_top5_attacking_third": 85
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 676.7990575665303,
+          "joint_nll_including_other": 1579.3762592023131,
+          "named_top5_attacking_third": 42.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 678.0489547126206,
+          "joint_nll_including_other": 1580.6261563484031,
+          "named_top5_attacking_third": 42.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 680.253977159625,
+          "joint_nll_including_other": 1582.8311787954076,
+          "named_top5_attacking_third": 39.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 677.6732013491822,
+          "joint_nll_including_other": 1580.250402984965,
+          "named_top5_attacking_third": 40.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 682.388389598976,
+          "joint_nll_including_other": 1584.9655912347587,
+          "named_top5_attacking_third": 42.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 678.7577762694542,
+          "joint_nll_including_other": 1581.3349779052369,
+          "named_top5_attacking_third": 40.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 683.8894109096573,
+          "joint_nll_including_other": 1586.4666125454396,
+          "named_top5_attacking_third": 42.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516877,
+      "denominators": {
+        "zone_nll_given_named_person": 395,
+        "joint_nll_including_other": 395,
+        "named_top5_attacking_third": 78
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 604.0620723715688,
+          "joint_nll_including_other": 1544.4623397332412,
+          "named_top5_attacking_third": 44.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 613.7979870416161,
+          "joint_nll_including_other": 1554.1982544032885,
+          "named_top5_attacking_third": 42.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 611.1658311008787,
+          "joint_nll_including_other": 1551.566098462551,
+          "named_top5_attacking_third": 44.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 603.7223538910692,
+          "joint_nll_including_other": 1544.1226212527415,
+          "named_top5_attacking_third": 42.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 601.0968061713967,
+          "joint_nll_including_other": 1541.4970735330694,
+          "named_top5_attacking_third": 44.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 604.0024996302855,
+          "joint_nll_including_other": 1544.402766991958,
+          "named_top5_attacking_third": 44.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 605.5642016647878,
+          "joint_nll_including_other": 1545.96446902646,
+          "named_top5_attacking_third": 44.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516880,
+      "denominators": {
+        "zone_nll_given_named_person": 272,
+        "joint_nll_including_other": 273,
+        "named_top5_attacking_third": 89
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 456.59791617664536,
+          "joint_nll_including_other": 1109.0866967590748,
+          "named_top5_attacking_third": 39.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 458.20229873707655,
+          "joint_nll_including_other": 1110.691079319506,
+          "named_top5_attacking_third": 36.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 457.59866354848805,
+          "joint_nll_including_other": 1110.0874441309174,
+          "named_top5_attacking_third": 35.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 456.8124041907786,
+          "joint_nll_including_other": 1109.3011847732082,
+          "named_top5_attacking_third": 40.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 457.15948127379625,
+          "joint_nll_including_other": 1109.6482618562259,
+          "named_top5_attacking_third": 38.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 455.8734019414744,
+          "joint_nll_including_other": 1108.362182523904,
+          "named_top5_attacking_third": 39.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 456.5086984886853,
+          "joint_nll_including_other": 1108.9974790711149,
+          "named_top5_attacking_third": 38.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516881,
+      "denominators": {
+        "zone_nll_given_named_person": 417,
+        "joint_nll_including_other": 417,
+        "named_top5_attacking_third": 92
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 656.1818389109422,
+          "joint_nll_including_other": 1624.5551969693338,
+          "named_top5_attacking_third": 49.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 656.3101194863295,
+          "joint_nll_including_other": 1624.6834775447214,
+          "named_top5_attacking_third": 45.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 662.5479894539901,
+          "joint_nll_including_other": 1630.9213475123815,
+          "named_top5_attacking_third": 45.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 655.6067834733338,
+          "joint_nll_including_other": 1623.9801415317254,
+          "named_top5_attacking_third": 45.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 657.3797568160999,
+          "joint_nll_including_other": 1625.7531148744915,
+          "named_top5_attacking_third": 45.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 653.7302006703223,
+          "joint_nll_including_other": 1622.1035587287138,
+          "named_top5_attacking_third": 47.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 654.3588881698155,
+          "joint_nll_including_other": 1622.732246228207,
+          "named_top5_attacking_third": 45.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-12",
+      "match_id": 2516882,
+      "denominators": {
+        "zone_nll_given_named_person": 303,
+        "joint_nll_including_other": 303,
+        "named_top5_attacking_third": 87
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 550.5235725983839,
+          "joint_nll_including_other": 1271.9870564249425,
+          "named_top5_attacking_third": 35.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 558.1376927746617,
+          "joint_nll_including_other": 1279.6011766012202,
+          "named_top5_attacking_third": 37.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 563.2353478999164,
+          "joint_nll_including_other": 1284.6988317264747,
+          "named_top5_attacking_third": 32.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 556.7158362324293,
+          "joint_nll_including_other": 1278.1793200589877,
+          "named_top5_attacking_third": 35.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 551.8713358418968,
+          "joint_nll_including_other": 1273.334819668455,
+          "named_top5_attacking_third": 36.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 549.9656760296489,
+          "joint_nll_including_other": 1271.4291598562074,
+          "named_top5_attacking_third": 35.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 554.4531626722671,
+          "joint_nll_including_other": 1275.9166464988257,
+          "named_top5_attacking_third": 35.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516874,
+      "denominators": {
+        "zone_nll_given_named_person": 378,
+        "joint_nll_including_other": 378,
+        "named_top5_attacking_third": 117
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 595.8880815385365,
+          "joint_nll_including_other": 1473.494922640433,
+          "named_top5_attacking_third": 70.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 593.6231594692174,
+          "joint_nll_including_other": 1471.2300005711136,
+          "named_top5_attacking_third": 70.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 605.0811366665883,
+          "joint_nll_including_other": 1482.6879777684844,
+          "named_top5_attacking_third": 70.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 599.312372811021,
+          "joint_nll_including_other": 1476.9192139129173,
+          "named_top5_attacking_third": 70.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 593.9785038911301,
+          "joint_nll_including_other": 1471.5853449930264,
+          "named_top5_attacking_third": 70.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 594.6414134625362,
+          "joint_nll_including_other": 1472.2482545644325,
+          "named_top5_attacking_third": 70.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 597.8456100236141,
+          "joint_nll_including_other": 1475.4524511255104,
+          "named_top5_attacking_third": 70.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516875,
+      "denominators": {
+        "zone_nll_given_named_person": 427,
+        "joint_nll_including_other": 438,
+        "named_top5_attacking_third": 83
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 660.568147871985,
+          "joint_nll_including_other": 1774.598531216544,
+          "named_top5_attacking_third": 29.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 656.1546860527634,
+          "joint_nll_including_other": 1770.1850693973224,
+          "named_top5_attacking_third": 29.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 671.3951606027086,
+          "joint_nll_including_other": 1785.4255439472677,
+          "named_top5_attacking_third": 28.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 658.0171091333223,
+          "joint_nll_including_other": 1772.0474924778814,
+          "named_top5_attacking_third": 27.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 659.2770808539285,
+          "joint_nll_including_other": 1773.3074641984877,
+          "named_top5_attacking_third": 29.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 659.2275190820751,
+          "joint_nll_including_other": 1773.2579024266342,
+          "named_top5_attacking_third": 29.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 658.2519907930757,
+          "joint_nll_including_other": 1772.2823741376349,
+          "named_top5_attacking_third": 29.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516876,
+      "denominators": {
+        "zone_nll_given_named_person": 352,
+        "joint_nll_including_other": 352,
+        "named_top5_attacking_third": 62
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 637.2671129584782,
+          "joint_nll_including_other": 1476.1617718225518,
+          "named_top5_attacking_third": 18.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 634.1181890786731,
+          "joint_nll_including_other": 1473.012847942747,
+          "named_top5_attacking_third": 18.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 636.9216748202109,
+          "joint_nll_including_other": 1475.8163336842845,
+          "named_top5_attacking_third": 18.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 638.2064342925605,
+          "joint_nll_including_other": 1477.1010931566343,
+          "named_top5_attacking_third": 18.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 638.7692261317909,
+          "joint_nll_including_other": 1477.6638849958645,
+          "named_top5_attacking_third": 18.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 636.4695539026986,
+          "joint_nll_including_other": 1475.3642127667722,
+          "named_top5_attacking_third": 18.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 637.2456346189076,
+          "joint_nll_including_other": 1476.1402934829812,
+          "named_top5_attacking_third": 18.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516878,
+      "denominators": {
+        "zone_nll_given_named_person": 409,
+        "joint_nll_including_other": 409,
+        "named_top5_attacking_third": 93
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 646.7863354924477,
+          "joint_nll_including_other": 1613.658841423174,
+          "named_top5_attacking_third": 47.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 646.9830834170581,
+          "joint_nll_including_other": 1613.8555893477844,
+          "named_top5_attacking_third": 48.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 641.8770893699335,
+          "joint_nll_including_other": 1608.7495953006598,
+          "named_top5_attacking_third": 49.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 642.5577162588837,
+          "joint_nll_including_other": 1609.43022218961,
+          "named_top5_attacking_third": 47.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 642.172961972845,
+          "joint_nll_including_other": 1609.045467903571,
+          "named_top5_attacking_third": 47.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 644.7953743433114,
+          "joint_nll_including_other": 1611.6678802740378,
+          "named_top5_attacking_third": 49.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 641.3383265159944,
+          "joint_nll_including_other": 1608.2108324467206,
+          "named_top5_attacking_third": 47.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-13",
+      "match_id": 2516879,
+      "denominators": {
+        "zone_nll_given_named_person": 341,
+        "joint_nll_including_other": 341,
+        "named_top5_attacking_third": 63
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 540.9266304367785,
+          "joint_nll_including_other": 1354.0518424207326,
+          "named_top5_attacking_third": 28.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 540.8419481940077,
+          "joint_nll_including_other": 1353.9671601779614,
+          "named_top5_attacking_third": 28.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 551.8295729199504,
+          "joint_nll_including_other": 1364.954784903904,
+          "named_top5_attacking_third": 30.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 541.4350952461784,
+          "joint_nll_including_other": 1354.5603072301321,
+          "named_top5_attacking_third": 28.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 543.2898169676889,
+          "joint_nll_including_other": 1356.4150289516426,
+          "named_top5_attacking_third": 30.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 541.4049501726378,
+          "joint_nll_including_other": 1354.5301621565916,
+          "named_top5_attacking_third": 28.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 541.9112540154728,
+          "joint_nll_including_other": 1355.0364659994266,
+          "named_top5_attacking_third": 28.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-15",
+      "match_id": 2516887,
+      "denominators": {
+        "zone_nll_given_named_person": 375,
+        "joint_nll_including_other": 375,
+        "named_top5_attacking_third": 78
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 603.7624642920734,
+          "joint_nll_including_other": 1489.7521397376654,
+          "named_top5_attacking_third": 42.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 614.3019315931093,
+          "joint_nll_including_other": 1500.2916070387014,
+          "named_top5_attacking_third": 43.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 629.1359577277526,
+          "joint_nll_including_other": 1515.1256331733446,
+          "named_top5_attacking_third": 39.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 601.6314027751912,
+          "joint_nll_including_other": 1487.6210782207831,
+          "named_top5_attacking_third": 44.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 604.8071176024938,
+          "joint_nll_including_other": 1490.7967930480859,
+          "named_top5_attacking_third": 42.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 605.2540942314986,
+          "joint_nll_including_other": 1491.2437696770905,
+          "named_top5_attacking_third": 42.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 603.4569455900919,
+          "joint_nll_including_other": 1489.4466210356836,
+          "named_top5_attacking_third": 43.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516883,
+      "denominators": {
+        "zone_nll_given_named_person": 399,
+        "joint_nll_including_other": 399,
+        "named_top5_attacking_third": 57
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 632.5804004256422,
+          "joint_nll_including_other": 1566.026039665767,
+          "named_top5_attacking_third": 25.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 633.0999445955981,
+          "joint_nll_including_other": 1566.5455838357234,
+          "named_top5_attacking_third": 25.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 641.0596191068557,
+          "joint_nll_including_other": 1574.5052583469806,
+          "named_top5_attacking_third": 29.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 633.6180341781976,
+          "joint_nll_including_other": 1567.0636734183227,
+          "named_top5_attacking_third": 25.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 636.2579450147141,
+          "joint_nll_including_other": 1569.7035842548391,
+          "named_top5_attacking_third": 26.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 632.8146135269202,
+          "joint_nll_including_other": 1566.2602527670451,
+          "named_top5_attacking_third": 25.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 633.633716421822,
+          "joint_nll_including_other": 1567.079355661947,
+          "named_top5_attacking_third": 26.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516885,
+      "denominators": {
+        "zone_nll_given_named_person": 452,
+        "joint_nll_including_other": 452,
+        "named_top5_attacking_third": 125
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 810.574049454269,
+          "joint_nll_including_other": 1864.3686479648875,
+          "named_top5_attacking_third": 60.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 817.5170345461205,
+          "joint_nll_including_other": 1871.311633056739,
+          "named_top5_attacking_third": 62.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 838.9775553923196,
+          "joint_nll_including_other": 1892.772153902938,
+          "named_top5_attacking_third": 55.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 821.75652531607,
+          "joint_nll_including_other": 1875.5511238266886,
+          "named_top5_attacking_third": 62.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 812.5087564190009,
+          "joint_nll_including_other": 1866.3033549296197,
+          "named_top5_attacking_third": 60.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 810.3480881231785,
+          "joint_nll_including_other": 1864.1426866337972,
+          "named_top5_attacking_third": 62.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 820.0237470060923,
+          "joint_nll_including_other": 1873.818345516711,
+          "named_top5_attacking_third": 62.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516886,
+      "denominators": {
+        "zone_nll_given_named_person": 320,
+        "joint_nll_including_other": 320,
+        "named_top5_attacking_third": 83
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 583.340931549352,
+          "joint_nll_including_other": 1337.1101619347653,
+          "named_top5_attacking_third": 32.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 584.096225677822,
+          "joint_nll_including_other": 1337.8654560632353,
+          "named_top5_attacking_third": 34.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 589.6736943167986,
+          "joint_nll_including_other": 1343.442924702212,
+          "named_top5_attacking_third": 31.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 585.0905337712929,
+          "joint_nll_including_other": 1338.8597641567062,
+          "named_top5_attacking_third": 31.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 584.5838236001155,
+          "joint_nll_including_other": 1338.3530539855287,
+          "named_top5_attacking_third": 31.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 584.6707865285678,
+          "joint_nll_including_other": 1338.4400169139813,
+          "named_top5_attacking_third": 32.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 586.641382091502,
+          "joint_nll_including_other": 1340.4106124769155,
+          "named_top5_attacking_third": 31.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516888,
+      "denominators": {
+        "zone_nll_given_named_person": 305,
+        "joint_nll_including_other": 307,
+        "named_top5_attacking_third": 94
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 528.4974001481708,
+          "joint_nll_including_other": 1272.2706695030315,
+          "named_top5_attacking_third": 45.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 524.7963285646985,
+          "joint_nll_including_other": 1268.569597919559,
+          "named_top5_attacking_third": 48.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 526.9566229822591,
+          "joint_nll_including_other": 1270.7298923371197,
+          "named_top5_attacking_third": 48.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 528.3864037547887,
+          "joint_nll_including_other": 1272.1596731096495,
+          "named_top5_attacking_third": 45.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 526.45704390608,
+          "joint_nll_including_other": 1270.2303132609406,
+          "named_top5_attacking_third": 45.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 527.8700756192281,
+          "joint_nll_including_other": 1271.643344974089,
+          "named_top5_attacking_third": 45.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 527.9456759927131,
+          "joint_nll_including_other": 1271.7189453475735,
+          "named_top5_attacking_third": 45.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516889,
+      "denominators": {
+        "zone_nll_given_named_person": 335,
+        "joint_nll_including_other": 337,
+        "named_top5_attacking_third": 87
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 585.5743702325129,
+          "joint_nll_including_other": 1404.8826981264315,
+          "named_top5_attacking_third": 42.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 591.1926094970559,
+          "joint_nll_including_other": 1410.5009373909745,
+          "named_top5_attacking_third": 43.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 596.166440154127,
+          "joint_nll_including_other": 1415.4747680480457,
+          "named_top5_attacking_third": 44.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 586.7533820729277,
+          "joint_nll_including_other": 1406.0617099668466,
+          "named_top5_attacking_third": 42.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 584.8328874010542,
+          "joint_nll_including_other": 1404.1412152949729,
+          "named_top5_attacking_third": 42.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 587.7858398798664,
+          "joint_nll_including_other": 1407.094167773785,
+          "named_top5_attacking_third": 42.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 588.7158276512366,
+          "joint_nll_including_other": 1408.0241555451553,
+          "named_top5_attacking_third": 41.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-16",
+      "match_id": 2516891,
+      "denominators": {
+        "zone_nll_given_named_person": 374,
+        "joint_nll_including_other": 374,
+        "named_top5_attacking_third": 89
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 640.1633565000237,
+          "joint_nll_including_other": 1535.5962221992131,
+          "named_top5_attacking_third": 41.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 642.6118876628891,
+          "joint_nll_including_other": 1538.044753362079,
+          "named_top5_attacking_third": 42.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 650.3143574608885,
+          "joint_nll_including_other": 1545.7472231600782,
+          "named_top5_attacking_third": 41.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 642.8704223769191,
+          "joint_nll_including_other": 1538.3032880761089,
+          "named_top5_attacking_third": 43.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 640.6236980107872,
+          "joint_nll_including_other": 1536.056563709977,
+          "named_top5_attacking_third": 41.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 641.4016732444686,
+          "joint_nll_including_other": 1536.8345389436583,
+          "named_top5_attacking_third": 41.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 643.9824573121215,
+          "joint_nll_including_other": 1539.415323011311,
+          "named_top5_attacking_third": 43.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-17",
+      "match_id": 2516884,
+      "denominators": {
+        "zone_nll_given_named_person": 313,
+        "joint_nll_including_other": 337,
+        "named_top5_attacking_third": 96
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 575.2953886784983,
+          "joint_nll_including_other": 1518.5266372964293,
+          "named_top5_attacking_third": 31.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 571.9723195517132,
+          "joint_nll_including_other": 1515.203568169644,
+          "named_top5_attacking_third": 34.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 576.5754861685923,
+          "joint_nll_including_other": 1519.8067347865233,
+          "named_top5_attacking_third": 34.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 578.1028394046552,
+          "joint_nll_including_other": 1521.3340880225865,
+          "named_top5_attacking_third": 30.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 579.8073207522807,
+          "joint_nll_including_other": 1523.038569370212,
+          "named_top5_attacking_third": 31.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 575.2444079354225,
+          "joint_nll_including_other": 1518.4756565533535,
+          "named_top5_attacking_third": 34.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 577.6874152978319,
+          "joint_nll_including_other": 1520.9186639157629,
+          "named_top5_attacking_third": 30.0
+        }
+      }
+    },
+    {
+      "day": "2017-12-17",
+      "match_id": 2516890,
+      "denominators": {
+        "zone_nll_given_named_person": 297,
+        "joint_nll_including_other": 297,
+        "named_top5_attacking_third": 85
+      },
+      "numerators": {
+        "lane_gate": {
+          "zone_nll_given_named_person": 524.6472557032156,
+          "joint_nll_including_other": 1226.2951548472688,
+          "named_top5_attacking_third": 35.0
+        },
+        "own_lane_matches": {
+          "zone_nll_given_named_person": 526.9972344259231,
+          "joint_nll_including_other": 1228.6451335699762,
+          "named_top5_attacking_third": 31.0
+        },
+        "two_marginal": {
+          "zone_nll_given_named_person": 536.9232506856351,
+          "joint_nll_including_other": 1238.5711498296887,
+          "named_top5_attacking_third": 28.0
+        },
+        "linear_logit": {
+          "zone_nll_given_named_person": 525.427885404188,
+          "joint_nll_including_other": 1227.0757845482412,
+          "named_top5_attacking_third": 31.0
+        },
+        "no_match_dispersion": {
+          "zone_nll_given_named_person": 526.4802360613752,
+          "joint_nll_including_other": 1228.1281352054284,
+          "named_top5_attacking_third": 31.0
+        },
+        "calendar_lane_gate": {
+          "zone_nll_given_named_person": 526.8051872797455,
+          "joint_nll_including_other": 1228.453086423799,
+          "named_top5_attacking_third": 35.0
+        },
+        "calendar_linear_logit": {
+          "zone_nll_given_named_person": 526.1763931457256,
+          "joint_nll_including_other": 1227.824292289779,
+          "named_top5_attacking_third": 31.0
+        }
+      }
+    }
+  ],
+  "calendar_sensitivity": "Post-hoc. Only the two 19-coefficient lane update functions, their scalers and regularization were fitted on the shorter pre-December English prefix. Other preselected hyperparameters are shared and retained. The shared within-lane depth term cancels exactly in the paired NLL comparison."
+}

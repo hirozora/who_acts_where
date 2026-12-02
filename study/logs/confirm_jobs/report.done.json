@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-02T02:30:08+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "report.py",
+    "--stage",
+    "confirm",
+    "--root",
+    "/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study"
+  ],
+  "outputs": [
+    "results/confirm/report/table1_data.csv",
+    "results/confirm/report/table2.csv",
+    "results/confirm/report/table3.csv",
+    "results/confirm/report/table4.csv",
+    "results/confirm/report/table5.csv",
+    "results/confirm/report/table6.csv",
+    "results/confirm/report/fig1_actor_vs_zone.png",
+    "results/confirm/report/fig2_prefix_by_axis.png",
+    "results/confirm/report/table6_worldcup.csv",
+    "results/confirm/report/case_forecast.png",
+    "results/confirm/report/regular_cases.csv",
+    "results/confirm/report/transition_cases.csv",
+    "results/confirm/report/hypotheses.csv",
+    "results/confirm/report/cross_source_decisions.csv",
+    "results/confirm/report/RESULTS.md"
+  ]
+}

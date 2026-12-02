@@ -1,0 +1,30 @@
+{
+  "note": "Describe StatsBomb open-data line-up timelines for one competition-season.\n\nInputs are files downloaded beforehand from github.com/statsbomb/open-data:\n  data/matches/<competition>/<season>.json  -> --matches\n  data/lineups/<match_id>.json              -> one file per match in --lineups\nReports (1) start reasons of position spells, (2) player position changes caused by\nTactical Shift per match, (3) how often a starter's lateral side (from the position name:\nLeft* / Right* / otherwise centre) or exact position label differs from his most common one\nover his earlier starts for the same team (players with at least 3 earlier starts).\n",
+  "matches": 380,
+  "start_reasons": {
+    "Starting XI": 8350,
+    "Tactical Shift": 2120,
+    "Substitution - On (Tactical)": 1992,
+    "Player On": 140,
+    "Substitution - On (Injury)": 107,
+    "Substitution - On (Off Camera)": 5,
+    "Player On (Off Camera)": 3
+  },
+  "tactical_shift_position_changes_per_match": 5.578947368421052,
+  "share_matches_with_tactical_shift": 0.7921052631578948,
+  "starters_with_3_earlier_starts": 6334,
+  "lateral_side_differs_from_earlier_mode": 0.2535522576570887,
+  "position_label_differs_from_earlier_mode": 0.36832964951057784,
+  "tactical_shift_changes_with_previous_spell": 2043,
+  "tactical_shift_change_kind_share": {
+    "same_lane": 0.2941752325012237,
+    "wide_centre": 0.3392070484581498,
+    "left_right_swap": 0.3666177190406265
+  },
+  "tactical_shift_share_first_half": 0.0846793930494371,
+  "distinct_shift_moments_per_team_match": 0.8105263157894737,
+  "share_team_matches_with_shift": 0.5513157894736842,
+  "lane_changing_players_per_match": 3.794736842105263,
+  "share_matches_with_lane_change": 0.7394736842105263,
+  "lane_rule": "Lane from the position name: Left* -> L, Right* -> R, else C. Left/Right centre-backs and centre-midfielders therefore count as L/R although they mostly act near the centre lane."
+}

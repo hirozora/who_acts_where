@@ -1,0 +1,1 @@
+{"time": "2026-12-02T02:23:39+00:00", "command": ["/mnt/sdb/li/anaconda3/bin/python", "sequence_models.py", "confirm", "wys", "--device", "cuda:0"], "log": "/home/li/football/onball_participation/ads_research_review/claude_assessment/full_study/logs/confirm_sequence_wys.log"}

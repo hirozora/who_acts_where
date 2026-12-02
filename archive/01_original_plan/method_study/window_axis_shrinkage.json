@@ -1,0 +1,378 @@
+{
+  "protocol": "Exploratory reuse of 67 English training games previously scored; 88 warmup, 111 chronological calibration. First-half 15/30 min, past 15 minutes with 2 s embargo; future 15 min per qualifying team action. All known candidates and one pooled OTHER; no count or sequence forecast. Previous personal pregame profile, actor rates and OTHER fixed. Wyscout zone=3*attacking_depth_band+transverse_lane.",
+  "sample": {
+    "calibration_games": 111,
+    "evaluation_games": 67,
+    "evaluation_team_windows": 268,
+    "actions": 24231,
+    "attacking_third_actions": 6876,
+    "actions_other": 101,
+    "attacking_third_actions_other": 26
+  },
+  "metrics": "NLL in nats per action. All-pitch top five can include OTHER; attacking-third top five ranks named players x zones 6-8, denominator includes OTHER. Both use fractional ties. Paired differences positive for an improvement; 5000 match-cluster percentile bootstrap, unadjusted intervals.",
+  "frozen": {
+    "pregame_zone_key": "entire",
+    "pregame_zone_pseudocount": 20,
+    "actor_history_prior_minutes": 90,
+    "actor_live_prior_minutes": 80
+  },
+  "two_marginal_definition": "Multiply the historical 3-by-3 table by independently shrunk lane and depth marginal-to-prior ratios and renormalize, preserving every pregame 2-by-2 odds ratio. Joint NLL searched on the same 21-by-21 grid.",
+  "search_grid": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    14,
+    17,
+    20,
+    24,
+    28,
+    36,
+    48,
+    64,
+    96,
+    144,
+    216,
+    324,
+    486,
+    729,
+    "infinity"
+  ],
+  "choices": {
+    "flat_archived": 20,
+    "flat_tuned": 20,
+    "lane_first": {
+      "marginal": 10,
+      "within": 64
+    },
+    "depth_first": {
+      "marginal": 28,
+      "within": 17
+    },
+    "two_marginal": {
+      "lane": 10,
+      "depth": 36
+    }
+  },
+  "nested_check_max_absolute_probability_error": {
+    "lane": 4.440892098500626e-16,
+    "depth": 4.440892098500626e-16
+  },
+  "calibration_named_zone_conditional_nll": {
+    "flat_archived": 1.746223405489648,
+    "flat_tuned": 1.746223405489648,
+    "lane_first": 1.7284043819280848,
+    "depth_first": 1.745067799550722,
+    "two_marginal": 1.7280535090078326
+  },
+  "scores": {
+    "flat_archived": {
+      "joint_nll": 4.115616945767957,
+      "zone_given_person_nll": 1.7397735544784612,
+      "transverse_lane_given_person_nll": 0.8195786860297152,
+      "depth_given_person_nll": 0.9061869718803077,
+      "top5_all": 0.18967438405348522,
+      "top5_attacking_third_named": 0.456369982547993
+    },
+    "flat_tuned": {
+      "joint_nll": 4.115616945767957,
+      "zone_given_person_nll": 1.7397735544784612,
+      "transverse_lane_given_person_nll": 0.8195786860297152,
+      "depth_given_person_nll": 0.9061869718803077,
+      "top5_all": 0.18967438405348522,
+      "top5_attacking_third_named": 0.456369982547993
+    },
+    "lane_first": {
+      "joint_nll": 4.096142358950897,
+      "zone_given_person_nll": 1.7202989676614031,
+      "transverse_lane_given_person_nll": 0.8114246347735065,
+      "depth_given_person_nll": 0.9058297585481068,
+      "top5_all": 0.19458544839255498,
+      "top5_attacking_third_named": 0.4741128563118092
+    },
+    "depth_first": {
+      "joint_nll": 4.11406758940159,
+      "zone_given_person_nll": 1.738224198112097,
+      "transverse_lane_given_person_nll": 0.8175150907249088,
+      "depth_given_person_nll": 0.9047030576150474,
+      "top5_all": 0.19107754529321944,
+      "top5_attacking_third_named": 0.4592786503781268
+    },
+    "two_marginal": {
+      "joint_nll": 4.094577566561631,
+      "zone_given_person_nll": 1.7187341752721372,
+      "transverse_lane_given_person_nll": 0.8115060849795801,
+      "depth_given_person_nll": 0.905230914478099,
+      "top5_all": 0.1936775205315505,
+      "top5_attacking_third_named": 0.4800756253635835
+    }
+  },
+  "paired_improvements": {
+    "flat_tuned_vs_flat_archived": {
+      "joint_nll": {
+        "gain": 0.0,
+        "pair95": [
+          0.0,
+          0.0
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.0,
+        "pair95": [
+          0.0,
+          0.0
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.0,
+        "pair95": [
+          0.0,
+          0.0
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": 0.0,
+        "pair95": [
+          0.0,
+          0.0
+        ]
+      },
+      "top5_all": {
+        "gain": 0.0,
+        "pair95": [
+          0.0,
+          0.0
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.0,
+        "pair95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "lane_first_vs_flat_tuned": {
+      "joint_nll": {
+        "gain": 0.019474586817059346,
+        "pair95": [
+          0.015533866144313221,
+          0.02309364845858328
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.019474586817059127,
+        "pair95": [
+          0.01553386614431296,
+          0.023093648458582926
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.008154051256208614,
+        "pair95": [
+          0.005402021395191773,
+          0.010775282180149897
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": 0.00035721333220091434,
+        "pair95": [
+          -0.0015718409270482035,
+          0.0023030224529213736
+        ]
+      },
+      "top5_all": {
+        "gain": 0.004911064339069787,
+        "pair95": [
+          0.00050989111694608,
+          0.00927338677112126
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.017742873763816173,
+        "pair95": [
+          0.008921876700837317,
+          0.02604348177348435
+        ]
+      }
+    },
+    "depth_first_vs_flat_tuned": {
+      "joint_nll": {
+        "gain": 0.0015493563663654196,
+        "pair95": [
+          0.0006380301045024674,
+          0.0024559347345791747
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.0015493563663655627,
+        "pair95": [
+          0.000638030104502691,
+          0.0024559347345791682
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.0020635953048064003,
+        "pair95": [
+          0.0015584728287262163,
+          0.0025499932313951513
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": 0.0014839142652601951,
+        "pair95": [
+          0.0007963410210789081,
+          0.0021788488438632477
+        ]
+      },
+      "top5_all": {
+        "gain": 0.0014031612397342247,
+        "pair95": [
+          -0.0005244403542153014,
+          0.0034958071613609156
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.0029086678301337987,
+        "pair95": [
+          -0.0026554399193513814,
+          0.008098352387410798
+        ]
+      }
+    },
+    "lane_first_vs_depth_first": {
+      "joint_nll": {
+        "gain": 0.017925230450693923,
+        "pair95": [
+          0.014604332946707972,
+          0.021111939610113335
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.017925230450693566,
+        "pair95": [
+          0.01460433294670754,
+          0.02111193961011289
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.006090455951402213,
+        "pair95": [
+          0.003773607069393675,
+          0.008281660333662415
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.0011267009330592807,
+        "pair95": [
+          -0.002400549321119279,
+          0.00015131322970834233
+        ]
+      },
+      "top5_all": {
+        "gain": 0.003507903099335562,
+        "pair95": [
+          -0.000295186321186398,
+          0.00727599714411111
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.014834205933682374,
+        "pair95": [
+          0.00790546294689853,
+          0.021515213622237874
+        ]
+      }
+    },
+    "two_marginal_vs_flat_tuned": {
+      "joint_nll": {
+        "gain": 0.021039379206324964,
+        "pair95": [
+          0.016710024592653694,
+          0.025291355528042493
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": 0.021039379206324933,
+        "pair95": [
+          0.016710024592653833,
+          0.025291355528042195
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 0.008072601050135294,
+        "pair95": [
+          0.00526978785161198,
+          0.010716196609395373
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": 0.0009560574022090035,
+        "pair95": [
+          -0.000528828115340997,
+          0.0024561149028029363
+        ]
+      },
+      "top5_all": {
+        "gain": 0.004003136478065288,
+        "pair95": [
+          -0.00032732055060205,
+          0.008501635087955766
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": 0.02370564281559046,
+        "pair95": [
+          0.014373772498761678,
+          0.03293383723627685
+        ]
+      }
+    },
+    "lane_first_vs_two_marginal": {
+      "joint_nll": {
+        "gain": -0.0015647923892656204,
+        "pair95": [
+          -0.0030781911848438365,
+          4.573623198718566e-05
+        ]
+      },
+      "zone_given_person_nll": {
+        "gain": -0.0015647923892658055,
+        "pair95": [
+          -0.003078191184843948,
+          4.5736231986985344e-05
+        ]
+      },
+      "transverse_lane_given_person_nll": {
+        "gain": 8.145020607332018e-05,
+        "pair95": [
+          -0.00018178940676762953,
+          0.00034640536839495304
+        ]
+      },
+      "depth_given_person_nll": {
+        "gain": -0.000598844070008089,
+        "pair95": [
+          -0.0013675182990848318,
+          0.0001765772494067651
+        ]
+      },
+      "top5_all": {
+        "gain": 0.0009079278610044984,
+        "pair95": [
+          -0.001675733388440779,
+          0.003535125237075724
+        ]
+      },
+      "top5_attacking_third_named": {
+        "gain": -0.005962769051774288,
+        "pair95": [
+          -0.012507868166923893,
+          0.00014257810734266555
+        ]
+      }
+    }
+  }
+}

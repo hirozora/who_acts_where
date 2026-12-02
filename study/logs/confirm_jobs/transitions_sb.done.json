@@ -1,0 +1,23 @@
+{
+  "time": "2026-12-02T02:24:57+00:00",
+  "status": "completed",
+  "command": [
+    "/mnt/sdb/li/anaconda3/bin/python",
+    "transitions.py",
+    "confirm",
+    "--layer",
+    "B"
+  ],
+  "outputs": [
+    "results/confirm/sb/substitution_cases.csv",
+    "results/confirm/sb/red_zone_counts.csv",
+    "results/confirm/sb/tactical_shift_cases.csv",
+    "results/confirm/sb/lateral_recognition_cases.csv",
+    "results/confirm/sb/lateral_recognition_curve.csv",
+    "results/confirm/sb/teammate_matching.csv",
+    "results/confirm/sb/transitions_league_means.csv",
+    "results/confirm/sb/substitution_unknown_ids.csv",
+    "results/confirm/sb/transition_support.json",
+    "results/confirm/sb/transitions_matches.csv"
+  ]
+}

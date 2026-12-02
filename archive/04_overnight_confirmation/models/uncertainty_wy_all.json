@@ -1,0 +1,14 @@
+{
+  "rho": 0.007069435991693813,
+  "nb_size": 17.677392033552756,
+  "nb_coeff": [
+    4.085611206628111,
+    0.025448383636442022,
+    0.47726106623295356,
+    0.5049391667499168
+  ],
+  "mark": "all",
+  "windows": 320,
+  "calibration_matches": 40,
+  "calibration_table": "models/regular_wy_all_windows.parquet"
+}
